@@ -670,7 +670,6 @@
         </div>
         <div class="preview-controls">
           <button type="button" class="vf-btn" id="previewPlayBtn">Pause</button>
-          <button type="button" class="vf-btn" id="previewMuteBtn">Unmute</button>
           <span class="preview-meta">0:27 APP PREVIEW</span>
         </div>
       </div>
@@ -1281,12 +1280,9 @@
       // Hero App Preview Video Controls
       const previewVideo = document.getElementById('appPreviewVideo');
       const previewPlayBtn = document.getElementById('previewPlayBtn');
-      const previewMuteBtn = document.getElementById('previewMuteBtn');
 
       function syncPreviewButtons() {
         previewPlayBtn.textContent = previewVideo.paused ? 'Play' : 'Pause';
-        previewMuteBtn.textContent = previewVideo.muted ? 'Unmute' : 'Mute';
-        previewMuteBtn.classList.toggle('is-active', !previewVideo.muted);
       }
 
       function togglePlay() {
@@ -1302,14 +1298,6 @@
       previewVideo.addEventListener('click', togglePlay);
       previewVideo.addEventListener('play', syncPreviewButtons);
       previewVideo.addEventListener('pause', syncPreviewButtons);
-
-      previewMuteBtn.addEventListener('click', () => {
-        previewVideo.muted = !previewVideo.muted;
-        if (!previewVideo.muted && previewVideo.paused) {
-          previewVideo.play().catch(() => {});
-        }
-        syncPreviewButtons();
-      });
 
       syncPreviewButtons();
     })();
