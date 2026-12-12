@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Support — [The Toy] Camera</title>
+  <meta name="description" content="Support and frequently asked questions for LUT Camera: Film Recipes and Homebound: Photo Backup.">
+  <link rel="icon" type="image/jpeg" href="/assets/lut/icon.jpg">
+  <link rel="stylesheet" href="/assets/shared.css">
+  <style>
+    .doc-hero {
+      padding: 48px 0 24px;
+    }
+
+    .doc-hero h1 {
+      margin: 12px 0 8px;
+      font-size: clamp(1.9rem, 4vw, 2.6rem);
+      letter-spacing: -0.03em;
+    }
+
+    .doc-hero p {
+      margin: 0;
+      color: var(--ink-secondary);
+      max-width: 40rem;
+    }
+
+    .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+      margin-top: 28px;
+    }
+
+    .faq-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .faq-card h2 {
+      margin: 0 0 16px;
+      font-size: 1.2rem;
+      letter-spacing: -0.02em;
+    }
+
+    .faq-item + .faq-item {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .faq-item h3 {
+      margin: 0 0 6px;
+      font-size: 0.96rem;
+    }
+
+    .faq-item p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+    }
+
+    .contact-card {
+      margin-top: 28px;
+      padding: 24px 28px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    @media (max-width: 820px) {
+      .faq-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container site-header-inner">
+      <a href="/" class="toy-wordmark">
+        <span class="toy-bracket"><span class="toy-bracket-mark">[</span>The Toy<span class="toy-bracket-mark">]</span></span>
+        <span>Camera</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="/">Studio</a>
+        <a href="/lut/">LUT Camera</a>
+        <a href="/homebound/">Homebound</a>
+        <a href="/support/" aria-current="page">Support</a>
+        <a href="/privacy/">Privacy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="doc-hero">
+      <span class="toy-stamp">[APP SUPPORT &amp; FAQ]</span>
+      <h1>Need help with an app?</h1>
+      <p>Quick answers for <strong>LUT Camera: Film Recipes</strong> and <strong>Homebound: Photo Backup</strong>, plus direct support contact.</p>
+    </section>
+
+    <section class="faq-grid">
+      <article class="faq-card">
+        <h2>LUT Camera: Film Recipes</h2>
+        <div class="faq-item">
+          <h3>Which .cube LUT sizes work?</h3>
+          <p>LUT Camera supports 17, 33, and 65-point <code>.cube</code> files from Files, AirDrop, Mail, Messages, or any share sheet—plus whole <code>.zip</code> packs. LUTs built for Apple Log are converted automatically.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How do I switch starred recipes quickly?</h3>
+          <p>Star up to five recipes and swipe straight across the viewfinder while shooting. You can also share recipes as a QR code or file and scan one directly inside the viewfinder.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How do I restore LUT Camera Pro?</h3>
+          <p>Open Settings inside LUT Camera and tap <strong>Restore Purchases</strong> using the Apple Account that originally purchased or subscribed. Subscriptions can be managed anytime in iOS App Store account settings.</p>
+        </div>
+      </article>
+
+      <article class="faq-card">
+        <h2>Homebound: Photo Backup</h2>
+        <div class="faq-item">
+          <h3>What NAS systems and folders are supported?</h3>
+          <p>Any SMB shared folder on your home Wi-Fi: Synology, QNAP, TrueNAS, Unraid, Windows, Mac, or Linux. Pick your target folder once and choose full-library or new-photos-only backup.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Does Homebound skip photos I already backed up?</h3>
+          <p>Yes. Homebound tracks what it has already copied and transfers only new photos and videos in full quality (including Live Photos and iCloud originals) into year and month folders.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Can I back up while away from home?</h3>
+          <p>Yes. Add an optional Tailscale address in Homebound to connect safely back to your home storage over cellular or away Wi-Fi.</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="contact-card">
+      <div>
+        <strong style="font-size:1.05rem;">Direct Developer Support</strong>
+        <p style="margin:4px 0 0; color: var(--ink-secondary); font-size:0.92rem;">Include your iPhone model, iOS version, and app name when writing in.</p>
+      </div>
+      <a href="mailto:support@thetoycamera.com" class="btn btn-primary">Email support@thetoycamera.com</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer-inner">
+      <div>
+        <span class="toy-wordmark">
+          <span class="toy-bracket"><span class="toy-bracket-mark">[</span>The Toy<span class="toy-bracket-mark">]</span></span>
+          <span>Camera</span>
+        </span>
+        <span style="margin-left: 10px;">© 2026 Johnny Chen</span>
+      </div>
+      <div class="footer-links">
+        <a href="/">Studio</a>
+        <a href="/lut/">LUT Camera</a>
+        <a href="/homebound/">Homebound</a>
+        <a href="/privacy/">Privacy</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

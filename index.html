@@ -3,100 +3,561 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>The Toy Camera — Coming Soon</title>
+  <title>[The Toy] Camera — Indie iOS Photography Tools</title>
+  <meta name="description" content="[The Toy] Camera builds focused, privacy-first iOS photography apps by Johnny Chen: LUT Camera: Film Recipes and Homebound: Photo Backup.">
+  <link rel="icon" type="image/jpeg" href="/assets/lut/icon.jpg">
+  <link rel="stylesheet" href="/assets/shared.css">
   <style>
-    :root {
-      color-scheme: light dark;
-      --bg: #f6f4ef;
-      --card: #ffffff;
-      --text: #1c1917;
-      --muted: #6b655e;
-      --accent: #d95d39;
-      --border: #e6e1d8;
+    .hero {
+      padding: 64px 0 44px;
     }
 
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #141312;
-        --card: #1e1c1a;
-        --text: #f3efe8;
-        --muted: #a69f96;
-        --accent: #ef7b57;
-        --border: #322f2b;
-      }
+    .hero-panel {
+      position: relative;
+      padding: 44px 40px;
+      border-radius: var(--radius-lg);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-card);
     }
 
-    * {
-      box-sizing: border-box;
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      margin: 0 0 16px;
+      font-size: clamp(2.15rem, 4.6vw, 3.35rem);
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+    }
+
+    .hero h1 .toy-bracket {
+      background: var(--ink-primary);
+      color: var(--bg-studio);
+      padding: 2px 12px 4px;
+      border-radius: 10px;
+      margin-right: 6px;
+      font-size: 0.88em;
+      vertical-align: 0.04em;
+    }
+
+    .hero h1 .toy-bracket-mark {
+      color: #f0a53a;
+      opacity: 1;
+    }
+
+    .hero-lead {
+      max-width: 42rem;
       margin: 0;
-      padding: 0;
-    }
-
-    body {
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 1.5rem;
-      background-color: var(--bg);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: clamp(1.04rem, 1.8vw, 1.2rem);
+      color: var(--ink-secondary);
       line-height: 1.6;
     }
 
-    main {
-      width: 100%;
-      max-width: 34rem;
-      padding: 2.5rem 2rem;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 1rem;
-      text-align: center;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.06);
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin: 48px 0 22px;
     }
 
-    .badge {
-      display: inline-block;
-      margin-bottom: 1.25rem;
-      padding: 0.25rem 0.75rem;
-      border-radius: 999px;
-      font-size: 0.75rem;
-      font-weight: 600;
+    .section-head h2 {
+      margin: 0;
+      font-size: 1.2rem;
+      letter-spacing: -0.02em;
+    }
+
+    .section-code {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--ink-muted);
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: var(--accent);
-      border: 1px solid var(--border);
     }
 
-    h1 {
-      font-size: clamp(1.85rem, 4vw, 2.35rem);
-      letter-spacing: -0.02em;
-      margin-bottom: 0.75rem;
+    /* Two Published App Cards */
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
     }
 
-    p {
-      color: var(--muted);
+    .app-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      box-shadow: var(--shadow-card);
+      transition: transform 0.18s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .app-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .app-card--lut {
+      background: linear-gradient(165deg, #1b1815 0%, #11100e 100%);
+      color: #f4f1ea;
+      border-color: #2f2a24;
+    }
+
+    .app-card--lut:hover {
+      border-color: #f0a53a;
+    }
+
+    .app-card--homebound {
+      background: linear-gradient(165deg, #ffffff 0%, #eef5f2 100%);
+      color: #131a20;
+      border-color: #cddbd5;
+    }
+
+    .app-card--homebound:hover {
+      border-color: #188a68;
+    }
+
+    .app-card-body {
+      padding: 28px 28px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      flex: 1;
+    }
+
+    .app-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .app-identity {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .app-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 14px;
+      object-fit: cover;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+      flex-shrink: 0;
+    }
+
+    .app-title {
+      margin: 0;
+      font-size: 1.38rem;
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+    }
+
+    .app-title .toy-bracket {
+      font-size: 0.78em;
+      margin-right: 4px;
+    }
+
+    .app-store-subtitle {
+      margin: 4px 0 0;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      opacity: 0.72;
+    }
+
+    .app-price-tag {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+      border: 1px solid currentColor;
+      opacity: 0.85;
+    }
+
+    .app-desc {
+      margin: 0;
+      font-size: 0.96rem;
+      line-height: 1.6;
+      opacity: 0.88;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .pill {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      padding: 4px 9px;
+      border-radius: var(--radius-sm);
+    }
+
+    .app-card--lut .pill {
+      background: rgba(240, 165, 58, 0.14);
+      color: #f4b961;
+      border: 1px solid rgba(240, 165, 58, 0.28);
+    }
+
+    .app-card--homebound .pill {
+      background: rgba(24, 138, 104, 0.10);
+      color: #106a4f;
+      border: 1px solid rgba(24, 138, 104, 0.25);
+    }
+
+    .app-preview-stage {
+      display: grid;
+      grid-template-columns: 112px 1fr;
+      gap: 16px;
+      align-items: center;
+      padding: 14px;
+      border-radius: var(--radius-md);
+      margin-top: 2px;
+    }
+
+    .app-card--lut .app-preview-stage {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+    }
+
+    .app-card--homebound .app-preview-stage {
+      background: rgba(19, 26, 32, 0.04);
+      border: 1px solid rgba(19, 26, 32, 0.09);
+    }
+
+    .app-preview-thumb {
+      width: 112px;
+      height: 148px;
+      border-radius: 12px;
+      object-fit: cover;
+      object-position: top center;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .app-preview-copy strong {
+      display: block;
+      font-size: 0.88rem;
+      margin-bottom: 4px;
+    }
+
+    .app-preview-copy span {
+      display: block;
+      font-size: 0.82rem;
+      opacity: 0.78;
+      line-height: 1.45;
+    }
+
+    .app-card-actions {
+      padding: 0 28px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-lut {
+      background: #f0a53a;
+      color: #16120c;
+    }
+
+    .btn-lut:hover {
+      background: #f6b659;
+    }
+
+    .btn-lut-ghost {
+      background: rgba(255, 255, 255, 0.08);
+      color: #f4f1ea;
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+
+    .btn-lut-ghost:hover {
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .btn-homebound {
+      background: #188a68;
+      color: #ffffff;
+    }
+
+    .btn-homebound:hover {
+      background: #137356;
+    }
+
+    .btn-homebound-ghost {
+      background: #ffffff;
+      color: #131a20;
+      border-color: #c2d1cb;
+    }
+
+    .btn-homebound-ghost:hover {
+      background: #e9f2ee;
+    }
+
+    /* Principles + Darkroom strips */
+    .principles-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .principle-card {
+      padding: 22px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .principle-code {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--accent-coral);
+      font-weight: 600;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .principle-card h3 {
+      margin: 0 0 6px;
       font-size: 1rem;
-      margin-bottom: 1.5rem;
+      letter-spacing: -0.015em;
     }
 
-    .domain {
-      display: inline-block;
-      padding: 0.45rem 0.9rem;
-      border-radius: 0.5rem;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    .principle-card p {
+      margin: 0;
       font-size: 0.9rem;
-      color: var(--text);
+      color: var(--ink-secondary);
+    }
+
+    .darkroom-banner {
+      margin-top: 28px;
+      padding: 20px 24px;
+      border-radius: var(--radius-md);
+      background: var(--bg-recessed);
+      border: 1px dashed var(--border-strong);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .darkroom-banner p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+    }
+
+    @media (max-width: 880px) {
+      .apps-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .principles-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-panel {
+        padding: 30px 22px;
+      }
+    }
+
+    @media (max-width: 500px) {
+      .app-preview-stage {
+        grid-template-columns: 84px 1fr;
+      }
+
+      .app-preview-thumb {
+        width: 84px;
+        height: 112px;
+      }
     }
   </style>
 </head>
 <body>
-  <main>
-    <span class="badge">Coming Soon</span>
-    <h1>The Toy Camera</h1>
-    <p>This site is live on GitHub Pages and ready for your content.</p>
-    <span class="domain">thetoycamera.com</span>
+  <header class="site-header">
+    <div class="container site-header-inner">
+      <a href="/" class="toy-wordmark">
+        <span class="toy-bracket"><span class="toy-bracket-mark">[</span>The Toy<span class="toy-bracket-mark">]</span></span>
+        <span>Camera</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="/" aria-current="page">Studio</a>
+        <a href="/lut/">LUT Camera</a>
+        <a href="/homebound/">Homebound</a>
+        <a href="/support/">Support</a>
+        <a href="/privacy/">Privacy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-panel vf-corners">
+        <div class="hero-meta">
+          <span class="toy-stamp">[02 PUBLISHED APPS]</span>
+          <span class="toy-stamp">[ZERO TRACKING]</span>
+          <span class="toy-stamp">[BUILT BY JOHNNY CHEN]</span>
+        </div>
+        <h1>
+          <span class="toy-bracket"><span class="toy-bracket-mark">[</span>The Toy<span class="toy-bracket-mark">]</span></span>Camera
+        </h1>
+        <p class="hero-lead">
+          Indie photography apps built like small, deliberate pieces of hardware—from shooting live film recipes through your own <code>.cube</code> LUTs to backing up every memory straight to storage you own at home.
+        </p>
+      </div>
+    </section>
+
+    <div class="section-head">
+      <h2>Published on the App Store</h2>
+      <span class="section-code">[CLICK INTO EACH APP FOR ITS INTERACTIVE DEMO]</span>
+    </div>
+
+    <section class="apps-grid" aria-label="Published apps">
+      <!-- App 1: LUT Camera -->
+      <article class="app-card app-card--lut">
+        <div class="app-card-body">
+          <div class="app-card-top">
+            <div class="app-identity">
+              <img src="/assets/lut/icon.jpg" alt="LUT Camera app icon" class="app-icon" width="60" height="60">
+              <div>
+                <h3 class="app-title">
+                  <span class="toy-bracket"><span class="toy-bracket-mark">[</span>The Toy<span class="toy-bracket-mark">]</span></span>LUT Camera
+                </h3>
+                <p class="app-store-subtitle">App Store: LUT Camera: Film Recipes · v1.3</p>
+              </div>
+            </div>
+            <span class="app-price-tag">FREE + PRO</span>
+          </div>
+
+          <p class="app-desc">
+            Bring your own <code>.cube</code> LUTs and see them live in the viewfinder while you shoot. Dial in black mist, grain, vignette, and save complete film recipes—or share them as QR codes.
+          </p>
+
+          <div class="pill-row">
+            <span class="pill">17/33/65-PT .CUBE</span>
+            <span class="pill">48MP + PRORAW</span>
+            <span class="pill">4K60 + APPLE LOG</span>
+            <span class="pill">QR RECIPES</span>
+          </div>
+
+          <div class="app-preview-stage">
+            <img src="/assets/lut/01-viewfinder.jpg" alt="LUT Camera live viewfinder screenshot" class="app-preview-thumb" loading="lazy">
+            <div class="app-preview-copy">
+              <strong>Interactive Experience: Live Viewfinder Lab</strong>
+              <span>Switch between <code>GOLDEN 200</code>, <code>SLIDE 100</code>, <code>TOY CAMERA</code>, and <code>STREET MONO</code>, dial Black Mist &amp; Grain, check the live RGB histogram, or test your own photo in-browser.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="app-card-actions">
+          <a href="/lut/" class="btn btn-lut">Open Viewfinder Lab →</a>
+          <a href="https://apps.apple.com/us/app/lut-camera-film-recipes/id6841754724" target="_blank" rel="noopener" class="btn btn-lut-ghost">App Store ↗</a>
+        </div>
+      </article>
+
+      <!-- App 2: Homebound -->
+      <article class="app-card app-card--homebound">
+        <div class="app-card-body">
+          <div class="app-card-top">
+            <div class="app-identity">
+              <img src="/assets/homebound/icon.jpg" alt="Homebound app icon" class="app-icon" width="60" height="60">
+              <div>
+                <h3 class="app-title">
+                  <span class="toy-bracket"><span class="toy-bracket-mark">[</span>The Toy<span class="toy-bracket-mark">]</span></span>Homebound
+                </h3>
+                <p class="app-store-subtitle">App Store: Homebound: Photo Backup · v1.0</p>
+              </div>
+            </div>
+            <span class="app-price-tag">$4.99 ONCE</span>
+          </div>
+
+          <p class="app-desc">
+            Back up your iPhone photos and videos directly to a NAS or shared folder on your Mac, PC, or Linux machine—in original quality, organized by year and month, with zero cloud fees.
+          </p>
+
+          <div class="pill-row">
+            <span class="pill">NO CLOUD</span>
+            <span class="pill">NO MONTHLY FEE</span>
+            <span class="pill">SYNOLOGY / SMB</span>
+            <span class="pill">TAILSCALE</span>
+          </div>
+
+          <div class="app-preview-stage">
+            <img src="/assets/homebound/01-homebound.jpg" alt="Homebound photo backup screenshot" class="app-preview-thumb" loading="lazy">
+            <div class="app-preview-copy">
+              <strong>Interactive Experience: Home Vault Simulator</strong>
+              <span>Run a live incremental sync to a NAS or Mac folder, inspect the green-verified monthly archive, verify before freeing iPhone space, and calculate 5-year cloud savings.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="app-card-actions">
+          <a href="/homebound/" class="btn btn-homebound">Open Home Vault Demo →</a>
+          <a href="https://apps.apple.com/us/app/homebound-photo-backup/id6838601674" target="_blank" rel="noopener" class="btn btn-homebound-ghost">App Store ↗</a>
+        </div>
+      </article>
+    </section>
+
+    <div class="section-head">
+      <h2>How <span class="toy-bracket"><span class="toy-bracket-mark">[</span>The Toy<span class="toy-bracket-mark">]</span></span> builds</h2>
+      <span class="section-code">[STUDIO MANIFESTO]</span>
+    </div>
+
+    <section class="principles-grid" aria-label="Studio principles">
+      <div class="principle-card">
+        <span class="principle-code">[01 / PRIVATE]</span>
+        <h3>No accounts, ads, or tracking</h3>
+        <p>Your photos stay on your camera roll, your own private iCloud, or your own storage at home. Nothing is sent to our servers.</p>
+      </div>
+      <div class="principle-card">
+        <span class="principle-code">[02 / TACTILE]</span>
+        <h3>Focused single-purpose tools</h3>
+        <p>Each app does one craft deeply—live Metal LUTs and optical filters in the viewfinder, or set-and-forget local photo archiving.</p>
+      </div>
+      <div class="principle-card">
+        <span class="principle-code">[03 / DIRECT]</span>
+        <h3>Honest indie pricing</h3>
+        <p>Try LUT Camera free or unlock Pro with monthly, yearly, or lifetime options. Get Homebound once for $4.99—no cloud subscription.</p>
+      </div>
+    </section>
+
+    <aside class="darkroom-banner">
+      <p>
+        <strong>[IN THE DARKROOM]</strong> More tools under the <strong>[The Toy]</strong> umbrella—including dedicated Toy Camera, Infrared, Artist B&amp;W, and GPS EXIF Tagger apps—are currently in active development.
+      </p>
+      <a href="https://apps.apple.com/us/developer/johnny-chen/id6838601676" target="_blank" rel="noopener" class="btn btn-secondary">All Apps on App Store ↗</a>
+    </aside>
   </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer-inner">
+      <div>
+        <span class="toy-wordmark">
+          <span class="toy-bracket"><span class="toy-bracket-mark">[</span>The Toy<span class="toy-bracket-mark">]</span></span>
+          <span>Camera</span>
+        </span>
+        <span style="margin-left: 10px;">© 2026 Johnny Chen</span>
+      </div>
+      <div class="footer-links">
+        <a href="/lut/">LUT Camera</a>
+        <a href="/homebound/">Homebound</a>
+        <a href="/support/">Support</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="https://apps.apple.com/us/developer/johnny-chen/id6838601676" target="_blank" rel="noopener">App Store ↗</a>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>

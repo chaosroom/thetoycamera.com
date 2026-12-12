@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>[The Toy] LUT Camera — Film Recipes &amp; Live .cube LUTs</title>
+  <meta name="description" content="Bring your own .cube LUTs and see them live in the viewfinder while you shoot. Real-time film recipes, Black Mist, ProRAW, and Apple Log.">
+  <link rel="icon" type="image/jpeg" href="/assets/lut/icon.jpg">
+  <link rel="stylesheet" href="/assets/shared.css">
+  <style>
+    body.theme-dark {
+      background: #0d0c0b;
+      color: #f4f1ea;
+    }
+
+    .lut-hero {
+      padding: 48px 0 32px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .lut-hero-left {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      max-width: 680px;
+    }
+
+    .lut-icon {
+      width: 84px;
+      height: 84px;
+      border-radius: 20px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      flex-shrink: 0;
+    }
+
+    .lut-badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .lut-stamp {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      padding: 3px 9px;
+      border-radius: 5px;
+      background: rgba(240, 165, 58, 0.14);
+      color: #f0a53a;
+      border: 1px solid rgba(240, 165, 58, 0.35);
+      text-transform: uppercase;
+    }
+
+    .lut-stamp--neutral {
+      background: rgba(255, 255, 255, 0.07);
+      color: #c2bbb0;
+      border-color: rgba(255, 255, 255, 0.14);
+    }
+
+    .lut-hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.9rem, 4vw, 2.75rem);
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+    }
+
+    .lut-hero h1 .toy-bracket-mark {
+      color: #f0a53a;
+      opacity: 1;
+    }
+
+    .lut-hero p {
+      margin: 0;
+      color: #b7b0a4;
+      font-size: 1.04rem;
+    }
+
+    .btn-amber {
+      background: #f0a53a;
+      color: #16120c;
+      font-weight: 700;
+    }
+
+    .btn-amber:hover {
+      background: #f7b657;
+    }
+
+    /* Interactive Viewfinder Lab */
+    .viewfinder-shell {
+      background: #171513;
+      border: 1px solid #2e2923;
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6);
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(300px, 1fr);
+      gap: 22px;
+    }
+
+    .vf-stage-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .vf-hud-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: #a9a194;
+      padding: 4px 2px;
+    }
+
+    .vf-hud-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: #f4f1ea;
+      font-weight: 600;
+    }
+
+    .vf-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #e1523d;
+      box-shadow: 0 0 8px #e1523d;
+    }
+
+    .vf-canvas-box {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #070706;
+      border: 1px solid #302b24;
+      aspect-ratio: 4 / 3;
+    }
+
+    #lutCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .vf-overlay-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 4px 9px;
+      border-radius: 5px;
+      background: rgba(13, 12, 11, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: #f0a53a;
+      letter-spacing: 0.06em;
+      pointer-events: none;
+    }
+
+    .vf-stage-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .vf-action-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .vf-btn {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 8px 13px;
+      border-radius: 8px;
+      border: 1px solid #38322a;
+      background: #221f1b;
+      color: #e6e0d6;
+      cursor: pointer;
+      transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+
+    .vf-btn:hover {
+      background: #2c2823;
+      border-color: #5a5042;
+    }
+
+    .vf-btn.is-active,
+    .vf-btn--hold:active {
+      background: #f0a53a;
+      color: #14110c;
+      border-color: #f0a53a;
+    }
+
+    .vf-upload-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .vf-upload-label input {
+      display: none;
+    }
+
+    /* Controls Side Panel */
+    .vf-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      background: #12100e;
+      border: 1px solid #2a251f;
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .control-block-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      color: #a9a194;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .control-val {
+      color: #f0a53a;
+    }
+
+    .recipe-pills {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .recipe-pill {
+      padding: 9px 10px;
+      border-radius: 9px;
+      border: 1px solid #322c25;
+      background: #1b1815;
+      color: #ded8ce;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .recipe-pill small {
+      display: block;
+      font-family: var(--font-sans);
+      font-weight: 400;
+      font-size: 0.71rem;
+      color: #8f877b;
+      margin-top: 2px;
+    }
+
+    .recipe-pill.is-active {
+      border-color: #f0a53a;
+      background: rgba(240, 165, 58, 0.14);
+      color: #f4f1ea;
+    }
+
+    .recipe-pill.is-active small {
+      color: #f0a53a;
+    }
+
+    input[type="range"].tactile-range {
+      width: 100%;
+      accent-color: #f0a53a;
+      cursor: pointer;
+    }
+
+    .segmented-row {
+      display: grid;
+      gap: 6px;
+    }
+
+    .segmented-4 {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .segmented-5 {
+      grid-template-columns: repeat(5, 1fr);
+    }
+
+    .seg-btn {
+      padding: 7px 4px;
+      border-radius: 7px;
+      border: 1px solid #322c25;
+      background: #1b1815;
+      color: #c8c1b5;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .seg-btn.is-active {
+      background: #f0a53a;
+      color: #14110c;
+      border-color: #f0a53a;
+    }
+
+    .histogram-box {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #0a0908;
+      border: 1px solid #26221d;
+    }
+
+    #histCanvas {
+      width: 100%;
+      height: 54px;
+      display: block;
+    }
+
+    /* Screenshots Carousel */
+    .section-heading {
+      margin: 64px 0 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      font-size: 1.5rem;
+      letter-spacing: -0.025em;
+    }
+
+    .section-heading span {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: #9e9689;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .shots-strip {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(210px, 230px);
+      gap: 18px;
+      overflow-x: auto;
+      padding-bottom: 12px;
+      scroll-snap-type: x proximity;
+    }
+
+    .shot-card {
+      scroll-snap-align: start;
+      background: #171513;
+      border: 1px solid #2e2923;
+      border-radius: 16px;
+      padding: 10px;
+    }
+
+    .shot-card img {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .shot-caption {
+      margin: 10px 4px 2px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: #c2bbb0;
+    }
+
+    /* Feature Grid & Free/Pro */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .feature-panel {
+      background: #171513;
+      border: 1px solid #2e2923;
+      border-radius: 16px;
+      padding: 24px;
+    }
+
+    .feature-panel h3 {
+      margin: 0 0 12px;
+      font-size: 1.05rem;
+      color: #f0a53a;
+      font-family: var(--font-mono);
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    .feature-panel ul {
+      margin: 0;
+      padding-left: 18px;
+      color: #d6d0c6;
+      font-size: 0.94rem;
+      display: grid;
+      gap: 8px;
+    }
+
+    .pro-banner {
+      margin-top: 28px;
+      padding: 26px 28px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(240, 165, 58, 0.14), rgba(240, 165, 58, 0.04));
+      border: 1px solid rgba(240, 165, 58, 0.35);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .pro-banner h3 {
+      margin: 0 0 6px;
+      font-size: 1.2rem;
+    }
+
+    .pro-banner p {
+      margin: 0;
+      color: #d6d0c6;
+      max-width: 44rem;
+      font-size: 0.94rem;
+    }
+
+    @media (max-width: 920px) {
+      .viewfinder-shell {
+        grid-template-columns: 1fr;
+      }
+
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body class="theme-dark">
+  <header class="site-header">
+    <div class="container site-header-inner">
+      <a href="/" class="toy-wordmark">
+        <span class="toy-bracket"><span class="toy-bracket-mark">[</span>The Toy<span class="toy-bracket-mark">]</span></span>
+        <span>Camera</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="/">Studio</a>
+        <a href="/lut/" aria-current="page">LUT Camera</a>
+        <a href="/homebound/">Homebound</a>
+        <a href="/support/">Support</a>
+        <a href="/privacy/">Privacy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="lut-hero">
+      <div class="lut-hero-left">
+        <img src="/assets/lut/icon.jpg" alt="LUT Camera icon" class="lut-icon" width="84" height="84">
+        <div>
+          <div class="lut-badge-row">
+            <span class="lut-stamp">[The Toy] LUT Camera</span>
+            <span class="lut-stamp lut-stamp--neutral">App Store: LUT Camera: Film Recipes · v1.3</span>
+          </div>
+          <h1>What you see in the viewfinder is what you get.</h1>
+          <p>Bring your own <code>.cube</code> LUTs, dial in black mist, film grain, and vignette live, and shoot photos or 4K60 video in your exact color style.</p>
+        </div>
+      </div>
+      <div>
+        <a href="https://apps.apple.com/us/app/lut-camera-film-recipes/id6841754724" target="_blank" rel="noopener" class="btn btn-amber">Download Free on App Store ↗</a>
+      </div>
+    </section>
+
+    <!-- Interactive Viewfinder & Recipe Lab -->
+    <section class="viewfinder-shell" aria-label="Interactive Viewfinder and Recipe Lab">
+      <div class="vf-stage-wrap">
+        <div class="vf-hud-top">
+          <span class="vf-hud-live"><span class="vf-dot"></span> LIVE VIEWFINDER LAB</span>
+          <span id="hudStatus">GOLDEN 200 · 100% · MIST 1/4 · 4:3</span>
+        </div>
+
+        <div class="vf-canvas-box">
+          <canvas id="lutCanvas" width="800" height="600"></canvas>
+          <div class="vf-overlay-tag" id="overlayTag">[RECIPE: GOLDEN 200]</div>
+        </div>
+
+        <div class="vf-stage-footer">
+          <div class="vf-action-group">
+            <button type="button" class="vf-btn vf-btn--hold" id="holdCompareBtn">Hold to Compare Original</button>
+            <button type="button" class="vf-btn" id="resetSceneBtn" style="display:none;">Reset Sample Scene</button>
+          </div>
+          <label class="vf-btn vf-upload-label">
+            <span>Test Your Own Photo</span>
+            <input type="file" id="photoInput" accept="image/*">
+          </label>
+        </div>
+      </div>
+
+      <div class="vf-controls">
+        <div>
+          <div class="control-block-label">
+            <span>Starter Recipes</span>
+            <span class="control-val" id="recipeLabel">GOLDEN 200</span>
+          </div>
+          <div class="recipe-pills" id="recipeGroup">
+            <button type="button" class="recipe-pill is-active" data-recipe="golden">
+              GOLDEN 200
+              <small>Warm amber highlights</small>
+            </button>
+            <button type="button" class="recipe-pill" data-recipe="slide">
+              SLIDE 100
+              <small>Crisp vivid contrast</small>
+            </button>
+            <button type="button" class="recipe-pill" data-recipe="toy">
+              TOY CAMERA
+              <small>Nostalgic tint + vignette</small>
+            </button>
+            <button type="button" class="recipe-pill" data-recipe="mono">
+              STREET MONO
+              <small>High-contrast 35mm B&amp;W</small>
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <div class="control-block-label">
+            <span>LUT Strength</span>
+            <span class="control-val" id="strengthVal">100%</span>
+          </div>
+          <input type="range" min="0" max="100" value="100" id="strengthSlider" class="tactile-range">
+        </div>
+
+        <div>
+          <div class="control-block-label">
+            <span>Black Mist Filter</span>
+            <span class="control-val" id="mistVal">1/4</span>
+          </div>
+          <div class="segmented-row segmented-4" id="mistGroup">
+            <button type="button" class="seg-btn" data-mist="0">OFF</button>
+            <button type="button" class="seg-btn" data-mist="0.125">1/8</button>
+            <button type="button" class="seg-btn is-active" data-mist="0.25">1/4</button>
+            <button type="button" class="seg-btn" data-mist="0.5">1/2</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="control-block-label">
+            <span>Film Grain</span>
+            <span class="control-val" id="grainVal">24%</span>
+          </div>
+          <input type="range" min="0" max="100" value="24" id="grainSlider" class="tactile-range">
+        </div>
+
+        <div>
+          <div class="control-block-label">
+            <span>Aspect Ratio Frame Lines</span>
+            <span class="control-val" id="aspectVal">4:3</span>
+          </div>
+          <div class="segmented-row segmented-5" id="aspectGroup">
+            <button type="button" class="seg-btn is-active" data-aspect="4:3">4:3</button>
+            <button type="button" class="seg-btn" data-aspect="3:2">3:2</button>
+            <button type="button" class="seg-btn" data-aspect="16:9">16:9</button>
+            <button type="button" class="seg-btn" data-aspect="1:1">1:1</button>
+            <button type="button" class="seg-btn" data-aspect="65:24">65:24</button>
+          </div>
+        </div>
+
+        <div class="histogram-box">
+          <div class="control-block-label" style="margin-bottom: 6px;">
+            <span>Live RGB Histogram</span>
+            <span style="color:#7f786c;">REAL-TIME</span>
+          </div>
+          <canvas id="histCanvas" width="300" height="54"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- Official App Store Screenshots -->
+    <div class="section-heading">
+      <h2>Inside the app</h2>
+      <span>[OFFICIAL APP STORE SCREENSHOTS]</span>
+    </div>
+
+    <div class="shots-strip">
+      <div class="shot-card">
+        <img src="/assets/lut/01-viewfinder.jpg" alt="Live viewfinder with real-time LUT" loading="lazy">
+        <div class="shot-caption">01 · Live .cube Viewfinder</div>
+      </div>
+      <div class="shot-card">
+        <img src="/assets/lut/02-swipe.jpg" alt="Swipe across viewfinder to switch starred recipes" loading="lazy">
+        <div class="shot-caption">02 · Swipe Starred Recipes</div>
+      </div>
+      <div class="shot-card">
+        <img src="/assets/lut/03-drawer.jpg" alt="Recipe customization drawer" loading="lazy">
+        <div class="shot-caption">03 · Recipe &amp; FX Drawer</div>
+      </div>
+      <div class="shot-card">
+        <img src="/assets/lut/04-library-live.jpg" alt="LUT library with live preview" loading="lazy">
+        <div class="shot-caption">04 · Import .cube &amp; .zip Packs</div>
+      </div>
+      <div class="shot-card">
+        <img src="/assets/lut/05-manual.jpg" alt="Manual ISO, shutter, focus, and mm zoom" loading="lazy">
+        <div class="shot-caption">05 · Manual Exposure &amp; Focus</div>
+      </div>
+      <div class="shot-card">
+        <img src="/assets/lut/06-packs.jpg" alt="Built-in Film, Cyanotype, and Sepia packs" loading="lazy">
+        <div class="shot-caption">06 · Film, Cyanotype &amp; Sepia</div>
+      </div>
+      <div class="shot-card">
+        <img src="/assets/lut/07-video.jpg" alt="4K60 video, ProRes, and Apple Log" loading="lazy">
+        <div class="shot-caption">07 · 4K60, ProRes &amp; Apple Log</div>
+      </div>
+    </div>
+
+    <!-- Feature Grid grounded in App Store listing -->
+    <div class="section-heading">
+      <h2>Built for photographers who already have a style</h2>
+      <span>[SPECIFICATIONS]</span>
+    </div>
+
+    <section class="features-grid">
+      <article class="feature-panel">
+        <h3>[01] Your LUTs, Live</h3>
+        <ul>
+          <li>Import <strong>17, 33, and 65-point <code>.cube</code> LUTs</strong> from Files, AirDrop, Mail, Messages, or any share sheet.</li>
+          <li>Import a whole <code>.zip</code> pack at once and pick the LUTs you want.</li>
+          <li>LUTs built for <strong>Apple Log</strong> are converted automatically so skin tones and contrast stay accurate.</li>
+          <li>What you see in the viewfinder is saved directly in the photo or video.</li>
+        </ul>
+      </article>
+
+      <article class="feature-panel">
+        <h3>[02] Complete Film Recipes</h3>
+        <ul>
+          <li>Save a full look: LUT + strength, contrast, saturation, highlights, shadows, white balance, vignette, black mist, grain, soft edges, and aspect ratio.</li>
+          <li>Star up to five recipes and swipe straight across the viewfinder to switch while shooting.</li>
+          <li>Share any recipe as a <strong>QR code</strong> or a file—and scan a recipe right inside the viewfinder.</li>
+          <li>Includes four starter recipes: <code>GOLDEN 200</code>, <code>SLIDE 100</code>, <code>TOY CAMERA</code>, and <code>STREET MONO</code>.</li>
+        </ul>
+      </article>
+
+      <article class="feature-panel">
+        <h3>[03] A Real Camera</h3>
+        <ul>
+          <li>ISO, shutter speed, exposure, white balance, and manual focus always within reach.</li>
+          <li>One-finger zoom dial marked in millimetres across every iPhone lens.</li>
+          <li>Tap to track a subject; press and hold to lock focus and exposure.</li>
+          <li>Grid, level, live histogram, aspect ratios (<code>4:3</code>, <code>3:2</code>, <code>16:9</code>, <code>1:1</code>, <code>65:24</code>), and Volume / Camera Control shutter support.</li>
+        </ul>
+      </article>
+
+      <article class="feature-panel">
+        <h3>[04] Photo, Video &amp; Privacy</h3>
+        <ul>
+          <li><strong>HEIC or JPEG up to 48 MP</strong>, graded Live Photos, and <strong>Apple ProRAW</strong> saved alongside your graded image.</li>
+          <li>Portrait mode with custom lens blur &amp; adjustable aperture; <strong>4K up to 60 fps</strong>, ProRes, and Apple Log recording with a clean Log file.</li>
+          <li><strong>Private by design:</strong> no account, no ads, no tracking. Optional private iCloud sync keeps recipes and LUTs across your devices.</li>
+        </ul>
+      </article>
+    </section>
+
+    <aside class="pro-banner">
+      <div>
+        <h3>Free to start. Pro when you want the full darkroom.</h3>
+        <p><strong>Free</strong> includes all 4 starter looks, 1 imported LUT, and 1 recipe. <strong>LUT Camera Pro</strong> (monthly, yearly with 7-day free trial, or one-time lifetime) unlocks unlimited LUTs &amp; recipes, Film/Cyanotype/Sepia packs, Black Mist, grain, vignette, RAW, ProRes, Apple Log, QR sharing, iCloud sync, and watermark toggle.</p>
+      </div>
+      <a href="https://apps.apple.com/us/app/lut-camera-film-recipes/id6841754724" target="_blank" rel="noopener" class="btn btn-amber">Get LUT Camera ↗</a>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer-inner">
+      <div>
+        <span class="toy-wordmark">
+          <span class="toy-bracket"><span class="toy-bracket-mark">[</span>The Toy<span class="toy-bracket-mark">]</span></span>
+          <span>Camera</span>
+        </span>
+        <span style="margin-left: 10px;">© 2026 Johnny Chen</span>
+      </div>
+      <div class="footer-links">
+        <a href="/">Studio</a>
+        <a href="/homebound/">Homebound</a>
+        <a href="/support/">Support</a>
+        <a href="/privacy/">Privacy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const canvas = document.getElementById('lutCanvas');
+      const ctx = canvas.getContext('2d', { willReadFrequently: true });
+      const histCanvas = document.getElementById('histCanvas');
+      const hctx = histCanvas.getContext('2d');
+
+      const offscreen = document.createElement('canvas');
+      offscreen.width = canvas.width;
+      offscreen.height = canvas.height;
+      const octx = offscreen.getContext('2d', { willReadFrequently: true });
+
+      const glowCanvas = document.createElement('canvas');
+      glowCanvas.width = 200;
+      glowCanvas.height = 150;
+      const gctx = glowCanvas.getContext('2d');
+
+      const RECIPES = {
+        golden: { name: 'GOLDEN 200', vignette: 0.25, grain: 24, mist: 0.25, mono: false, sat: 1.18, contrast: 1.08, warmR: 18, warmG: 7, warmB: -16 },
+        slide:  { name: 'SLIDE 100',  vignette: 0.16, grain: 14, mist: 0.125, mono: false, sat: 1.34, contrast: 1.22, warmR: 4, warmG: 2, warmB: 10 },
+        toy:    { name: 'TOY CAMERA', vignette: 0.62, grain: 42, mist: 0.5, mono: false, sat: 0.94, contrast: 1.14, warmR: 10, warmG: 14, warmB: -12 },
+        mono:   { name: 'STREET MONO', vignette: 0.34, grain: 48, mist: 0.125, mono: true, sat: 0, contrast: 1.32, warmR: 0, warmG: 0, warmB: 0 }
+      };
+
+      const state = {
+        recipe: 'golden',
+        strength: 100,
+        mist: 0.25,
+        grain: 24,
+        aspect: '4:3',
+        comparingOriginal: false,
+        customImage: null
+      };
+
+      const hudStatus = document.getElementById('hudStatus');
+      const overlayTag = document.getElementById('overlayTag');
+      const recipeLabel = document.getElementById('recipeLabel');
+      const strengthVal = document.getElementById('strengthVal');
+      const mistVal = document.getElementById('mistVal');
+      const grainVal = document.getElementById('grainVal');
+      const aspectVal = document.getElementById('aspectVal');
+      const strengthSlider = document.getElementById('strengthSlider');
+      const grainSlider = document.getElementById('grainSlider');
+      const resetSceneBtn = document.getElementById('resetSceneBtn');
+
+      function drawDefaultScene() {
+        const w = offscreen.width;
+        const h = offscreen.height;
+
+        // Golden-hour coastal street sky
+        const sky = octx.createLinearGradient(0, 0, 0, h * 0.65);
+        sky.addColorStop(0, '#2a6bb0');
+        sky.addColorStop(0.55, '#6fa5cf');
+        sky.addColorStop(1, '#f7c589');
+        octx.fillStyle = sky;
+        octx.fillRect(0, 0, w, h);
+
+        // Glowing sun disc for Black Mist test
+        const sun = octx.createRadialGradient(w * 0.72, h * 0.24, 6, w * 0.72, h * 0.24, 150);
+        sun.addColorStop(0, '#fffdf5');
+        sun.addColorStop(0.18, 'rgba(255, 238, 195, 0.92)');
+        sun.addColorStop(0.5, 'rgba(255, 194, 118, 0.36)');
+        sun.addColorStop(1, 'rgba(255, 194, 118, 0)');
+        octx.fillStyle = sun;
+        octx.fillRect(0, 0, w, h);
+
+        // Distant hills
+        octx.fillStyle = '#4c5f76';
+        octx.beginPath();
+        octx.moveTo(0, h * 0.6);
+        octx.quadraticCurveTo(w * 0.35, h * 0.44, w * 0.72, h * 0.56);
+        octx.lineTo(w, h * 0.52);
+        octx.lineTo(w, h);
+        octx.lineTo(0, h);
+        octx.closePath();
+        octx.fill();
+
+        // Warm sunlit facade on left
+        const wall = octx.createLinearGradient(0, h * 0.14, w * 0.52, h * 0.9);
+        wall.addColorStop(0, '#f2cfa0');
+        wall.addColorStop(1, '#c97a49');
+        octx.fillStyle = wall;
+        octx.fillRect(0, h * 0.14, w * 0.42, h * 0.72);
+
+        // Diagonal building shadow
+        octx.fillStyle = 'rgba(42, 32, 46, 0.42)';
+        octx.beginPath();
+        octx.moveTo(0, h * 0.46);
+        octx.lineTo(w * 0.42, h * 0.26);
+        octx.lineTo(w * 0.42, h * 0.86);
+        octx.lineTo(0, h * 0.86);
+        octx.closePath();
+        octx.fill();
+
+        // Teal cafe awning & warm window light
+        octx.fillStyle = '#1b7a78';
+        octx.fillRect(w * 0.08, h * 0.52, w * 0.28, 34);
+        octx.fillStyle = '#241b17';
+        octx.fillRect(w * 0.12, h * 0.58, w * 0.16, h * 0.27);
+        octx.fillStyle = '#ffd584';
+        octx.fillRect(w * 0.15, h * 0.62, 32, 36);
+
+        // Foreground street & crosswalk
+        const street = octx.createLinearGradient(0, h * 0.78, 0, h);
+        street.addColorStop(0, '#5a4e46');
+        street.addColorStop(1, '#26211e');
+        octx.fillStyle = street;
+        octx.fillRect(0, h * 0.78, w, h * 0.22);
+
+        octx.fillStyle = 'rgba(246, 232, 206, 0.72)';
+        for (let i = 0; i < 4; i++) {
+          octx.beginPath();
+          octx.moveTo(w * (0.28 + i * 0.16), h * 0.83);
+          octx.lineTo(w * (0.37 + i * 0.16), h * 0.83);
+          octx.lineTo(w * (0.33 + i * 0.16), h * 0.96);
+          octx.lineTo(w * (0.23 + i * 0.16), h * 0.96);
+          octx.closePath();
+          octx.fill();
+        }
+
+        // Palm leaves silhouette + specular streetlamp
+        octx.fillStyle = '#2d5c3b';
+        for (let i = -2; i <= 2; i++) {
+          octx.beginPath();
+          octx.ellipse(w * 0.84 + i * 24, h * 0.44 + Math.abs(i) * 8, 56, 10, i * 0.35, 0, Math.PI * 2);
+          octx.fill();
+        }
+        octx.fillStyle = '#26211d';
+        octx.fillRect(w * 0.835, h * 0.44, 10, h * 0.36);
+
+        // Bright vintage car taillight / neon accent
+        octx.fillStyle = '#e44d3a';
+        octx.beginPath();
+        octx.arc(w * 0.58, h * 0.73, 13, 0, Math.PI * 2);
+        octx.fill();
+        octx.fillStyle = '#fff5d6';
+        octx.beginPath();
+        octx.arc(w * 0.58, h * 0.73, 5, 0, Math.PI * 2);
+        octx.fill();
+      }
+
+      function drawCustomSource(img) {
+        const w = offscreen.width;
+        const h = offscreen.height;
+        octx.fillStyle = '#070706';
+        octx.fillRect(0, 0, w, h);
+        const scale = Math.max(w / img.width, h / img.height);
+        const dw = img.width * scale;
+        const dh = img.height * scale;
+        octx.drawImage(img, (w - dw) / 2, (h - dh) / 2, dw, dh);
+      }
+
+      function clamp(v) {
+        return v < 0 ? 0 : v > 255 ? 255 : v;
+      }
+
+      function render() {
+        const w = canvas.width;
+        const h = canvas.height;
+        const rcp = RECIPES[state.recipe];
+        const bypass = state.comparingOriginal;
+
+        const src = octx.getImageData(0, 0, w, h);
+        const out = ctx.createImageData(w, h);
+        const s = src.data;
+        const d = out.data;
+
+        const amt = bypass ? 0 : state.strength / 100;
+        const grainAmt = bypass ? 0 : (state.grain / 100) * 32;
+        const vigAmt = bypass ? 0 : rcp.vignette;
+
+        const histR = new Uint32Array(64);
+        const histG = new Uint32Array(64);
+        const histB = new Uint32Array(64);
+
+        const cx = w * 0.5;
+        const cy = h * 0.5;
+        const maxDistSq = cx * cx + cy * cy;
+
+        for (let y = 0; y < h; y++) {
+          const dy = y - cy;
+          const dySq = dy * dy;
+          for (let x = 0; x < w; x++) {
+            const idx = (y * w + x) * 4;
+            const r0 = s[idx];
+            const g0 = s[idx + 1];
+            const b0 = s[idx + 2];
+
+            let r = r0;
+            let g = g0;
+            let b = b0;
+
+            if (amt > 0) {
+              if (rcp.mono) {
+                const lum = 0.299 * r0 + 0.587 * g0 + 0.114 * b0;
+                const c = (lum - 128) * rcp.contrast + 128;
+                r = r0 + (c - r0) * amt;
+                g = g0 + (c - g0) * amt;
+                b = b0 + (c - b0) * amt;
+              } else {
+                const lum = 0.299 * r0 + 0.587 * g0 + 0.114 * b0;
+                let sr = lum + (r0 - lum) * rcp.sat;
+                let sg = lum + (g0 - lum) * rcp.sat;
+                let sb = lum + (b0 - lum) * rcp.sat;
+
+                sr = (sr - 128) * rcp.contrast + 128 + rcp.warmR;
+                sg = (sg - 128) * rcp.contrast + 128 + rcp.warmG;
+                sb = (sb - 128) * rcp.contrast + 128 + rcp.warmB;
+
+                // Subtle split-tone shadows for GOLDEN & TOY
+                if (lum < 110 && state.recipe === 'golden') {
+                  sg += 6;
+                  sb += 4;
+                }
+
+                r = r0 + (sr - r0) * amt;
+                g = g0 + (sg - g0) * amt;
+                b = b0 + (sb - b0) * amt;
+              }
+            }
+
+            if (vigAmt > 0) {
+              const dx = x - cx;
+              const distNorm = (dx * dx + dySq) / maxDistSq;
+              const v = 1 - vigAmt * distNorm * 0.88;
+              r *= v;
+              g *= v;
+              b *= v;
+            }
+
+            if (grainAmt > 0) {
+              const n = (Math.sin(idx * 12.9898) * 43758.5453 % 1 - 0.5) * grainAmt;
+              r += n;
+              g += n;
+              b += n;
+            }
+
+            const fr = clamp(r) | 0;
+            const fg = clamp(g) | 0;
+            const fb = clamp(b) | 0;
+
+            d[idx] = fr;
+            d[idx + 1] = fg;
+            d[idx + 2] = fb;
+            d[idx + 3] = 255;
+
+            if ((x & 1) === 0 && (y & 1) === 0) {
+              histR[fr >> 2]++;
+              histG[fg >> 2]++;
+              histB[fb >> 2]++;
+            }
+          }
+        }
+
+        ctx.putImageData(out, 0, 0);
+
+        // Apply Black Mist highlight halation bloom
+        if (!bypass && state.mist > 0) {
+          gctx.clearRect(0, 0, glowCanvas.width, glowCanvas.height);
+          gctx.filter = 'brightness(1.35) contrast(1.8) blur(10px)';
+          gctx.drawImage(canvas, 0, 0, glowCanvas.width, glowCanvas.height);
+          gctx.filter = 'none';
+          ctx.save();
+          ctx.globalCompositeOperation = 'screen';
+          ctx.globalAlpha = state.mist * 0.9;
+          ctx.drawImage(glowCanvas, 0, 0, w, h);
+          ctx.restore();
+        }
+
+        // Aspect ratio crop mask lines
+        drawAspectFrame(w, h);
+        drawHistogram(histR, histG, histB);
+        updateHUD();
+      }
+
+      function drawAspectFrame(w, h) {
+        const ratios = { '4:3': 4 / 3, '3:2': 3 / 2, '16:9': 16 / 9, '1:1': 1, '65:24': 65 / 24 };
+        const target = ratios[state.aspect] || (4 / 3);
+        const current = w / h;
+
+        let fw = w, fh = h;
+        if (target > current) {
+          fh = w / target;
+        } else {
+          fw = h * target;
+        }
+        const fx = (w - fw) / 2;
+        const fy = (h - fh) / 2;
+
+        if (Math.abs(fw - w) > 2 || Math.abs(fh - h) > 2) {
+          ctx.save();
+          ctx.fillStyle = 'rgba(7, 7, 6, 0.68)';
+          ctx.fillRect(0, 0, w, fy);
+          ctx.fillRect(0, fy + fh, w, h - (fy + fh));
+          ctx.fillRect(0, fy, fx, fh);
+          ctx.fillRect(fx + fw, fy, w - (fx + fw), fh);
+          ctx.strokeStyle = 'rgba(240, 165, 58, 0.65)';
+          ctx.lineWidth = 1.5;
+          ctx.strokeRect(fx + 0.5, fy + 0.5, fw - 1, fh - 1);
+          ctx.restore();
+        }
+      }
+
+      function drawHistogram(histR, histG, histB) {
+        const hw = histCanvas.width;
+        const hh = histCanvas.height;
+        hctx.clearRect(0, 0, hw, hh);
+
+        let maxVal = 1;
+        for (let i = 1; i < 63; i++) {
+          if (histR[i] > maxVal) maxVal = histR[i];
+          if (histG[i] > maxVal) maxVal = histG[i];
+          if (histB[i] > maxVal) maxVal = histB[i];
+        }
+
+        const channels = [
+          { arr: histR, color: 'rgba(235, 90, 72, 0.55)' },
+          { arr: histG, color: 'rgba(92, 206, 130, 0.55)' },
+          { arr: histB, color: 'rgba(90, 168, 245, 0.55)' }
+        ];
+
+        hctx.globalCompositeOperation = 'lighter';
+        channels.forEach(ch => {
+          hctx.fillStyle = ch.color;
+          hctx.beginPath();
+          hctx.moveTo(0, hh);
+          for (let i = 0; i < 64; i++) {
+            const x = (i / 63) * hw;
+            const y = hh - Math.min(1, ch.arr[i] / maxVal) * (hh - 4);
+            hctx.lineTo(x, y);
+          }
+          hctx.lineTo(hw, hh);
+          hctx.closePath();
+          hctx.fill();
+        });
+        hctx.globalCompositeOperation = 'source-over';
+      }
+
+      function updateHUD() {
+        const rcp = RECIPES[state.recipe];
+        const mistText = state.mist === 0 ? 'OFF' : state.mist === 0.125 ? '1/8' : state.mist === 0.25 ? '1/4' : '1/2';
+        recipeLabel.textContent = rcp.name;
+        strengthVal.textContent = state.strength + '%';
+        mistVal.textContent = mistText;
+        grainVal.textContent = state.grain + '%';
+        aspectVal.textContent = state.aspect;
+
+        if (state.comparingOriginal) {
+          overlayTag.textContent = '[BYPASS: ORIGINAL SENSOR]';
+          hudStatus.textContent = 'ORIGINAL · UNGRADED';
+        } else {
+          overlayTag.textContent = '[RECIPE: ' + rcp.name + ']';
+          hudStatus.textContent = rcp.name + ' · ' + state.strength + '% · MIST ' + mistText + ' · ' + state.aspect;
+        }
+      }
+
+      document.getElementById('recipeGroup').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-recipe]');
+        if (!btn) return;
+        document.querySelectorAll('#recipeGroup .recipe-pill').forEach(b => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        state.recipe = btn.dataset.recipe;
+        const rcp = RECIPES[state.recipe];
+        state.mist = rcp.mist;
+        state.grain = rcp.grain;
+        grainSlider.value = rcp.grain;
+        document.querySelectorAll('#mistGroup .seg-btn').forEach(b => {
+          b.classList.toggle('is-active', parseFloat(b.dataset.mist) === state.mist);
+        });
+        render();
+      });
+
+      strengthSlider.addEventListener('input', () => {
+        state.strength = parseInt(strengthSlider.value, 10);
+        render();
+      });
+
+      grainSlider.addEventListener('input', () => {
+        state.grain = parseInt(grainSlider.value, 10);
+        render();
+      });
+
+      document.getElementById('mistGroup').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-mist]');
+        if (!btn) return;
+        document.querySelectorAll('#mistGroup .seg-btn').forEach(b => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        state.mist = parseFloat(btn.dataset.mist);
+        render();
+      });
+
+      document.getElementById('aspectGroup').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-aspect]');
+        if (!btn) return;
+        document.querySelectorAll('#aspectGroup .seg-btn').forEach(b => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        state.aspect = btn.dataset.aspect;
+        render();
+      });
+
+      const holdBtn = document.getElementById('holdCompareBtn');
+      const setCompare = (flag) => {
+        if (state.comparingOriginal === flag) return;
+        state.comparingOriginal = flag;
+        render();
+      };
+      holdBtn.addEventListener('pointerdown', () => setCompare(true));
+      window.addEventListener('pointerup', () => setCompare(false));
+      holdBtn.addEventListener('pointerleave', () => setCompare(false));
+
+      document.getElementById('photoInput').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            state.customImage = img;
+            drawCustomSource(img);
+            resetSceneBtn.style.display = 'inline-block';
+            render();
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+
+      resetSceneBtn.addEventListener('click', () => {
+        state.customImage = null;
+        resetSceneBtn.style.display = 'none';
+        drawDefaultScene();
+        render();
+      });
+
+      drawDefaultScene();
+      render();
+    })();
+  </script>
+</body>
+</html>
