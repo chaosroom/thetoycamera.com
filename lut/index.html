@@ -506,14 +506,19 @@
         </div>
 
         <div class="vf-stage-footer">
+          <div class="vf-action-group" id="sceneGroup" role="group" aria-label="Sample photos">
+            <button type="button" class="vf-btn is-active" data-scene="street">Street</button>
+            <button type="button" class="vf-btn" data-scene="coast">Coast</button>
+            <button type="button" class="vf-btn" data-scene="night">Night</button>
+          </div>
           <div class="vf-action-group">
             <button type="button" class="vf-btn vf-btn--hold" id="holdCompareBtn">Hold to Compare Original</button>
-            <button type="button" class="vf-btn" id="resetSceneBtn" style="display:none;">Reset Sample Scene</button>
+            <button type="button" class="vf-btn" id="resetSceneBtn" style="display:none;">Back to Sample</button>
+            <label class="vf-btn vf-upload-label">
+              <span>Test Your Own Photo</span>
+              <input type="file" id="photoInput" accept="image/*">
+            </label>
           </div>
-          <label class="vf-btn vf-upload-label">
-            <span>Test Your Own Photo</span>
-            <input type="file" id="photoInput" accept="image/*">
-          </label>
         </div>
       </div>
 
@@ -567,9 +572,9 @@
         <div>
           <div class="control-block-label">
             <span>Film Grain</span>
-            <span class="control-val" id="grainVal">24%</span>
+            <span class="control-val" id="grainVal">22%</span>
           </div>
-          <input type="range" min="0" max="100" value="24" id="grainSlider" class="tactile-range">
+          <input type="range" min="0" max="100" value="22" id="grainSlider" class="tactile-range">
         </div>
 
         <div>
@@ -724,21 +729,30 @@
       glowCanvas.height = 150;
       const gctx = glowCanvas.getContext('2d');
 
+      const SAMPLES = {
+        street: '/assets/lut/sample-street.jpg',
+        coast:  '/assets/lut/sample-coast.jpg',
+        night:  '/assets/lut/sample-night.jpg'
+      };
+      const imageCache = {};
+
       const RECIPES = {
-        golden: { name: 'GOLDEN 200', vignette: 0.25, grain: 24, mist: 0.25, mono: false, sat: 1.18, contrast: 1.08, warmR: 18, warmG: 7, warmB: -16 },
-        slide:  { name: 'SLIDE 100',  vignette: 0.16, grain: 14, mist: 0.125, mono: false, sat: 1.34, contrast: 1.22, warmR: 4, warmG: 2, warmB: 10 },
-        toy:    { name: 'TOY CAMERA', vignette: 0.62, grain: 42, mist: 0.5, mono: false, sat: 0.94, contrast: 1.14, warmR: 10, warmG: 14, warmB: -12 },
-        mono:   { name: 'STREET MONO', vignette: 0.34, grain: 48, mist: 0.125, mono: true, sat: 0, contrast: 1.32, warmR: 0, warmG: 0, warmB: 0 }
+        golden: { name: 'GOLDEN 200', vignette: 0.22, grain: 22, mist: 0.25, mono: false, sat: 1.18, contrast: 1.10, warmR: 16, warmG: 7, warmB: -14, lift: 4 },
+        slide:  { name: 'SLIDE 100',  vignette: 0.16, grain: 14, mist: 0.125, mono: false, sat: 1.30, contrast: 1.22, warmR: 3, warmG: 2, warmB: 9, lift: 0 },
+        toy:    { name: 'TOY CAMERA', vignette: 0.60, grain: 38, mist: 0.5, mono: false, sat: 0.94, contrast: 1.15, warmR: 8, warmG: 14, warmB: -10, lift: 10 },
+        mono:   { name: 'STREET MONO', vignette: 0.34, grain: 44, mist: 0.125, mono: true, sat: 0, contrast: 1.34, warmR: 0, warmG: 0, warmB: 0, lift: 2 }
       };
 
       const state = {
+        scene: 'street',
         recipe: 'golden',
         strength: 100,
         mist: 0.25,
-        grain: 24,
+        grain: 22,
         aspect: '4:3',
         comparingOriginal: false,
-        customImage: null
+        customImage: null,
+        sourceReady: false
       };
 
       const hudStatus = document.getElementById('hudStatus');
@@ -752,103 +766,7 @@
       const grainSlider = document.getElementById('grainSlider');
       const resetSceneBtn = document.getElementById('resetSceneBtn');
 
-      function drawDefaultScene() {
-        const w = offscreen.width;
-        const h = offscreen.height;
-
-        // Golden-hour coastal street sky
-        const sky = octx.createLinearGradient(0, 0, 0, h * 0.65);
-        sky.addColorStop(0, '#2a6bb0');
-        sky.addColorStop(0.55, '#6fa5cf');
-        sky.addColorStop(1, '#f7c589');
-        octx.fillStyle = sky;
-        octx.fillRect(0, 0, w, h);
-
-        // Glowing sun disc for Black Mist test
-        const sun = octx.createRadialGradient(w * 0.72, h * 0.24, 6, w * 0.72, h * 0.24, 150);
-        sun.addColorStop(0, '#fffdf5');
-        sun.addColorStop(0.18, 'rgba(255, 238, 195, 0.92)');
-        sun.addColorStop(0.5, 'rgba(255, 194, 118, 0.36)');
-        sun.addColorStop(1, 'rgba(255, 194, 118, 0)');
-        octx.fillStyle = sun;
-        octx.fillRect(0, 0, w, h);
-
-        // Distant hills
-        octx.fillStyle = '#4c5f76';
-        octx.beginPath();
-        octx.moveTo(0, h * 0.6);
-        octx.quadraticCurveTo(w * 0.35, h * 0.44, w * 0.72, h * 0.56);
-        octx.lineTo(w, h * 0.52);
-        octx.lineTo(w, h);
-        octx.lineTo(0, h);
-        octx.closePath();
-        octx.fill();
-
-        // Warm sunlit facade on left
-        const wall = octx.createLinearGradient(0, h * 0.14, w * 0.52, h * 0.9);
-        wall.addColorStop(0, '#f2cfa0');
-        wall.addColorStop(1, '#c97a49');
-        octx.fillStyle = wall;
-        octx.fillRect(0, h * 0.14, w * 0.42, h * 0.72);
-
-        // Diagonal building shadow
-        octx.fillStyle = 'rgba(42, 32, 46, 0.42)';
-        octx.beginPath();
-        octx.moveTo(0, h * 0.46);
-        octx.lineTo(w * 0.42, h * 0.26);
-        octx.lineTo(w * 0.42, h * 0.86);
-        octx.lineTo(0, h * 0.86);
-        octx.closePath();
-        octx.fill();
-
-        // Teal cafe awning & warm window light
-        octx.fillStyle = '#1b7a78';
-        octx.fillRect(w * 0.08, h * 0.52, w * 0.28, 34);
-        octx.fillStyle = '#241b17';
-        octx.fillRect(w * 0.12, h * 0.58, w * 0.16, h * 0.27);
-        octx.fillStyle = '#ffd584';
-        octx.fillRect(w * 0.15, h * 0.62, 32, 36);
-
-        // Foreground street & crosswalk
-        const street = octx.createLinearGradient(0, h * 0.78, 0, h);
-        street.addColorStop(0, '#5a4e46');
-        street.addColorStop(1, '#26211e');
-        octx.fillStyle = street;
-        octx.fillRect(0, h * 0.78, w, h * 0.22);
-
-        octx.fillStyle = 'rgba(246, 232, 206, 0.72)';
-        for (let i = 0; i < 4; i++) {
-          octx.beginPath();
-          octx.moveTo(w * (0.28 + i * 0.16), h * 0.83);
-          octx.lineTo(w * (0.37 + i * 0.16), h * 0.83);
-          octx.lineTo(w * (0.33 + i * 0.16), h * 0.96);
-          octx.lineTo(w * (0.23 + i * 0.16), h * 0.96);
-          octx.closePath();
-          octx.fill();
-        }
-
-        // Palm leaves silhouette + specular streetlamp
-        octx.fillStyle = '#2d5c3b';
-        for (let i = -2; i <= 2; i++) {
-          octx.beginPath();
-          octx.ellipse(w * 0.84 + i * 24, h * 0.44 + Math.abs(i) * 8, 56, 10, i * 0.35, 0, Math.PI * 2);
-          octx.fill();
-        }
-        octx.fillStyle = '#26211d';
-        octx.fillRect(w * 0.835, h * 0.44, 10, h * 0.36);
-
-        // Bright vintage car taillight / neon accent
-        octx.fillStyle = '#e44d3a';
-        octx.beginPath();
-        octx.arc(w * 0.58, h * 0.73, 13, 0, Math.PI * 2);
-        octx.fill();
-        octx.fillStyle = '#fff5d6';
-        octx.beginPath();
-        octx.arc(w * 0.58, h * 0.73, 5, 0, Math.PI * 2);
-        octx.fill();
-      }
-
-      function drawCustomSource(img) {
+      function drawCoverImage(img) {
         const w = offscreen.width;
         const h = offscreen.height;
         octx.fillStyle = '#070706';
@@ -857,6 +775,33 @@
         const dw = img.width * scale;
         const dh = img.height * scale;
         octx.drawImage(img, (w - dw) / 2, (h - dh) / 2, dw, dh);
+        state.sourceReady = true;
+      }
+
+      function loadSampleScene(sceneKey) {
+        state.scene = sceneKey;
+        state.customImage = null;
+        resetSceneBtn.style.display = 'none';
+        document.querySelectorAll('#sceneGroup [data-scene]').forEach(b => {
+          b.classList.toggle('is-active', b.dataset.scene === sceneKey);
+        });
+
+        if (imageCache[sceneKey]) {
+          drawCoverImage(imageCache[sceneKey]);
+          render();
+          return;
+        }
+
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = () => {
+          imageCache[sceneKey] = img;
+          if (state.scene === sceneKey && !state.customImage) {
+            drawCoverImage(img);
+            render();
+          }
+        };
+        img.src = SAMPLES[sceneKey];
       }
 
       function clamp(v) {
@@ -864,6 +809,7 @@
       }
 
       function render() {
+        if (!state.sourceReady) return;
         const w = canvas.width;
         const h = canvas.height;
         const rcp = RECIPES[state.recipe];
@@ -875,7 +821,7 @@
         const d = out.data;
 
         const amt = bypass ? 0 : state.strength / 100;
-        const grainAmt = bypass ? 0 : (state.grain / 100) * 32;
+        const grainAmt = bypass ? 0 : (state.grain / 100) * 34;
         const vigAmt = bypass ? 0 : rcp.vignette;
 
         const histR = new Uint32Array(64);
@@ -901,8 +847,8 @@
 
             if (amt > 0) {
               if (rcp.mono) {
-                const lum = 0.299 * r0 + 0.587 * g0 + 0.114 * b0;
-                const c = (lum - 128) * rcp.contrast + 128;
+                const lum = 0.38 * r0 + 0.50 * g0 + 0.12 * b0;
+                const c = (lum - 128) * rcp.contrast + 128 + rcp.lift;
                 r = r0 + (c - r0) * amt;
                 g = g0 + (c - g0) * amt;
                 b = b0 + (c - b0) * amt;
@@ -912,13 +858,12 @@
                 let sg = lum + (g0 - lum) * rcp.sat;
                 let sb = lum + (b0 - lum) * rcp.sat;
 
-                sr = (sr - 128) * rcp.contrast + 128 + rcp.warmR;
-                sg = (sg - 128) * rcp.contrast + 128 + rcp.warmG;
-                sb = (sb - 128) * rcp.contrast + 128 + rcp.warmB;
+                sr = (sr - 128) * rcp.contrast + 128 + rcp.warmR + rcp.lift;
+                sg = (sg - 128) * rcp.contrast + 128 + rcp.warmG + rcp.lift;
+                sb = (sb - 128) * rcp.contrast + 128 + rcp.warmB + rcp.lift;
 
-                // Subtle split-tone shadows for GOLDEN & TOY
-                if (lum < 110 && state.recipe === 'golden') {
-                  sg += 6;
+                if (lum < 105 && state.recipe === 'golden') {
+                  sg += 5;
                   sb += 4;
                 }
 
@@ -931,14 +876,16 @@
             if (vigAmt > 0) {
               const dx = x - cx;
               const distNorm = (dx * dx + dySq) / maxDistSq;
-              const v = 1 - vigAmt * distNorm * 0.88;
+              const v = 1 - vigAmt * distNorm * 0.86;
               r *= v;
               g *= v;
               b *= v;
             }
 
             if (grainAmt > 0) {
-              const n = (Math.sin(idx * 12.9898) * 43758.5453 % 1 - 0.5) * grainAmt;
+              let hval = Math.imul(idx + 1, 2654435761) ^ Math.imul(y + 1, 374761393);
+              hval = Math.imul(hval ^ (hval >>> 13), 1274126177);
+              const n = (((hval >>> 0) / 4294967295) - 0.5) * grainAmt;
               r += n;
               g += n;
               b += n;
@@ -966,12 +913,12 @@
         // Apply Black Mist highlight halation bloom
         if (!bypass && state.mist > 0) {
           gctx.clearRect(0, 0, glowCanvas.width, glowCanvas.height);
-          gctx.filter = 'brightness(1.35) contrast(1.8) blur(10px)';
+          gctx.filter = 'brightness(0.85) contrast(2.2) blur(10px)';
           gctx.drawImage(canvas, 0, 0, glowCanvas.width, glowCanvas.height);
           gctx.filter = 'none';
           ctx.save();
           ctx.globalCompositeOperation = 'screen';
-          ctx.globalAlpha = state.mist * 0.9;
+          ctx.globalAlpha = state.mist * 0.85;
           ctx.drawImage(glowCanvas, 0, 0, w, h);
           ctx.restore();
         }
@@ -1113,9 +1060,16 @@
         state.comparingOriginal = flag;
         render();
       };
+      document.getElementById('sceneGroup').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-scene]');
+        if (!btn) return;
+        loadSampleScene(btn.dataset.scene);
+      });
+
       holdBtn.addEventListener('pointerdown', () => setCompare(true));
       window.addEventListener('pointerup', () => setCompare(false));
       holdBtn.addEventListener('pointerleave', () => setCompare(false));
+      holdBtn.addEventListener('pointercancel', () => setCompare(false));
 
       document.getElementById('photoInput').addEventListener('change', (e) => {
         const file = e.target.files && e.target.files[0];
@@ -1125,7 +1079,7 @@
           const img = new Image();
           img.onload = () => {
             state.customImage = img;
-            drawCustomSource(img);
+            drawCoverImage(img);
             resetSceneBtn.style.display = 'inline-block';
             render();
           };
@@ -1135,14 +1089,10 @@
       });
 
       resetSceneBtn.addEventListener('click', () => {
-        state.customImage = null;
-        resetSceneBtn.style.display = 'none';
-        drawDefaultScene();
-        render();
+        loadSampleScene(state.scene);
       });
 
-      drawDefaultScene();
-      render();
+      loadSampleScene('street');
     })();
   </script>
 </body>
