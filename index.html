@@ -134,9 +134,10 @@
 
     .app-card-top {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
     }
 
     .app-identity {
@@ -373,7 +374,34 @@
       }
     }
 
-    @media (max-width: 500px) {
+    @media (max-width: 560px) {
+      .hero {
+        padding: 28px 0 24px;
+      }
+
+      .hero-panel {
+        padding: 24px 18px;
+      }
+
+      .section-head {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+        margin: 34px 0 16px;
+      }
+
+      .app-card-body {
+        padding: 20px 20px 16px;
+      }
+
+      .app-card-actions {
+        padding: 0 20px 20px;
+      }
+
+      .app-card-actions .btn {
+        flex: 1 1 auto;
+      }
+
       .app-preview-stage {
         grid-template-columns: 84px 1fr;
       }
@@ -455,8 +483,8 @@
           <div class="app-preview-stage">
             <img src="/assets/lut/01-viewfinder.jpg" alt="LUT Camera live viewfinder screenshot" class="app-preview-thumb" loading="lazy">
             <div class="app-preview-copy">
-              <strong>Interactive Experience: Live Viewfinder Lab</strong>
-              <span>Switch between <code>GOLDEN 200</code>, <code>SLIDE 100</code>, <code>TOY CAMERA</code>, and <code>STREET MONO</code>, dial Black Mist &amp; Grain, check the live RGB histogram, or test your own photo in-browser.</span>
+              <strong>Interactive Preview: App Video &amp; Viewfinder Lab</strong>
+              <span>Watch the app preview in action, switch between <code>GOLDEN 200</code>, <code>SLIDE 100</code>, <code>TOY CAMERA</code>, and <code>STREET MONO</code>, dial Black Mist &amp; Grain, or test your own photo in-browser.</span>
             </div>
           </div>
         </div>

@@ -35,6 +35,7 @@ html {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
@@ -43,6 +44,7 @@ body {
   background: var(--bg-studio);
   color: var(--ink-primary);
   line-height: 1.55;
+  overflow-x: clip;
 }
 
 a {
@@ -173,13 +175,15 @@ body.theme-dark .site-nav a[aria-current="page"] {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 11px 18px;
+  min-height: 44px;
+  padding: 10px 18px;
   border-radius: var(--radius-pill);
   font-size: 0.9rem;
   font-weight: 600;
   text-decoration: none;
   border: 1px solid transparent;
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
   transition: transform 0.14s ease, box-shadow 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
 }
 
@@ -273,21 +277,41 @@ body.theme-dark .site-footer {
   text-decoration: underline;
 }
 
-@media (max-width: 680px) {
+@media (max-width: 720px) {
   .container {
     padding-inline: 16px;
   }
 
   .site-header-inner {
-    padding-block: 10px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    padding: 10px 0;
+    min-height: auto;
   }
 
   .site-nav {
-    gap: 4px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 6px;
+    padding-bottom: 2px;
+  }
+
+  .site-nav::-webkit-scrollbar {
+    display: none;
   }
 
   .site-nav a {
-    padding: 5px 10px;
-    font-size: 0.82rem;
+    white-space: nowrap;
+    flex-shrink: 0;
+    padding: 7px 12px;
+    font-size: 0.84rem;
+  }
+
+  .site-footer {
+    margin-top: 56px;
+    padding: 28px 0 36px;
   }
 }

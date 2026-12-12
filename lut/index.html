@@ -14,25 +14,31 @@
     }
 
     .lut-hero {
-      padding: 48px 0 32px;
-      display: flex;
-      flex-wrap: wrap;
+      padding: 44px 0 36px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(240px, 310px);
       align-items: center;
-      justify-content: space-between;
-      gap: 24px;
+      gap: 36px;
     }
 
     .lut-hero-left {
       display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 18px;
+      max-width: 640px;
+    }
+
+    .lut-hero-header {
+      display: flex;
       align-items: center;
-      gap: 20px;
-      max-width: 680px;
+      gap: 18px;
     }
 
     .lut-icon {
-      width: 84px;
-      height: 84px;
-      border-radius: 20px;
+      width: 78px;
+      height: 78px;
+      border-radius: 19px;
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
       border: 1px solid rgba(255, 255, 255, 0.14);
       flex-shrink: 0;
@@ -42,7 +48,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 10px;
+      margin-bottom: 6px;
     }
 
     .lut-stamp {
@@ -65,8 +71,8 @@
     }
 
     .lut-hero h1 {
-      margin: 0 0 8px;
-      font-size: clamp(1.9rem, 4vw, 2.75rem);
+      margin: 0;
+      font-size: clamp(1.85rem, 4vw, 2.75rem);
       letter-spacing: -0.03em;
       line-height: 1.08;
     }
@@ -80,6 +86,94 @@
       margin: 0;
       color: #b7b0a4;
       font-size: 1.04rem;
+      line-height: 1.6;
+    }
+
+    .lut-quick-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .lut-quick-pill {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: rgba(240, 165, 58, 0.12);
+      color: #f4b961;
+      border: 1px solid rgba(240, 165, 58, 0.28);
+    }
+
+    .lut-hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 4px;
+    }
+
+    .btn-dark-ghost {
+      background: rgba(255, 255, 255, 0.07);
+      color: #f4f1ea;
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+
+    .btn-dark-ghost:hover {
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    /* App Preview Phone Frame */
+    .preview-phone-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .preview-bezel {
+      width: 100%;
+      max-width: 288px;
+      padding: 10px;
+      border-radius: 38px;
+      background: linear-gradient(155deg, #35312c 0%, #171513 55%, #2a2520 100%);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow:
+        0 26px 60px rgba(0, 0, 0, 0.72),
+        inset 0 1px 1px rgba(255, 255, 255, 0.22);
+    }
+
+    .preview-screen {
+      position: relative;
+      border-radius: 28px;
+      overflow: hidden;
+      background: #070706;
+      aspect-ratio: 886 / 1920;
+    }
+
+    .preview-screen video {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      cursor: pointer;
+    }
+
+    .preview-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .preview-meta {
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      color: #9e9689;
+      letter-spacing: 0.06em;
+      padding: 0 4px;
     }
 
     .btn-amber {
@@ -186,12 +280,17 @@
       font-family: var(--font-mono);
       font-size: 0.76rem;
       font-weight: 600;
+      min-height: 40px;
       padding: 8px 13px;
       border-radius: 8px;
       border: 1px solid #38322a;
       background: #221f1b;
       color: #e6e0d6;
       cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      touch-action: manipulation;
       transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
     }
 
@@ -252,6 +351,7 @@
     }
 
     .recipe-pill {
+      min-height: 44px;
       padding: 9px 10px;
       border-radius: 9px;
       border: 1px solid #322c25;
@@ -262,6 +362,9 @@
       font-weight: 600;
       text-align: left;
       cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
       transition: all 0.14s ease;
     }
 
@@ -304,6 +407,7 @@
     }
 
     .seg-btn {
+      min-height: 38px;
       padding: 7px 4px;
       border-radius: 7px;
       border: 1px solid #322c25;
@@ -313,6 +417,9 @@
       font-size: 0.72rem;
       font-weight: 600;
       cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
     }
 
     .seg-btn.is-active {
@@ -447,12 +554,65 @@
     }
 
     @media (max-width: 920px) {
+      .lut-hero {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .preview-bezel {
+        max-width: min(260px, 74vw);
+        margin-inline: auto;
+      }
+
       .viewfinder-shell {
         grid-template-columns: 1fr;
       }
 
       .features-grid {
         grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .lut-hero {
+        padding: 28px 0 24px;
+      }
+
+      .lut-hero-header {
+        align-items: flex-start;
+        gap: 14px;
+      }
+
+      .lut-icon {
+        width: 64px;
+        height: 64px;
+        border-radius: 15px;
+      }
+
+      .lut-hero-actions .btn {
+        flex: 1 1 auto;
+      }
+
+      .viewfinder-shell {
+        padding: 14px;
+        border-radius: 16px;
+        gap: 16px;
+      }
+
+      .vf-controls {
+        padding: 14px;
+      }
+
+      .feature-panel,
+      .pro-banner {
+        padding: 20px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .shots-strip {
+        grid-auto-columns: minmax(175px, 64vw);
+        -webkit-overflow-scrolling: touch;
       }
     }
   </style>
@@ -475,25 +635,49 @@
   </header>
 
   <main class="container">
-    <section class="lut-hero">
+    <section class="lut-hero" id="app-preview">
       <div class="lut-hero-left">
-        <img src="/assets/lut/icon.jpg" alt="LUT Camera icon" class="lut-icon" width="84" height="84">
-        <div>
-          <div class="lut-badge-row">
-            <span class="lut-stamp">[The Toy] LUT Camera</span>
-            <span class="lut-stamp lut-stamp--neutral">App Store: LUT Camera: Film Recipes</span>
+        <div class="lut-hero-header">
+          <img src="/assets/lut/icon.jpg" alt="LUT Camera icon" class="lut-icon" width="78" height="78">
+          <div>
+            <div class="lut-badge-row">
+              <span class="lut-stamp">[The Toy] LUT Camera</span>
+              <span class="lut-stamp lut-stamp--neutral">App Store: LUT Camera: Film Recipes</span>
+            </div>
+            <h1>What you see in the viewfinder is what you get.</h1>
           </div>
-          <h1>What you see in the viewfinder is what you get.</h1>
-          <p>Bring your own <code>.cube</code> LUTs, dial in black mist, film grain, and vignette live, and shoot photos or 4K60 video in your exact color style.</p>
+        </div>
+        <p>Bring your own <code>.cube</code> LUTs, dial in black mist, film grain, and vignette live, and shoot photos or 4K60 video in your exact color style.</p>
+        <div class="lut-quick-pills">
+          <span class="lut-quick-pill">17/33/65-PT .CUBE</span>
+          <span class="lut-quick-pill">48MP + PRORAW</span>
+          <span class="lut-quick-pill">4K60 + APPLE LOG</span>
+          <span class="lut-quick-pill">QR RECIPES</span>
+        </div>
+        <div class="lut-hero-actions">
+          <a href="https://apps.apple.com/us/app/lut-camera-film-recipes/id6841754724" target="_blank" rel="noopener" class="btn btn-amber">Download Free on App Store ↗</a>
+          <a href="#viewfinder-lab" class="btn btn-dark-ghost">Try Viewfinder Lab ↓</a>
         </div>
       </div>
-      <div>
-        <a href="https://apps.apple.com/us/app/lut-camera-film-recipes/id6841754724" target="_blank" rel="noopener" class="btn btn-amber">Download Free on App Store ↗</a>
+
+      <div class="preview-phone-wrap">
+        <div class="preview-bezel">
+          <div class="preview-screen">
+            <video id="appPreviewVideo" autoplay muted loop playsinline preload="metadata" poster="/assets/lut/preview-poster.jpg" aria-label="LUT Camera App Preview">
+              <source src="/assets/lut/app-preview.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+        <div class="preview-controls">
+          <button type="button" class="vf-btn" id="previewPlayBtn">Pause</button>
+          <button type="button" class="vf-btn" id="previewMuteBtn">Unmute</button>
+          <span class="preview-meta">0:27 APP PREVIEW</span>
+        </div>
       </div>
     </section>
 
     <!-- Interactive Viewfinder & Recipe Lab -->
-    <section class="viewfinder-shell" aria-label="Interactive Viewfinder and Recipe Lab">
+    <section class="viewfinder-shell" id="viewfinder-lab" aria-label="Interactive Viewfinder and Recipe Lab">
       <div class="vf-stage-wrap">
         <div class="vf-hud-top">
           <span class="vf-hud-live"><span class="vf-dot"></span> LIVE VIEWFINDER LAB</span>
@@ -1093,6 +1277,41 @@
       });
 
       loadSampleScene('street');
+
+      // Hero App Preview Video Controls
+      const previewVideo = document.getElementById('appPreviewVideo');
+      const previewPlayBtn = document.getElementById('previewPlayBtn');
+      const previewMuteBtn = document.getElementById('previewMuteBtn');
+
+      function syncPreviewButtons() {
+        previewPlayBtn.textContent = previewVideo.paused ? 'Play' : 'Pause';
+        previewMuteBtn.textContent = previewVideo.muted ? 'Unmute' : 'Mute';
+        previewMuteBtn.classList.toggle('is-active', !previewVideo.muted);
+      }
+
+      function togglePlay() {
+        if (previewVideo.paused) {
+          previewVideo.play().catch(() => {});
+        } else {
+          previewVideo.pause();
+        }
+        syncPreviewButtons();
+      }
+
+      previewPlayBtn.addEventListener('click', togglePlay);
+      previewVideo.addEventListener('click', togglePlay);
+      previewVideo.addEventListener('play', syncPreviewButtons);
+      previewVideo.addEventListener('pause', syncPreviewButtons);
+
+      previewMuteBtn.addEventListener('click', () => {
+        previewVideo.muted = !previewVideo.muted;
+        if (!previewVideo.muted && previewVideo.paused) {
+          previewVideo.play().catch(() => {});
+        }
+        syncPreviewButtons();
+      });
+
+      syncPreviewButtons();
     })();
   </script>
 </body>
