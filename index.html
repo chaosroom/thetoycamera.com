@@ -399,6 +399,45 @@
       color: var(--ink-secondary);
     }
 
+    .maker-note {
+      margin-top: 32px;
+      padding: 28px 30px;
+      border-radius: var(--radius-lg);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .maker-note-copy {
+      max-width: 46rem;
+    }
+
+    .maker-note-copy h2 {
+      margin: 12px 0 8px;
+      font-size: clamp(1.22rem, 2.2vw, 1.5rem);
+      letter-spacing: -0.025em;
+    }
+
+    .maker-note-copy p {
+      margin: 0;
+      font-size: 0.96rem;
+      color: var(--ink-secondary);
+      line-height: 1.62;
+    }
+
+    .maker-sig {
+      margin-top: 10px !important;
+      font-family: var(--font-mono);
+      font-size: 0.84rem !important;
+      font-weight: 700;
+      color: var(--ink-primary) !important;
+    }
+
     @media (max-width: 1060px) {
       .apps-grid {
         grid-template-columns: 1fr;
@@ -449,6 +488,10 @@
         width: 84px;
         height: 112px;
       }
+
+      .maker-note {
+        padding: 22px 18px;
+      }
     }
   </style>
 </head>
@@ -464,6 +507,7 @@
         <a href="/lut/">LUT Camera</a>
         <a href="/photo-backup/">Photo Backup</a>
         <a href="/gps/">GPS Tagger</a>
+        <a href="/about/">About</a>
         <a href="/support/">Support</a>
         <a href="/privacy/">Privacy</a>
       </nav>
@@ -475,6 +519,7 @@
       <div class="hero-panel vf-corners">
         <div class="hero-meta">
           <span class="toy-stamp">[03 PUBLISHED APPS]</span>
+          <span class="toy-stamp">[PHOTOGRAPHER-BUILT]</span>
           <span class="toy-stamp">[ZERO TRACKING]</span>
           <span class="toy-stamp">[IOS NATIVE]</span>
         </div>
@@ -482,7 +527,7 @@
           <span class="toy-bracket"><span class="toy-bracket-mark">[</span>The Toy<span class="toy-bracket-mark">]</span></span>Camera
         </h1>
         <p class="hero-lead">
-          Indie photography apps built like small, deliberate pieces of hardware—from shooting live film recipes through your own <code>.cube</code> LUTs, to GPS-tagging camera RAWs by QR clock sync, to backing up every memory straight to storage you own at home.
+          Built by a photographer, for my own workflow—and shared with yours. Trained on 4×5 film at ArtCenter and forged through a career in tech, [The Toy] Camera is a collection of small, deliberate iOS tools I built to remove real friction from shooting, traveling, and archiving photos.
         </p>
       </div>
     </section>
@@ -617,6 +662,18 @@
       </article>
     </section>
 
+    <section class="maker-note vf-corners" aria-label="From the maker">
+      <div class="maker-note-copy">
+        <span class="toy-stamp">[PHOTOGRAPHER FIRST · DEVELOPER SECOND]</span>
+        <h2>From 4×5 ground glass to iOS</h2>
+        <p>
+          I graduated from ArtCenter College of Design back in the 4×5 sheet-film era—and spent my career since working in technology. Every app here began as something I wanted for my own camera bag: seeing a film look live in the viewfinder, geotagging mirrorless shots without flaky manufacturer apps, and archiving family photos straight to home storage. I built them to improve my own workflow, and I hope you find them just as useful.
+        </p>
+        <p class="maker-sig">— Johnny</p>
+      </div>
+      <a href="/about/" class="btn btn-secondary">Read the full story →</a>
+    </section>
+
     <div class="section-head">
       <h2>How <span class="toy-bracket"><span class="toy-bracket-mark">[</span>The Toy<span class="toy-bracket-mark">]</span></span> builds</h2>
       <span class="section-code">[STUDIO MANIFESTO]</span>
@@ -661,6 +718,7 @@
         <a href="/lut/">LUT Camera</a>
         <a href="/photo-backup/">Photo Backup</a>
         <a href="/gps/">GPS Tagger</a>
+        <a href="/about/">About</a>
         <a href="/support/">Support</a>
         <a href="/privacy/">Privacy</a>
         <a href="mailto:support@thetoycamera.com">support@thetoycamera.com</a>

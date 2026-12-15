@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About — [The Toy] Camera</title>
+  <meta name="description" content="How Johnny, an ArtCenter 4x5 photography graduate and career technologist, built [The Toy] Camera tools for his own workflow and shared them with other photographers.">
+  <link rel="canonical" href="https://thetoycamera.com/about/">
+  <link rel="icon" type="image/jpeg" href="/assets/lut/icon.jpg">
+  <link rel="stylesheet" href="/assets/shared.css">
+  <style>
+    .about-wrap {
+      padding: 48px 0 24px;
+      max-width: 820px;
+    }
+
+    .about-hero {
+      padding: 36px 34px;
+      border-radius: var(--radius-lg);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-card);
+    }
+
+    .about-hero h1 {
+      margin: 14px 0 12px;
+      font-size: clamp(1.95rem, 4.2vw, 2.75rem);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+    }
+
+    .about-hero p {
+      margin: 0;
+      font-size: 1.06rem;
+      color: var(--ink-secondary);
+      line-height: 1.62;
+    }
+
+    .story-stack {
+      margin-top: 26px;
+      display: grid;
+      gap: 20px;
+    }
+
+    .story-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 28px 30px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .story-kicker {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent-coral);
+      margin-bottom: 8px;
+    }
+
+    .story-card h2 {
+      margin: 0 0 10px;
+      font-size: 1.24rem;
+      letter-spacing: -0.02em;
+    }
+
+    .story-card p {
+      margin: 0;
+      color: var(--ink-secondary);
+      font-size: 0.96rem;
+      line-height: 1.68;
+    }
+
+    .story-card p + p {
+      margin-top: 12px;
+    }
+
+    .bag-list {
+      margin-top: 16px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .bag-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: var(--bg-studio);
+      border: 1px solid var(--border-subtle);
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+
+    .bag-item:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+    }
+
+    .bag-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 11px;
+      object-fit: cover;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+    }
+
+    .bag-item strong {
+      display: block;
+      font-size: 0.98rem;
+      margin-bottom: 3px;
+    }
+
+    .bag-item span {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+      line-height: 1.5;
+    }
+
+    .closing-card {
+      margin-top: 24px;
+      padding: 26px 30px;
+      border-radius: var(--radius-lg);
+      background: var(--bg-recessed);
+      border: 1px dashed var(--border-strong);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .closing-copy {
+      max-width: 34rem;
+    }
+
+    .closing-copy p {
+      margin: 0;
+      font-size: 0.96rem;
+      color: var(--ink-secondary);
+      line-height: 1.6;
+    }
+
+    .closing-sig {
+      margin-top: 8px !important;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--ink-primary) !important;
+    }
+
+    .closing-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    @media (max-width: 600px) {
+      .about-wrap {
+        padding: 28px 0 16px;
+      }
+
+      .about-hero,
+      .story-card,
+      .closing-card {
+        padding: 20px 18px;
+      }
+
+      .closing-actions,
+      .closing-actions .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container site-header-inner">
+      <a href="/" class="toy-wordmark">
+        <span class="toy-bracket"><span class="toy-bracket-mark">[</span>The Toy<span class="toy-bracket-mark">]</span></span>
+        <span>Camera</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="/">Studio</a>
+        <a href="/lut/">LUT Camera</a>
+        <a href="/photo-backup/">Photo Backup</a>
+        <a href="/gps/">GPS Tagger</a>
+        <a href="/about/" aria-current="page">About</a>
+        <a href="/support/">Support</a>
+        <a href="/privacy/">Privacy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="about-wrap">
+      <div class="about-hero vf-corners">
+        <span class="toy-stamp">[BEHIND THE VIEWFINDER]</span>
+        <h1>A photographer first. A developer second.</h1>
+        <p>
+          Hi, I'm <strong>Johnny</strong> — an ArtCenter photography graduate who spent a career in technology, building the small, focused camera tools I always wished existed in my own bag.
+        </p>
+      </div>
+
+      <div class="story-stack">
+        <article class="story-card">
+          <span class="story-kicker">[01 / GROUND GLASS TO GLASS SCREENS]</span>
+          <h2>Learned on 4×5 sheet film</h2>
+          <p>
+            I graduated from <strong>ArtCenter College of Design</strong> with a degree in photography back when making an image meant carrying a 4×5 field camera, ducking under a dark cloth, metering carefully, and loading sheet film one holder at a time.
+          </p>
+          <p>
+            Large format teaches habits that never really leave you: you frame deliberately inside the corners of the ground glass (that's where the <code>[ ]</code> brackets in <strong>[The Toy]</strong> come from), commit to your look before you press the shutter, and keep the negatives you make in binders you actually own.
+          </p>
+        </article>
+
+        <article class="story-card">
+          <span class="story-kicker">[02 / PHOTOGRAPHY &amp; TECH]</span>
+          <h2>Where two careers meet</h2>
+          <p>
+            My entire working career since school has been in technology. For years, photography stayed in my camera bag while software stayed on my desk. <strong>[The Toy] Camera</strong> is where those two passions finally came together.
+          </p>
+          <p>
+            Instead of turning photography into another feed, cloud subscription, or bloated utility, I try to make software feel like a tactile piece of camera hardware—fast, quiet, single-purpose, and respectful of your privacy.
+          </p>
+        </article>
+
+        <article class="story-card">
+          <span class="story-kicker">[03 / BUILT FOR MY OWN WORKFLOW FIRST]</span>
+          <h2>Tools born from real friction</h2>
+          <p>
+            None of these apps started from a market spreadsheet. Each one began because something in my own photography workflow annoyed me:
+          </p>
+
+          <div class="bag-list">
+            <a href="/lut/" class="bag-item">
+              <img src="/assets/lut/icon.jpg" alt="[The Toy] LUT Camera icon" class="bag-icon" width="48" height="48" loading="lazy">
+              <div>
+                <strong>[The Toy] LUT Camera →</strong>
+                <span>I wanted to see my own film color look live in the viewfinder before tripping the shutter—just like choosing a film stock before heading out.</span>
+              </div>
+            </a>
+
+            <a href="/gps/" class="bag-item">
+              <img src="/assets/gps/icon.jpg" alt="[The Toy] GPS Tagger icon" class="bag-icon" width="48" height="48" loading="lazy">
+              <div>
+                <strong>[The Toy] GPS Tagger →</strong>
+                <span>Shooting dedicated cameras shouldn't mean fighting flaky manufacturer Bluetooth apps just to record where a frame was made. Now my iPhone logs the walk quietly in my pocket.</span>
+              </div>
+            </a>
+
+            <a href="/photo-backup/" class="bag-item">
+              <img src="/assets/photo-backup/icon.jpg" alt="[The Toy] Photo Backup icon" class="bag-icon" width="48" height="48" loading="lazy">
+              <div>
+                <strong>[The Toy] Photo Backup →</strong>
+                <span>Just like sleeves of film negatives on a shelf, your family's original photos belong on storage inside your own home—not rented from a cloud forever.</span>
+              </div>
+            </a>
+          </div>
+        </article>
+      </div>
+
+      <aside class="closing-card">
+        <div class="closing-copy">
+          <p>I built these tools first to make my own shooting, traveling, and archiving calmer and more intentional—and I'm sharing them here in the hope that other photographers find them just as useful.</p>
+          <p class="closing-sig">— Johnny</p>
+        </div>
+        <div class="closing-actions">
+          <a href="/" class="btn btn-primary">Explore All Apps →</a>
+          <a href="mailto:support@thetoycamera.com" class="btn btn-secondary">Write to Johnny</a>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer-inner">
+      <div>
+        <span>© 2026</span>
+        <span class="toy-wordmark" style="margin-left: 6px;">
+          <span class="toy-bracket"><span class="toy-bracket-mark">[</span>The Toy<span class="toy-bracket-mark">]</span></span>
+          <span>Camera</span>
+        </span>
+      </div>
+      <div class="footer-links">
+        <a href="/">Studio</a>
+        <a href="/lut/">LUT Camera</a>
+        <a href="/photo-backup/">Photo Backup</a>
+        <a href="/gps/">GPS Tagger</a>
+        <a href="/about/">About</a>
+        <a href="/support/">Support</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="mailto:support@thetoycamera.com">support@thetoycamera.com</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
