@@ -484,7 +484,7 @@ body.theme-dark .more-from-card:hover {
 
 .more-from-card-left {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 14px;
   min-width: 0;
 }

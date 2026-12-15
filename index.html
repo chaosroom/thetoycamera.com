@@ -145,16 +145,10 @@
 
     .app-card-top {
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
+      flex-wrap: nowrap;
+      align-items: flex-start;
       justify-content: space-between;
       gap: 12px;
-    }
-
-    .app-identity {
-      display: flex;
-      align-items: center;
-      gap: 14px;
     }
 
     .app-icon {
@@ -166,22 +160,26 @@
       flex-shrink: 0;
     }
 
+    .app-heading-block {
+      min-width: 0;
+    }
+
     .app-title {
       margin: 0;
-      font-size: 1.38rem;
+      font-size: 1.24rem;
       line-height: 1.2;
       letter-spacing: -0.025em;
     }
 
     .app-title .toy-bracket {
-      font-size: 0.78em;
+      font-size: 0.8em;
       margin-right: 4px;
     }
 
     .app-store-subtitle {
       margin: 4px 0 0;
       font-family: var(--font-mono);
-      font-size: 0.75rem;
+      font-size: 0.73rem;
       opacity: 0.72;
     }
 
@@ -499,16 +497,15 @@
       <article class="app-card app-card--lut">
         <div class="app-card-body">
           <div class="app-card-top">
-            <div class="app-identity">
-              <img src="/assets/lut/icon.jpg" alt="[The Toy] LUT Camera app icon" class="app-icon" width="60" height="60">
-              <div>
-                <h3 class="app-title">
-                  <span class="toy-bracket"><span class="toy-bracket-mark">[</span>The Toy<span class="toy-bracket-mark">]</span></span>LUT Camera
-                </h3>
-                <p class="app-store-subtitle">App Store: [The Toy] LUT Camera</p>
-              </div>
-            </div>
+            <img src="/assets/lut/icon.jpg" alt="[The Toy] LUT Camera app icon" class="app-icon" width="60" height="60">
             <span class="app-price-tag">FREE + PRO</span>
+          </div>
+
+          <div class="app-heading-block">
+            <h3 class="app-title">
+              <span class="toy-bracket"><span class="toy-bracket-mark">[</span>The Toy<span class="toy-bracket-mark">]</span></span>LUT Camera
+            </h3>
+            <p class="app-store-subtitle">App Store: [The Toy] LUT Camera</p>
           </div>
 
           <p class="app-desc">
@@ -525,8 +522,8 @@
           <div class="app-preview-stage">
             <img src="/assets/lut/01-viewfinder.jpg" alt="[The Toy] LUT Camera live viewfinder screenshot" class="app-preview-thumb" loading="lazy">
             <div class="app-preview-copy">
-              <strong>Interactive Preview: Video &amp; Viewfinder Lab</strong>
-              <span>Watch the app preview, test <code>GOLDEN 200</code>, <code>SLIDE 100</code>, <code>TOY CAMERA</code> &amp; <code>STREET MONO</code>, dial Mist &amp; Grain, or upload your own photo.</span>
+              <strong>Interactive Video &amp; Viewfinder Lab</strong>
+              <span>Switch between <code>GOLDEN 200</code>, <code>SLIDE 100</code>, <code>TOY CAMERA</code> &amp; <code>STREET MONO</code>, dial mist &amp; grain, or test your own photo.</span>
             </div>
           </div>
         </div>
@@ -541,16 +538,15 @@
       <article class="app-card app-card--backup">
         <div class="app-card-body">
           <div class="app-card-top">
-            <div class="app-identity">
-              <img src="/assets/photo-backup/icon.jpg" alt="[The Toy] Photo Backup app icon" class="app-icon" width="60" height="60">
-              <div>
-                <h3 class="app-title">
-                  <span class="toy-bracket"><span class="toy-bracket-mark">[</span>The Toy<span class="toy-bracket-mark">]</span></span>Photo Backup
-                </h3>
-                <p class="app-store-subtitle">App Store: [The Toy] Photo Backup</p>
-              </div>
-            </div>
+            <img src="/assets/photo-backup/icon.jpg" alt="[The Toy] Photo Backup app icon" class="app-icon" width="60" height="60">
             <span class="app-price-tag">FREE</span>
+          </div>
+
+          <div class="app-heading-block">
+            <h3 class="app-title">
+              <span class="toy-bracket"><span class="toy-bracket-mark">[</span>The Toy<span class="toy-bracket-mark">]</span></span>Photo Backup
+            </h3>
+            <p class="app-store-subtitle">App Store: [The Toy] Photo Backup</p>
           </div>
 
           <p class="app-desc">
@@ -567,7 +563,7 @@
           <div class="app-preview-stage">
             <img src="/assets/photo-backup/01-home-light.jpg" alt="[The Toy] Photo Backup home screen screenshot" class="app-preview-thumb" loading="lazy">
             <div class="app-preview-copy">
-              <strong>Interactive Experience: Home Vault Simulator</strong>
+              <strong>Interactive Home Vault Simulator</strong>
               <span>Switch hardware skins, run an incremental NAS sync via LAN or Tailscale, check green-verified months, and estimate 5-year savings.</span>
             </div>
           </div>
@@ -583,16 +579,15 @@
       <article class="app-card app-card--gps">
         <div class="app-card-body">
           <div class="app-card-top">
-            <div class="app-identity">
-              <img src="/assets/gps/icon.jpg" alt="[The Toy] GPS Tagger app icon" class="app-icon" width="60" height="60">
-              <div>
-                <h3 class="app-title">
-                  <span class="toy-bracket"><span class="toy-bracket-mark">[</span>The Toy<span class="toy-bracket-mark">]</span></span>GPS Tagger
-                </h3>
-                <p class="app-store-subtitle">App Store: [The Toy] GPS Tagger</p>
-              </div>
-            </div>
+            <img src="/assets/gps/icon.jpg" alt="[The Toy] GPS Tagger app icon" class="app-icon" width="60" height="60">
             <span class="app-price-tag">FREE</span>
+          </div>
+
+          <div class="app-heading-block">
+            <h3 class="app-title">
+              <span class="toy-bracket"><span class="toy-bracket-mark">[</span>The Toy<span class="toy-bracket-mark">]</span></span>GPS Tagger
+            </h3>
+            <p class="app-store-subtitle">App Store: [The Toy] GPS Tagger</p>
           </div>
 
           <p class="app-desc">
