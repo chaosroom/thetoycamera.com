@@ -165,8 +165,8 @@
     .archive-grid {
       margin-top: 20px;
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
     }
 
     .archive-frame {
@@ -174,13 +174,10 @@
       background: #ffffff;
       border: 1px solid var(--border-subtle);
       border-radius: 12px;
-      padding: 12px 12px 10px;
+      padding: 10px;
       display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 10px;
-      text-align: left;
-      color: inherit;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
       transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
     }
@@ -195,7 +192,7 @@
 
     .archive-mat {
       width: 100%;
-      height: 220px;
+      height: 185px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -209,23 +206,6 @@
       width: auto;
       height: auto;
       object-fit: contain;
-    }
-
-    .archive-meta {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 8px;
-      padding-top: 6px;
-      border-top: 1px solid #efece4;
-      font-family: var(--font-mono);
-      font-size: 0.71rem;
-      color: var(--ink-muted);
-    }
-
-    .archive-title {
-      color: var(--ink-primary);
-      font-weight: 600;
     }
 
     /* Native-Scale Lightbox */
@@ -389,51 +369,27 @@
           <div class="archive-grid" id="archiveGrid">
             <button type="button" class="archive-frame" data-index="0">
               <span class="archive-mat"><img src="/assets/archive/01-pike-place.jpg" alt="Pike Place Market silhouette on warm sepia film" loading="lazy"></span>
-              <span class="archive-meta"><span class="archive-title">Pike Place</span><span>[01]</span></span>
             </button>
             <button type="button" class="archive-frame" data-index="1">
-              <span class="archive-mat"><img src="/assets/archive/02-studio-portrait.jpg" alt="Studio portrait on Polaroid film" loading="lazy"></span>
-              <span class="archive-meta"><span class="archive-title">Studio Light</span><span>[02]</span></span>
+              <span class="archive-mat"><img src="/assets/archive/04-subway.jpg" alt="Subway train car portrait on warm sepia film" loading="lazy"></span>
             </button>
             <button type="button" class="archive-frame" data-index="2">
-              <span class="archive-mat"><img src="/assets/archive/03-watch-typewriter.jpg" alt="Watch resting on vintage typewriter keys" loading="lazy"></span>
-              <span class="archive-meta"><span class="archive-title">Typewriter</span><span>[03]</span></span>
+              <span class="archive-mat"><img src="/assets/archive/05-window-light.jpg" alt="Soft window light portrait on toned film" loading="lazy"></span>
             </button>
             <button type="button" class="archive-frame" data-index="3">
-              <span class="archive-mat"><img src="/assets/archive/04-subway.jpg" alt="Subway train car portrait on warm sepia film" loading="lazy"></span>
-              <span class="archive-meta"><span class="archive-title">Subway</span><span>[04]</span></span>
+              <span class="archive-mat"><img src="/assets/archive/06-blue-pins.jpg" alt="Blue still life study of standing pins" loading="lazy"></span>
             </button>
             <button type="button" class="archive-frame" data-index="4">
-              <span class="archive-mat"><img src="/assets/archive/05-window-light.jpg" alt="Soft window light portrait on toned film" loading="lazy"></span>
-              <span class="archive-meta"><span class="archive-title">Window Light</span><span>[05]</span></span>
+              <span class="archive-mat"><img src="/assets/archive/07-chair-clock.jpg" alt="Miniature chair over warm clock face" loading="lazy"></span>
             </button>
             <button type="button" class="archive-frame" data-index="5">
-              <span class="archive-mat"><img src="/assets/archive/06-blue-pins.jpg" alt="Blue still life study of standing pins" loading="lazy"></span>
-              <span class="archive-meta"><span class="archive-title">Blue Study</span><span>[06]</span></span>
+              <span class="archive-mat"><img src="/assets/archive/08-street-organ.jpg" alt="Street organist framed on peel-apart film" loading="lazy"></span>
             </button>
             <button type="button" class="archive-frame" data-index="6">
-              <span class="archive-mat"><img src="/assets/archive/07-chair-clock.jpg" alt="Miniature chair over warm clock face" loading="lazy"></span>
-              <span class="archive-meta"><span class="archive-title">Time &amp; Chair</span><span>[07]</span></span>
+              <span class="archive-mat"><img src="/assets/archive/11-brick-wall.jpg" alt="Portrait facing courtyard block wall in overhead light" loading="lazy"></span>
             </button>
             <button type="button" class="archive-frame" data-index="7">
-              <span class="archive-mat"><img src="/assets/archive/08-street-organ.jpg" alt="Street organist framed on peel-apart film" loading="lazy"></span>
-              <span class="archive-meta"><span class="archive-title">Sidewalk Organ</span><span>[08]</span></span>
-            </button>
-            <button type="button" class="archive-frame" data-index="8">
-              <span class="archive-mat"><img src="/assets/archive/09-soft-portrait.jpg" alt="Soft focus sunglasses portrait on film" loading="lazy"></span>
-              <span class="archive-meta"><span class="archive-title">Soft Focus</span><span>[09]</span></span>
-            </button>
-            <button type="button" class="archive-frame" data-index="9">
-              <span class="archive-mat"><img src="/assets/archive/10-bottle-cap.jpg" alt="Macro bottle cap study in warm directional light" loading="lazy"></span>
-              <span class="archive-meta"><span class="archive-title">Macro Cap</span><span>[10]</span></span>
-            </button>
-            <button type="button" class="archive-frame" data-index="10">
-              <span class="archive-mat"><img src="/assets/archive/11-brick-wall.jpg" alt="Portrait facing courtyard block wall in overhead light" loading="lazy"></span>
-              <span class="archive-meta"><span class="archive-title">Courtyard</span><span>[11]</span></span>
-            </button>
-            <button type="button" class="archive-frame" data-index="11">
               <span class="archive-mat"><img src="/assets/archive/12-profile.jpg" alt="High-contrast monochrome profile portrait" loading="lazy"></span>
-              <span class="archive-meta"><span class="archive-title">Profile</span><span>[12]</span></span>
             </button>
           </div>
         </article>
@@ -525,7 +481,7 @@
         <img id="lightboxImg" alt="">
       </div>
       <div class="lightbox-bar">
-        <span id="lightboxCaption">[01 / 12] Pike Place</span>
+        <span id="lightboxCaption">[01 / 08]</span>
         <div class="lightbox-controls">
           <button type="button" class="lightbox-btn" id="lightboxPrev">Prev</button>
           <button type="button" class="lightbox-btn" id="lightboxNext">Next</button>
@@ -550,11 +506,10 @@
         current = (idx + frames.length) % frames.length;
         const btn = frames[current];
         const img = btn.querySelector('img');
-        const title = btn.querySelector('.archive-title').textContent;
         modalImg.src = img.src;
         modalImg.alt = img.alt;
         const num = String(current + 1).padStart(2, '0');
-        modalCap.textContent = '[' + num + ' / ' + String(frames.length).padStart(2, '0') + '] ' + title;
+        modalCap.textContent = '[' + num + ' / ' + String(frames.length).padStart(2, '0') + ']';
         modal.classList.add('is-open');
       }
 
