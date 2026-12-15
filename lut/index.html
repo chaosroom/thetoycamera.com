@@ -694,9 +694,9 @@
 
         <div class="vf-stage-footer">
           <div class="vf-action-group" id="sceneGroup" role="group" aria-label="Sample photos">
-            <button type="button" class="vf-btn is-active" data-scene="street">Street</button>
-            <button type="button" class="vf-btn" data-scene="coast">Coast</button>
-            <button type="button" class="vf-btn" data-scene="night">Night</button>
+            <button type="button" class="vf-btn is-active" data-scene="railyard">Rail Yard</button>
+            <button type="button" class="vf-btn" data-scene="pullman">Pullman</button>
+            <button type="button" class="vf-btn" data-scene="sleeper">Sleeper</button>
           </div>
           <div class="vf-action-group">
             <button type="button" class="vf-btn vf-btn--hold" id="holdCompareBtn">Hold to Compare Original</button>
@@ -949,9 +949,9 @@
       const gctx = glowCanvas.getContext('2d');
 
       const SAMPLES = {
-        street: '/assets/lut/sample-street.jpg',
-        coast:  '/assets/lut/sample-coast.jpg',
-        night:  '/assets/lut/sample-night.jpg'
+        railyard: '/assets/lut/sample-railyard.jpg',
+        pullman:  '/assets/lut/sample-pullman.jpg',
+        sleeper:  '/assets/lut/sample-sleeper.jpg'
       };
       const imageCache = {};
 
@@ -963,7 +963,7 @@
       };
 
       const state = {
-        scene: 'street',
+        scene: 'railyard',
         recipe: 'golden',
         strength: 100,
         mist: 0.25,
@@ -1311,7 +1311,7 @@
         loadSampleScene(state.scene);
       });
 
-      loadSampleScene('street');
+      loadSampleScene('railyard');
 
       // Hero App Preview Video Controls
       const previewVideo = document.getElementById('appPreviewVideo');
