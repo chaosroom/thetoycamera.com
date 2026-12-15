@@ -161,6 +161,165 @@
       gap: 10px;
     }
 
+    /* Curated Contact-Sheet Archive */
+    .archive-grid {
+      margin-top: 20px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .archive-frame {
+      appearance: none;
+      background: #ffffff;
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 12px 12px 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: left;
+      color: inherit;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+
+    .archive-frame:hover,
+    .archive-frame:focus-visible {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-card);
+      outline: none;
+    }
+
+    .archive-mat {
+      width: 100%;
+      height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+      overflow: hidden;
+    }
+
+    .archive-mat img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+    }
+
+    .archive-meta {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 6px;
+      border-top: 1px solid #efece4;
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      color: var(--ink-muted);
+    }
+
+    .archive-title {
+      color: var(--ink-primary);
+      font-weight: 600;
+    }
+
+    /* Native-Scale Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(18, 17, 15, 0.86);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .lightbox.is-open {
+      display: flex;
+    }
+
+    .lightbox-panel {
+      width: 100%;
+      max-width: 480px;
+      background: #ffffff;
+      color: var(--ink-primary);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .lightbox-stage {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #ffffff;
+    }
+
+    .lightbox-stage img {
+      max-width: 400px;
+      width: 100%;
+      max-height: 70vh;
+      height: auto;
+      object-fit: contain;
+    }
+
+    .lightbox-bar {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-subtle);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+    }
+
+    .lightbox-controls {
+      display: flex;
+      gap: 8px;
+    }
+
+    .lightbox-btn {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-studio);
+      color: var(--ink-primary);
+      cursor: pointer;
+    }
+
+    .lightbox-btn:hover {
+      background: var(--bg-recessed);
+    }
+
+    @media (max-width: 680px) {
+      .archive-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .archive-mat {
+        height: 170px;
+      }
+    }
+
     @media (max-width: 600px) {
       .about-wrap {
         padding: 28px 0 16px;
@@ -218,6 +377,65 @@
           <p>
             Large format teaches habits that never really leave you: you frame deliberately inside the corners of the ground glass (that's where the <code>[ ]</code> brackets in <strong>[The Toy]</strong> come from), commit to your look before you press the shutter, and keep the negatives you make in binders you actually own.
           </p>
+        </article>
+
+        <article class="story-card archive-card">
+          <span class="story-kicker">[SELECTED PRINTS · FILM &amp; POLAROID ARCHIVE]</span>
+          <h2>From the Art Center College of Design years</h2>
+          <p>
+            A small contact sheet of original film and Polaroid peel-apart prints from my time shooting large and medium format—the light, toning, and borders that still shape how I build camera software today. Click any frame to inspect at native print scale.
+          </p>
+
+          <div class="archive-grid" id="archiveGrid">
+            <button type="button" class="archive-frame" data-index="0">
+              <span class="archive-mat"><img src="/assets/archive/01-pike-place.jpg" alt="Pike Place Market silhouette on warm sepia film" loading="lazy"></span>
+              <span class="archive-meta"><span class="archive-title">Pike Place</span><span>[01]</span></span>
+            </button>
+            <button type="button" class="archive-frame" data-index="1">
+              <span class="archive-mat"><img src="/assets/archive/02-studio-portrait.jpg" alt="Studio portrait on Polaroid film" loading="lazy"></span>
+              <span class="archive-meta"><span class="archive-title">Studio Light</span><span>[02]</span></span>
+            </button>
+            <button type="button" class="archive-frame" data-index="2">
+              <span class="archive-mat"><img src="/assets/archive/03-watch-typewriter.jpg" alt="Watch resting on vintage typewriter keys" loading="lazy"></span>
+              <span class="archive-meta"><span class="archive-title">Typewriter</span><span>[03]</span></span>
+            </button>
+            <button type="button" class="archive-frame" data-index="3">
+              <span class="archive-mat"><img src="/assets/archive/04-subway.jpg" alt="Subway train car portrait on warm sepia film" loading="lazy"></span>
+              <span class="archive-meta"><span class="archive-title">Subway</span><span>[04]</span></span>
+            </button>
+            <button type="button" class="archive-frame" data-index="4">
+              <span class="archive-mat"><img src="/assets/archive/05-window-light.jpg" alt="Soft window light portrait on toned film" loading="lazy"></span>
+              <span class="archive-meta"><span class="archive-title">Window Light</span><span>[05]</span></span>
+            </button>
+            <button type="button" class="archive-frame" data-index="5">
+              <span class="archive-mat"><img src="/assets/archive/06-blue-pins.jpg" alt="Blue still life study of standing pins" loading="lazy"></span>
+              <span class="archive-meta"><span class="archive-title">Blue Study</span><span>[06]</span></span>
+            </button>
+            <button type="button" class="archive-frame" data-index="6">
+              <span class="archive-mat"><img src="/assets/archive/07-chair-clock.jpg" alt="Miniature chair over warm clock face" loading="lazy"></span>
+              <span class="archive-meta"><span class="archive-title">Time &amp; Chair</span><span>[07]</span></span>
+            </button>
+            <button type="button" class="archive-frame" data-index="7">
+              <span class="archive-mat"><img src="/assets/archive/08-street-organ.jpg" alt="Street organist framed on peel-apart film" loading="lazy"></span>
+              <span class="archive-meta"><span class="archive-title">Sidewalk Organ</span><span>[08]</span></span>
+            </button>
+            <button type="button" class="archive-frame" data-index="8">
+              <span class="archive-mat"><img src="/assets/archive/09-soft-portrait.jpg" alt="Soft focus sunglasses portrait on film" loading="lazy"></span>
+              <span class="archive-meta"><span class="archive-title">Soft Focus</span><span>[09]</span></span>
+            </button>
+            <button type="button" class="archive-frame" data-index="9">
+              <span class="archive-mat"><img src="/assets/archive/10-bottle-cap.jpg" alt="Macro bottle cap study in warm directional light" loading="lazy"></span>
+              <span class="archive-meta"><span class="archive-title">Macro Cap</span><span>[10]</span></span>
+            </button>
+            <button type="button" class="archive-frame" data-index="10">
+              <span class="archive-mat"><img src="/assets/archive/11-brick-wall.jpg" alt="Portrait facing courtyard block wall in overhead light" loading="lazy"></span>
+              <span class="archive-meta"><span class="archive-title">Courtyard</span><span>[11]</span></span>
+            </button>
+            <button type="button" class="archive-frame" data-index="11">
+              <span class="archive-mat"><img src="/assets/archive/12-profile.jpg" alt="High-contrast monochrome profile portrait" loading="lazy"></span>
+              <span class="archive-meta"><span class="archive-title">Profile</span><span>[12]</span></span>
+            </button>
+          </div>
         </article>
 
         <article class="story-card">
@@ -300,5 +518,67 @@
       </div>
     </div>
   </footer>
+
+  <div class="lightbox" id="archiveLightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxCaption">
+    <div class="lightbox-panel">
+      <div class="lightbox-stage">
+        <img id="lightboxImg" alt="">
+      </div>
+      <div class="lightbox-bar">
+        <span id="lightboxCaption">[01 / 12] Pike Place</span>
+        <div class="lightbox-controls">
+          <button type="button" class="lightbox-btn" id="lightboxPrev">Prev</button>
+          <button type="button" class="lightbox-btn" id="lightboxNext">Next</button>
+          <button type="button" class="lightbox-btn" id="lightboxClose">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const frames = Array.from(document.querySelectorAll('#archiveGrid .archive-frame'));
+      const modal = document.getElementById('archiveLightbox');
+      const modalImg = document.getElementById('lightboxImg');
+      const modalCap = document.getElementById('lightboxCaption');
+      const prevBtn = document.getElementById('lightboxPrev');
+      const nextBtn = document.getElementById('lightboxNext');
+      const closeBtn = document.getElementById('lightboxClose');
+      let current = 0;
+
+      function show(idx) {
+        current = (idx + frames.length) % frames.length;
+        const btn = frames[current];
+        const img = btn.querySelector('img');
+        const title = btn.querySelector('.archive-title').textContent;
+        modalImg.src = img.src;
+        modalImg.alt = img.alt;
+        const num = String(current + 1).padStart(2, '0');
+        modalCap.textContent = '[' + num + ' / ' + String(frames.length).padStart(2, '0') + '] ' + title;
+        modal.classList.add('is-open');
+      }
+
+      function close() {
+        modal.classList.remove('is-open');
+      }
+
+      frames.forEach((btn, idx) => {
+        btn.addEventListener('click', () => show(idx));
+      });
+
+      prevBtn.addEventListener('click', () => show(current - 1));
+      nextBtn.addEventListener('click', () => show(current + 1));
+      closeBtn.addEventListener('click', close);
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) close();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (!modal.classList.contains('is-open')) return;
+        if (e.key === 'Escape') close();
+        if (e.key === 'ArrowLeft') show(current - 1);
+        if (e.key === 'ArrowRight') show(current + 1);
+      });
+    })();
+  </script>
 </body>
 </html>
