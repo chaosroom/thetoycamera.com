@@ -1,0 +1,1315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>[The Toy] Photo Backup — Free Private NAS &amp; SMB Backup</title>
+  <meta name="description" content="Back up iPhone photos and videos directly to your Synology NAS or shared folder on Mac, Windows, or Linux. Completely free, original quality, zero cloud fees.">
+  <link rel="canonical" href="https://thetoycamera.com/photo-backup/">
+  <link rel="icon" type="image/jpeg" href="/assets/photo-backup/icon.jpg">
+  <link rel="stylesheet" href="/assets/shared.css">
+  <style>
+    body {
+      background:
+        linear-gradient(to right, rgba(24, 138, 104, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(24, 138, 104, 0.04) 1px, transparent 1px),
+        #f7f6f1;
+      background-size: 32px 32px;
+      color: #131a20;
+    }
+
+    .pb-hero {
+      padding: 44px 0 36px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(240px, 310px);
+      align-items: center;
+      gap: 36px;
+    }
+
+    .pb-hero-left {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .pb-hero-header {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .pb-icon {
+      width: 78px;
+      height: 78px;
+      border-radius: 18px;
+      box-shadow: 0 12px 28px rgba(19, 26, 32, 0.14);
+      border: 1px solid #d4ddd9;
+      flex-shrink: 0;
+    }
+
+    .pb-badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .pb-stamp {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      padding: 3px 9px;
+      border-radius: 5px;
+      background: rgba(24, 138, 104, 0.12);
+      color: #106a4f;
+      border: 1px solid rgba(24, 138, 104, 0.28);
+      text-transform: uppercase;
+    }
+
+    .pb-stamp--neutral {
+      background: #ffffff;
+      color: #4f5961;
+      border-color: #d2d9d6;
+    }
+
+    .pb-hero h1 {
+      margin: 0;
+      font-size: clamp(1.9rem, 3.8vw, 2.75rem);
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+    }
+
+    .pb-hero p {
+      margin: 0;
+      color: #4a545c;
+      font-size: 1.03rem;
+      max-width: 40rem;
+    }
+
+    .pb-quick-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pb-quick-pill {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: #ffffff;
+      border: 1px solid #d2ddd8;
+      color: #2c3840;
+    }
+
+    .pb-hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .btn-vault {
+      background: #188a68;
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .btn-vault:hover {
+      background: #137356;
+    }
+
+    /* Interactive Home Vault Simulator with Live Hardware Skins */
+    .vault-shell {
+      --pb-chassis: #EEEAE0;
+      --pb-surface: #F8F5EE;
+      --pb-recessed: #E5E0D5;
+      --pb-ink: #171614;
+      --pb-muted: #5A564E;
+      --pb-accent: #188a68;
+      --pb-accent-ink: #ffffff;
+      --pb-border: rgba(23, 22, 20, 0.14);
+
+      background: var(--pb-chassis);
+      color: var(--pb-ink);
+      border: 1px solid var(--pb-border);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 0 20px 52px rgba(19, 26, 32, 0.10);
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .vault-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--pb-border);
+      margin-bottom: 18px;
+    }
+
+    .vault-toolbar-sub {
+      font-size: 0.88rem;
+      color: var(--pb-muted);
+      margin-top: 3px;
+    }
+
+    .vault-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--pb-accent);
+      background: var(--pb-surface);
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--pb-border);
+    }
+
+    .vault-led {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--pb-accent);
+    }
+
+    .skin-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--pb-recessed);
+      border: 1px solid var(--pb-border);
+      margin-bottom: 18px;
+    }
+
+    .skin-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--pb-muted);
+    }
+
+    .skin-swatches {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .skin-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--pb-border);
+      background: var(--pb-surface);
+      color: var(--pb-ink);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .skin-btn.is-active {
+      border-color: var(--pb-accent);
+      box-shadow: 0 0 0 2px var(--pb-accent);
+    }
+
+    .skin-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, 0.25);
+      flex-shrink: 0;
+    }
+
+    .vault-controls-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .vault-group-label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--pb-muted);
+      margin-bottom: 8px;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip-btn {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--pb-border);
+      background: var(--pb-surface);
+      color: var(--pb-ink);
+      cursor: pointer;
+    }
+
+    .chip-btn.is-active {
+      background: var(--pb-accent);
+      color: var(--pb-accent-ink);
+      border-color: var(--pb-accent);
+    }
+
+    .vault-panels {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .vault-pane {
+      background: var(--pb-surface);
+      border: 1px solid var(--pb-border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .vault-pane-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--pb-ink);
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--pb-border);
+    }
+
+    .photo-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 11px;
+      border-radius: 9px;
+      background: var(--pb-chassis);
+      border: 1px solid var(--pb-border);
+      font-size: 0.84rem;
+    }
+
+    .photo-meta {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .photo-name {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.79rem;
+      color: var(--pb-ink);
+      overflow-wrap: anywhere;
+    }
+
+    .photo-sub {
+      font-size: 0.74rem;
+      color: var(--pb-muted);
+    }
+
+    .photo-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mini-toggle {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 4px 7px;
+      border-radius: 6px;
+      border: 1px solid var(--pb-border);
+      background: var(--pb-surface);
+      color: var(--pb-muted);
+      cursor: pointer;
+    }
+
+    .mini-toggle:hover {
+      color: var(--pb-ink);
+      border-color: var(--pb-ink);
+    }
+
+    .status-tag {
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .status-tag--pending {
+      background: #fff4df;
+      color: #8f5700;
+      border: 1px solid #f0d49c;
+    }
+
+    .status-tag--staging {
+      background: #e5f0ff;
+      color: #1e40af;
+      border: 1px solid #93c5fd;
+    }
+
+    .status-tag--safe {
+      background: #e3f6ee;
+      color: #0e6f51;
+      border: 1px solid #aee0ca;
+    }
+
+    .status-tag--freed {
+      background: #eaf0f4;
+      color: #485661;
+      border: 1px solid #cdd8df;
+    }
+
+    .status-tag--excluded {
+      background: #f2ece4;
+      color: #7c5c3e;
+      border: 1px solid #d9cbb8;
+    }
+
+    .vault-bridge {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-width: 175px;
+      padding: 14px 12px;
+      border-radius: 14px;
+      background: #14171a;
+      color: #f4f7f5;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+    }
+
+    .bridge-route {
+      color: #5adba9;
+      font-weight: 700;
+    }
+
+    .bridge-zero {
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: rgba(90, 219, 169, 0.14);
+      color: #7ee8be;
+      border: 1px solid rgba(90, 219, 169, 0.3);
+    }
+
+    .vault-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 1px solid var(--pb-border);
+    }
+
+    .vault-action-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .vault-btn-accent {
+      background: var(--pb-accent);
+      color: var(--pb-accent-ink);
+      font-weight: 700;
+    }
+
+    .vault-btn-ghost {
+      background: var(--pb-surface);
+      color: var(--pb-ink);
+      border-color: var(--pb-border);
+    }
+
+    .vault-log {
+      font-family: var(--font-mono);
+      font-size: 0.77rem;
+      color: var(--pb-muted);
+    }
+
+    /* 5-Year Cloud Savings Calculator */
+    .calc-panel {
+      margin-top: 28px;
+      background: #ffffff;
+      border: 1px solid #cfd9d4;
+      border-radius: 20px;
+      padding: 26px;
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .calc-panel h2 {
+      margin: 0 0 8px;
+      font-size: 1.35rem;
+      letter-spacing: -0.02em;
+    }
+
+    .calc-panel p {
+      margin: 0 0 16px;
+      color: #525f67;
+      font-size: 0.94rem;
+    }
+
+    .tier-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tier-btn {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 8px 13px;
+      border-radius: 9px;
+      border: 1px solid #cdd8d3;
+      background: #f6f9f7;
+      color: #212c33;
+      cursor: pointer;
+    }
+
+    .tier-btn.is-active {
+      background: #188a68;
+      color: #ffffff;
+      border-color: #188a68;
+    }
+
+    .calc-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .bar-row-head {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .bar-track {
+      height: 18px;
+      border-radius: 999px;
+      background: #ecf2ef;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .bar-fill--cloud {
+      background: linear-gradient(90deg, #df624d, #cf4630);
+    }
+
+    .bar-fill--free {
+      background: #188a68;
+    }
+
+    .savings-callout {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #eaf6f1;
+      border: 1px solid #bce3d3;
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #0e6f51;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 48px 0 20px;
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+    }
+
+    .section-heading span {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: #657179;
+    }
+
+    .shots-strip {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(195px, 220px);
+      gap: 16px;
+      overflow-x: auto;
+      padding-bottom: 12px;
+      scroll-snap-type: x mandatory;
+    }
+
+    .shot-card {
+      scroll-snap-align: start;
+      background: #ffffff;
+      border: 1px solid #cfd9d4;
+      border-radius: 16px;
+      padding: 10px;
+    }
+
+    .shot-card img {
+      width: 100%;
+      border-radius: 12px;
+    }
+
+    .shot-caption {
+      margin: 10px 4px 2px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: #4b575f;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .feature-panel {
+      background: #ffffff;
+      border: 1px solid #cfd9d4;
+      border-radius: 16px;
+      padding: 24px;
+    }
+
+    .feature-panel h3 {
+      margin: 0 0 12px;
+      font-size: 1rem;
+      font-family: var(--font-mono);
+      color: #106a4f;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .feature-panel ul {
+      margin: 0;
+      padding-left: 18px;
+      color: #364148;
+      font-size: 0.94rem;
+      display: grid;
+      gap: 8px;
+    }
+
+    @media (max-width: 940px) {
+      .pb-hero {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .vault-controls-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .vault-panels {
+        grid-template-columns: 1fr;
+      }
+
+      .vault-bridge {
+        min-width: 0;
+      }
+
+      .calc-panel,
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .pb-hero {
+        padding: 28px 0 24px;
+      }
+
+      .pb-hero-header {
+        align-items: flex-start;
+        gap: 14px;
+      }
+
+      .pb-icon {
+        width: 64px;
+        height: 64px;
+        border-radius: 15px;
+      }
+
+      .pb-hero-actions .btn {
+        flex: 1 1 auto;
+      }
+
+      .section-heading {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+        margin: 34px 0 16px;
+      }
+
+      .vault-shell {
+        padding: 16px;
+        border-radius: 16px;
+      }
+
+      .calc-panel,
+      .feature-panel {
+        padding: 20px;
+      }
+
+      .vault-action-btns .btn {
+        flex: 1 1 auto;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .shots-strip {
+        grid-auto-columns: minmax(175px, 64vw);
+        -webkit-overflow-scrolling: touch;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container site-header-inner">
+      <a href="/" class="toy-wordmark">
+        <span class="toy-bracket"><span class="toy-bracket-mark">[</span>The Toy<span class="toy-bracket-mark">]</span></span>
+        <span>Camera</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="/">Studio</a>
+        <a href="/lut/">LUT Camera</a>
+        <a href="/photo-backup/" aria-current="page">Photo Backup</a>
+        <a href="/gps/">GPS Tagger</a>
+        <a href="/support/">Support</a>
+        <a href="/privacy/">Privacy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="pb-hero" id="app-preview">
+      <div class="pb-hero-left">
+        <div class="pb-hero-header">
+          <img src="/assets/photo-backup/icon.jpg" alt="[The Toy] Photo Backup icon" class="pb-icon" width="78" height="78">
+          <div>
+            <div class="pb-badge-row">
+              <span class="pb-stamp">[The Toy] Photo Backup</span>
+              <span class="pb-stamp pb-stamp--neutral">100% Free · Formerly Homebound</span>
+            </div>
+            <h1>Your memories stay in your house, not someone else's cloud.</h1>
+          </div>
+        </div>
+        <p>Back up iPhone photos, Live Photos, and videos directly over SMB to your Synology, QNAP, TrueNAS, Unraid, Mac, Windows, or Linux shared folder—organized in full quality with zero cloud fees.</p>
+        <div class="pb-quick-pills">
+          <span class="pb-quick-pill">COMPLETELY FREE</span>
+          <span class="pb-quick-pill">ATOMIC .TMP WRITES</span>
+          <span class="pb-quick-pill">LOCAL ID SYNC</span>
+          <span class="pb-quick-pill">TAILSCALE AWAY</span>
+          <span class="pb-quick-pill">8 HARDWARE SKINS</span>
+        </div>
+        <div class="pb-hero-actions">
+          <a href="https://apps.apple.com/us/app/the-toy-photo-backup/id6838601674" target="_blank" rel="noopener" class="btn btn-vault">Download Free on App Store ↗</a>
+          <a href="#vault-simulator" class="btn btn-secondary">Try Home Vault Demo ↓</a>
+        </div>
+      </div>
+
+      <div class="preview-phone-wrap">
+        <div class="preview-bezel">
+          <div class="preview-screen">
+            <video id="pbPreviewVideo" autoplay muted loop playsinline preload="metadata" poster="/assets/photo-backup/preview-poster.jpg" aria-label="[The Toy] Photo Backup App Preview">
+              <source src="/assets/photo-backup/app-preview.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+        <div class="preview-controls">
+          <button type="button" class="preview-play-btn" id="pbPreviewPlayBtn">Pause</button>
+          <span class="preview-status-pill">0:22 APP PREVIEW</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Home Vault Sync Simulator -->
+    <section class="vault-shell" id="vault-simulator" aria-label="Interactive Home Vault Backup Simulator">
+      <div class="vault-toolbar">
+        <div>
+          <strong style="font-size:1.08rem;">Interactive Home Vault Simulator</strong>
+          <div class="vault-toolbar-sub">Test local-ID tracking (even older AirDrops), atomic <code>.tmp</code> SMB writes, Excluded-item toggles, and verify-before-freeing-space.</div>
+        </div>
+        <span class="vault-status-pill"><span class="vault-led"></span> <span id="vaultBadgeText">READY · SYNOLOGY NAS</span></span>
+      </div>
+
+      <div class="skin-bar" aria-label="Hardware finish switcher">
+        <span class="skin-label">Hardware Finish (Tactile Skins)</span>
+        <div class="skin-swatches" id="skinGroup">
+          <button type="button" class="skin-btn is-active" data-skin="putty"><span class="skin-dot" style="background:#EEEAE0;"></span>Warm Putty</button>
+          <button type="button" class="skin-btn" data-skin="obsidian"><span class="skin-dot" style="background:#141516;"></span>Obsidian</button>
+          <button type="button" class="skin-btn" data-skin="coral"><span class="skin-dot" style="background:#E84533;"></span>Putty &amp; Coral</button>
+          <button type="button" class="skin-btn" data-skin="cobalt"><span class="skin-dot" style="background:#2563EB;"></span>Cream &amp; Cobalt</button>
+          <button type="button" class="skin-btn" data-skin="orange"><span class="skin-dot" style="background:#FF5A1F;"></span>Charcoal &amp; Orange</button>
+          <button type="button" class="skin-btn" data-skin="olive"><span class="skin-dot" style="background:#6F775D;"></span>Olive &amp; Crimson</button>
+        </div>
+      </div>
+
+      <div class="vault-controls-grid">
+        <div>
+          <span class="vault-group-label">1. Home Destination</span>
+          <div class="chip-row" id="destGroup">
+            <button type="button" class="chip-btn is-active" data-dest="Synology NAS" data-path="/volume1/Photos">Synology NAS</button>
+            <button type="button" class="chip-btn" data-dest="QNAP / TrueNAS" data-path="/mnt/tank/Photos">QNAP / TrueNAS</button>
+            <button type="button" class="chip-btn" data-dest="Mac Shared Folder" data-path="/Users/you/Pictures">Mac Folder</button>
+            <button type="button" class="chip-btn" data-dest="Windows / Linux PC" data-path="//home-pc/PhotoBackup">PC / Linux</button>
+          </div>
+        </div>
+
+        <div>
+          <span class="vault-group-label">2. Network Path</span>
+          <div class="chip-row" id="netGroup">
+            <button type="button" class="chip-btn is-active" data-net="Home Wi-Fi (SMB LAN)">Home Wi-Fi (LAN)</button>
+            <button type="button" class="chip-btn" data-net="Away via Tailscale">Away via Tailscale</button>
+          </div>
+        </div>
+
+        <div>
+          <span class="vault-group-label">3. Automation Trigger</span>
+          <div class="chip-row" id="autoGroup">
+            <button type="button" class="chip-btn is-active" data-auto="Overnight Charging">Overnight Charging</button>
+            <button type="button" class="chip-btn" data-auto="Shortcuts Trigger">Shortcuts Trigger</button>
+            <button type="button" class="chip-btn" data-auto="Daily Schedule">Daily Schedule</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="vault-panels">
+        <div class="vault-pane">
+          <div class="vault-pane-head">
+            <span>iPhone Camera Roll (SQLite ID Log)</span>
+            <span id="phoneSummary">4 new · 1 synced</span>
+          </div>
+          <div id="phoneList"></div>
+        </div>
+
+        <div class="vault-bridge">
+          <div>ATOMIC SMB TRANSFER</div>
+          <div class="bridge-route" id="bridgeRoute">Home Wi-Fi (SMB LAN)</div>
+          <div style="font-size:1.3rem;">⇄</div>
+          <div id="bridgeAuto">Trigger: Overnight Charging</div>
+          <div class="bridge-zero">0 bytes sent to cloud</div>
+        </div>
+
+        <div class="vault-pane">
+          <div class="vault-pane-head">
+            <span id="nasHeader">Synology NAS (/volume1/Photos)</span>
+            <span id="nasSummary">1 verified</span>
+          </div>
+          <div id="nasList"></div>
+        </div>
+      </div>
+
+      <div class="vault-actions">
+        <div class="vault-action-btns">
+          <button type="button" class="btn vault-btn-accent" id="runBackupBtn">Run Smart Backup</button>
+          <button type="button" class="btn vault-btn-ghost" id="freeSpaceBtn">Verify &amp; Free Up Space</button>
+          <button type="button" class="btn vault-btn-ghost" id="resetSimBtn">Reset Demo</button>
+        </div>
+        <div class="vault-log" id="vaultLog">Click "Run Smart Backup" to stage .tmp uploads atomically into YYYY/MM/ folders.</div>
+      </div>
+    </section>
+
+    <!-- 5-Year Cloud Savings Calculator -->
+    <section class="calc-panel" aria-label="5-Year Cloud Storage Savings Calculator">
+      <div>
+        <h2>A free indie app vs. 5 years of cloud rent</h2>
+        <p>[The Toy] Photo Backup is now <strong>100% free</strong> with no subscription or IAP. Compare keeping everything on your own storage to 60 months of cloud photo plans.</p>
+        <div class="tier-buttons" id="tierGroup">
+          <button type="button" class="tier-btn" data-tier="200gb">200 GB Library ($2.99/mo)</button>
+          <button type="button" class="tier-btn is-active" data-tier="2tb">2 TB Library ($9.99/mo)</button>
+          <button type="button" class="tier-btn" data-tier="6tb">6 TB Library ($29.99/mo)</button>
+        </div>
+      </div>
+
+      <div class="calc-bars">
+        <div>
+          <div class="bar-row-head">
+            <span>Typical Cloud Storage (60 months)</span>
+            <span id="cloudCostLabel">$599.40</span>
+          </div>
+          <div class="bar-track">
+            <div class="bar-fill bar-fill--cloud" id="cloudBar" style="width: 100%;"></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="bar-row-head">
+            <span>[The Toy] Photo Backup (App Cost)</span>
+            <span>$0.00 FREE</span>
+          </div>
+          <div class="bar-track">
+            <div class="bar-fill bar-fill--free" id="pbBar" style="width: 2%;"></div>
+          </div>
+        </div>
+
+        <div class="savings-callout" id="savingsCallout">
+          5-year savings on 2 TB: $599.40 kept in your pocket.
+        </div>
+      </div>
+    </section>
+
+    <!-- Official App Store Screenshots -->
+    <div class="section-heading">
+      <h2>Inside the app</h2>
+      <span>[OFFICIAL APP STORE SCREENSHOTS]</span>
+    </div>
+
+    <div class="shots-strip">
+      <div class="shot-card">
+        <img src="/assets/photo-backup/01-home-light.jpg" alt="[The Toy] Photo Backup Warm Putty home screen" loading="lazy">
+        <div class="shot-caption">01 · Warm Putty Console</div>
+      </div>
+      <div class="shot-card">
+        <img src="/assets/photo-backup/02-folder-browser.jpg" alt="SMB share and folder browser with create folder" loading="lazy">
+        <div class="shot-caption">02 · SMB Folder Browser</div>
+      </div>
+      <div class="shot-card">
+        <img src="/assets/photo-backup/03-themes-picker.jpg" alt="8 tactile hardware skins theme picker" loading="lazy">
+        <div class="shot-caption">03 · 8 Tactile Hardware Skins</div>
+      </div>
+      <div class="shot-card">
+        <img src="/assets/photo-backup/04-home-dark.jpg" alt="Obsidian dark theme backup status" loading="lazy">
+        <div class="shot-caption">04 · Obsidian Matte Finish</div>
+      </div>
+      <div class="shot-card">
+        <img src="/assets/photo-backup/05-location-tailscale.jpg" alt="Home Wi-Fi and Tailscale away address config" loading="lazy">
+        <div class="shot-caption">05 · Home Wi-Fi + Tailscale</div>
+      </div>
+      <div class="shot-card">
+        <img src="/assets/photo-backup/06-walkthrough-permissions.jpg" alt="First-time walkthrough and permission guidance" loading="lazy">
+        <div class="shot-caption">06 · Guided Setup &amp; Permissions</div>
+      </div>
+      <div class="shot-card">
+        <img src="/assets/photo-backup/07-settings.jpg" alt="Backup settings, automation, and excluded items" loading="lazy">
+        <div class="shot-caption">07 · Automation &amp; Exclusions</div>
+      </div>
+    </div>
+
+    <!-- Feature Grid -->
+    <div class="section-heading">
+      <h2>Built for families &amp; photographers who want control</h2>
+      <span>[SPECIFICATIONS]</span>
+    </div>
+
+    <section class="features-grid">
+      <article class="feature-panel">
+        <h3>[01] Your Hardware, Your Folders</h3>
+        <ul>
+          <li>Connect directly over <strong>SMB</strong> to Synology, QNAP, TrueNAS, Unraid, Asustor, or any shared folder on Mac, Windows, or Linux.</li>
+          <li>Browse network shares visually and create new backup folders right inside the app—with saved-server quick pickers for switching destinations.</li>
+          <li>Automatic <code>&lt;folder&gt;/YYYY/MM/&lt;file&gt;</code> structure preserves original HEIC, JPEG, RAW, DNG, 4K video, and paired Live Photo <code>.MOV</code> companions.</li>
+        </ul>
+      </article>
+
+      <article class="feature-panel">
+        <h3>[02] Atomic Sync &amp; Local ID Tracking</h3>
+        <ul>
+          <li>Tracks every backed-up item by local photo identifier in SQLite rather than cutoff timestamps—so even older photos imported or AirDropped later get backed up automatically.</li>
+          <li>Uploads stream sequentially to <code>.tmp</code> staging files and rename only after complete transfer, preventing half-written corrupted files on Wi-Fi drops.</li>
+          <li>Pulls full-resolution originals from iCloud Photos when the local iPhone copy is optimized.</li>
+        </ul>
+      </article>
+
+      <article class="feature-panel">
+        <h3>[03] Remote Viewer &amp; Safe Cleanup</h3>
+        <ul>
+          <li>Browse your backed-up archive directly on your NAS with an interactive draggable video scrubber, swipeable lightbox, and green-check verification badges.</li>
+          <li><strong>Free Up Space:</strong> Filter backed-up items older than 30 days or all time, double-check live destination existence, then let iOS safely reclaim gigabytes of storage.</li>
+          <li>Hide photos you never want to archive or free up in your <strong>Excluded from Backup</strong> list—reversible anytime from Settings.</li>
+        </ul>
+      </article>
+
+      <article class="feature-panel">
+        <h3>[04] Shortcuts, Tailscale &amp; Privacy</h3>
+        <ul>
+          <li>Plug in overnight while charging, trigger automatically via <strong>Apple Shortcuts</strong> (<code>Run Photo Backup</code> / <code>Quick Upload</code>), or sync away from home over <strong>Tailscale</strong>.</li>
+          <li>8 tactile hardware finishes (Warm Putty, Obsidian Matte, Putty &amp; Coral, Olive &amp; Crimson, and more) with a first-time setup walkthrough.</li>
+          <li><strong>Completely Free · Private by design:</strong> Zero cloud servers, zero accounts, zero analytics—just your phone talking to your own drive.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="more-from-section" aria-label="More from [The Toy]">
+      <div class="more-from-head">
+        <span class="more-from-head-label">More from [The Toy]</span>
+        <a href="/" class="more-from-head-link">View all studio apps →</a>
+      </div>
+      <div class="more-from-grid">
+        <a href="/lut/" class="more-from-card">
+          <div class="more-from-card-left">
+            <img src="/assets/lut/icon.jpg" alt="[The Toy] LUT Camera icon" class="more-from-icon" width="56" height="56" loading="lazy">
+            <div class="more-from-card-body">
+              <h3>[The Toy] LUT Camera</h3>
+              <p>Shoot photos and 4K60 video live through your own <code>.cube</code> LUTs, mist, grain, and QR recipes.</p>
+            </div>
+          </div>
+          <span class="more-from-pill">Viewfinder Lab →</span>
+        </a>
+        <a href="/gps/" class="more-from-card">
+          <div class="more-from-card-left">
+            <img src="/assets/gps/icon.jpg" alt="[The Toy] GPS Tagger icon" class="more-from-icon" width="56" height="56" loading="lazy">
+            <div class="more-from-card-body">
+              <h3>[The Toy] GPS Tagger</h3>
+              <p>Record GPS tracks, sync camera clock drift via QR, and embed lossless EXIF coordinates into RAW + JPG.</p>
+            </div>
+          </div>
+          <span class="more-from-pill">FREE · Demo →</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer-inner">
+      <div>
+        <span>© 2026</span>
+        <span class="toy-wordmark" style="margin-left: 6px;">
+          <span class="toy-bracket"><span class="toy-bracket-mark">[</span>The Toy<span class="toy-bracket-mark">]</span></span>
+          <span>Camera</span>
+        </span>
+      </div>
+      <div class="footer-links">
+        <a href="/">Studio</a>
+        <a href="/lut/">LUT Camera</a>
+        <a href="/gps/">GPS Tagger</a>
+        <a href="/support/">Support</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="mailto:support@thetoycamera.com">support@thetoycamera.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const SKINS = {
+        putty: {
+          chassis: '#EEEAE0', surface: '#F8F5EE', recessed: '#E5E0D5',
+          ink: '#171614', muted: '#5A564E', accent: '#188a68', accentInk: '#ffffff',
+          border: 'rgba(23, 22, 20, 0.14)'
+        },
+        obsidian: {
+          chassis: '#141516', surface: '#1C1E20', recessed: '#232629',
+          ink: '#F2EFE9', muted: '#A39E95', accent: '#36C994', accentInk: '#0D1311',
+          border: 'rgba(242, 239, 233, 0.14)'
+        },
+        coral: {
+          chassis: '#C4BDB3', surface: '#F3EFE9', recessed: '#B6AEA3',
+          ink: '#1E1D1B', muted: '#4F4C46', accent: '#E84533', accentInk: '#ffffff',
+          border: 'rgba(30, 29, 27, 0.16)'
+        },
+        cobalt: {
+          chassis: '#EFE8DA', surface: '#FAF6EE', recessed: '#E2D9C6',
+          ink: '#1A2233', muted: '#515B70', accent: '#2563EB', accentInk: '#ffffff',
+          border: 'rgba(26, 34, 51, 0.15)'
+        },
+        orange: {
+          chassis: '#303338', surface: '#3B3F45', recessed: '#26292D',
+          ink: '#F3F1EC', muted: '#B7B3AA', accent: '#FF5A1F', accentInk: '#ffffff',
+          border: 'rgba(243, 241, 236, 0.16)'
+        },
+        olive: {
+          chassis: '#6F775D', surface: '#7D8669', recessed: '#5F664F',
+          ink: '#F7F5EE', muted: '#DDE2D1', accent: '#D92B3A', accentInk: '#ffffff',
+          border: 'rgba(247, 245, 238, 0.22)'
+        }
+      };
+
+      const vaultShell = document.getElementById('vault-simulator');
+      document.getElementById('skinGroup').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-skin]');
+        if (!btn) return;
+        const s = SKINS[btn.dataset.skin];
+        if (!s) return;
+        document.querySelectorAll('#skinGroup .skin-btn').forEach(b => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        vaultShell.style.setProperty('--pb-chassis', s.chassis);
+        vaultShell.style.setProperty('--pb-surface', s.surface);
+        vaultShell.style.setProperty('--pb-recessed', s.recessed);
+        vaultShell.style.setProperty('--pb-ink', s.ink);
+        vaultShell.style.setProperty('--pb-muted', s.muted);
+        vaultShell.style.setProperty('--pb-accent', s.accent);
+        vaultShell.style.setProperty('--pb-accent-ink', s.accentInk);
+        vaultShell.style.setProperty('--pb-border', s.border);
+      });
+
+      const initialItems = [
+        { id: 1, name: 'IMG_4809.HEIC',    folder: '2026/11', detail: '4.1 MB · Original + Live',     status: 'synced',  onPhone: true, excluded: false },
+        { id: 2, name: 'IMG_4812.HEIC',    folder: '2026/12', detail: '48 MP · Original HEIC',        status: 'pending', onPhone: true, excluded: false },
+        { id: 3, name: 'IMG_4813.HEIC',    folder: '2026/12', detail: '6.8 MB · Live Photo + .MOV',   status: 'pending', onPhone: true, excluded: false },
+        { id: 4, name: 'VID_4814.MOV',     folder: '2026/12', detail: '118 MB · 4K Video',            status: 'pending', onPhone: true, excluded: false },
+        { id: 5, name: 'AIRDROP_0924.HEIC',folder: '2025/09', detail: '5.4 MB · Older import via ID', status: 'pending', onPhone: true, excluded: false }
+      ];
+
+      let items = initialItems.map(item => ({ ...item }));
+      let dest = 'Synology NAS';
+      let basePath = '/volume1/Photos';
+      let net = 'Home Wi-Fi (SMB LAN)';
+      let auto = 'Overnight Charging';
+      let busy = false;
+
+      const phoneList = document.getElementById('phoneList');
+      const nasList = document.getElementById('nasList');
+      const phoneSummary = document.getElementById('phoneSummary');
+      const nasSummary = document.getElementById('nasSummary');
+      const nasHeader = document.getElementById('nasHeader');
+      const bridgeRoute = document.getElementById('bridgeRoute');
+      const bridgeAuto = document.getElementById('bridgeAuto');
+      const vaultBadgeText = document.getElementById('vaultBadgeText');
+      const vaultLog = document.getElementById('vaultLog');
+
+      function renderVault() {
+        phoneList.innerHTML = '';
+        nasList.innerHTML = '';
+
+        let pendingCount = 0;
+        let syncedCount = 0;
+        let excludedCount = 0;
+
+        items.forEach(item => {
+          if (item.excluded) excludedCount++;
+          else if (item.status === 'pending' || item.status === 'staging') pendingCount++;
+          else if (item.status === 'synced') syncedCount++;
+
+          const pRow = document.createElement('div');
+          pRow.className = 'photo-item';
+          let pBadge = '';
+          if (item.excluded) {
+            pBadge = '<span class="status-tag status-tag--excluded">EXCLUDED</span>';
+          } else if (!item.onPhone) {
+            pBadge = '<span class="status-tag status-tag--freed">FREED FROM PHONE</span>';
+          } else if (item.status === 'staging') {
+            pBadge = '<span class="status-tag status-tag--staging">WRITING .TMP…</span>';
+          } else if (item.status === 'synced') {
+            pBadge = '<span class="status-tag status-tag--safe">✓ BACKED UP</span>';
+          } else {
+            pBadge = '<span class="status-tag status-tag--pending">NEW · QUEUED</span>';
+          }
+
+          const exclBtn = (item.onPhone && item.status !== 'synced' && item.status !== 'staging')
+            ? '<button type="button" class="mini-toggle" data-toggle-excl="' + item.id + '">' + (item.excluded ? 'Include' : 'Exclude') + '</button>'
+            : '';
+
+          pRow.innerHTML =
+            '<div class="photo-meta">' +
+              '<span class="photo-name">' + item.name + '</span>' +
+              '<span class="photo-sub">' + item.detail + '</span>' +
+            '</div>' +
+            '<div class="photo-actions">' + exclBtn + pBadge + '</div>';
+          phoneList.appendChild(pRow);
+
+          if (item.status === 'synced' && !item.excluded) {
+            const nRow = document.createElement('div');
+            nRow.className = 'photo-item';
+            nRow.innerHTML =
+              '<div class="photo-meta">' +
+                '<span class="photo-name">' + item.folder + '/' + item.name + '</span>' +
+                '<span class="photo-sub">Renamed from .tmp · Full quality verified</span>' +
+              '</div>' +
+              '<span class="status-tag status-tag--safe">✓ SAFE</span>';
+            nasList.appendChild(nRow);
+          }
+        });
+
+        phoneSummary.textContent = pendingCount + ' new · ' + syncedCount + ' synced' + (excludedCount ? ' · ' + excludedCount + ' excluded' : '');
+        nasSummary.textContent = syncedCount + ' verified';
+        nasHeader.textContent = dest + ' (' + basePath + ')';
+        bridgeRoute.textContent = net;
+        bridgeAuto.textContent = 'Trigger: ' + auto;
+        vaultBadgeText.textContent = (busy ? 'SYNCING .TMP' : 'READY') + ' · ' + dest.toUpperCase();
+      }
+
+      phoneList.addEventListener('click', (e) => {
+        if (busy) return;
+        const btn = e.target.closest('[data-toggle-excl]');
+        if (!btn) return;
+        const id = Number(btn.dataset.toggleExcl);
+        const item = items.find(i => i.id === id);
+        if (!item) return;
+        item.excluded = !item.excluded;
+        vaultLog.textContent = item.excluded
+          ? item.name + ' added to Excluded from Backup — skipped cleanly on sync & Free Up Space.'
+          : item.name + ' restored to backup queue.';
+        renderVault();
+      });
+
+      document.getElementById('destGroup').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-dest]');
+        if (!btn) return;
+        document.querySelectorAll('#destGroup .chip-btn').forEach(b => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        dest = btn.dataset.dest;
+        basePath = btn.dataset.path;
+        renderVault();
+      });
+
+      document.getElementById('netGroup').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-net]');
+        if (!btn) return;
+        document.querySelectorAll('#netGroup .chip-btn').forEach(b => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        net = btn.dataset.net;
+        renderVault();
+      });
+
+      document.getElementById('autoGroup').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-auto]');
+        if (!btn) return;
+        document.querySelectorAll('#autoGroup .chip-btn').forEach(b => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        auto = btn.dataset.auto;
+        renderVault();
+      });
+
+      document.getElementById('runBackupBtn').addEventListener('click', () => {
+        if (busy) return;
+        const pending = items.filter(i => !i.excluded && i.status === 'pending');
+        if (pending.length === 0) {
+          vaultLog.textContent = 'Nothing new to copy — all eligible photos (including older AirDrop IDs) are verified on ' + dest + '.';
+          return;
+        }
+        busy = true;
+        vaultLog.textContent = 'Skipped existing photo. Streaming ' + pending.length + ' items to .tmp over ' + net + '...';
+        renderVault();
+
+        pending.forEach((item, idx) => {
+          setTimeout(() => {
+            item.status = 'staging';
+            renderVault();
+          }, 220 + idx * 420);
+
+          setTimeout(() => {
+            item.status = 'synced';
+            if (idx === pending.length - 1) {
+              busy = false;
+              vaultLog.textContent = 'Atomic backup complete: ' + pending.length + ' files verified into YYYY/MM/ folders (older AirDrop caught via local ID; 0 bytes sent to cloud).';
+            }
+            renderVault();
+          }, 420 + idx * 420);
+        });
+      });
+
+      document.getElementById('freeSpaceBtn').addEventListener('click', () => {
+        if (busy) return;
+        const verifiedOnPhone = items.filter(i => !i.excluded && i.status === 'synced' && i.onPhone);
+        if (verifiedOnPhone.length === 0) {
+          vaultLog.textContent = 'No verified backed-up photos left on phone to clear. Run Smart Backup first.';
+          return;
+        }
+        verifiedOnPhone.forEach(i => { i.onPhone = false; });
+        vaultLog.textContent = 'Verified ' + verifiedOnPhone.length + ' files live on ' + dest + ' before freeing iPhone space — your backups & excluded items remain untouched.';
+        renderVault();
+      });
+
+      document.getElementById('resetSimBtn').addEventListener('click', () => {
+        if (busy) return;
+        items = initialItems.map(item => ({ ...item }));
+        vaultLog.textContent = 'Demo reset. Click "Run Smart Backup" to stage .tmp uploads atomically into YYYY/MM/ folders.';
+        renderVault();
+      });
+
+      // 5-Year Cloud Savings Calculator ($0 Free App)
+      const TIERS = {
+        '200gb': { monthly: 2.99, label: '200 GB' },
+        '2tb':   { monthly: 9.99, label: '2 TB' },
+        '6tb':   { monthly: 29.99, label: '6 TB' }
+      };
+
+      const cloudCostLabel = document.getElementById('cloudCostLabel');
+      const cloudBar = document.getElementById('cloudBar');
+      const pbBar = document.getElementById('pbBar');
+      const savingsCallout = document.getElementById('savingsCallout');
+
+      function updateCalc(tierKey) {
+        const tier = TIERS[tierKey];
+        const totalCloud = tier.monthly * 60;
+        cloudCostLabel.textContent = '$' + totalCloud.toFixed(2);
+        cloudBar.style.width = '100%';
+        pbBar.style.width = '2%';
+        savingsCallout.textContent = '5-year savings on ' + tier.label + ': $' + totalCloud.toFixed(2) + ' kept in your pocket.';
+      }
+
+      document.getElementById('tierGroup').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-tier]');
+        if (!btn) return;
+        document.querySelectorAll('#tierGroup .tier-btn').forEach(b => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        updateCalc(btn.dataset.tier);
+      });
+
+      // Hero App Preview Video Play/Pause
+      const pbVideo = document.getElementById('pbPreviewVideo');
+      const pbPlayBtn = document.getElementById('pbPreviewPlayBtn');
+      if (pbVideo && pbPlayBtn) {
+        const toggleVideo = () => {
+          if (pbVideo.paused) {
+            pbVideo.play();
+            pbPlayBtn.textContent = 'Pause';
+          } else {
+            pbVideo.pause();
+            pbPlayBtn.textContent = 'Play';
+          }
+        };
+        pbPlayBtn.addEventListener('click', toggleVideo);
+        pbVideo.addEventListener('click', toggleVideo);
+      }
+
+      renderVault();
+      updateCalc('2tb');
+    })();
+  </script>
+</body>
+</html>

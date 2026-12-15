@@ -400,4 +400,229 @@ body.theme-dark .more-from-left p {
   .more-from-actions .btn {
     flex: 1 1 auto;
   }
+
+  .more-from-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Shared 2-Card Cross-Promo Grid */
+.more-from-section {
+  margin-top: 64px;
+}
+
+.more-from-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.more-from-head-label {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+body.theme-dark .more-from-head-label {
+  color: #f0a53a;
+}
+
+.more-from-head-link {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-decoration: none;
+  color: inherit;
+  opacity: 0.85;
+}
+
+.more-from-head-link:hover {
+  opacity: 1;
+  text-decoration: underline;
+}
+
+.more-from-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.more-from-card {
+  padding: 20px 22px;
+  border-radius: 20px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+.more-from-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+}
+
+body.theme-dark .more-from-card {
+  background: #171513;
+  border-color: #2e2923;
+  box-shadow: none;
+}
+
+body.theme-dark .more-from-card:hover {
+  border-color: #4a4136;
+}
+
+.more-from-card-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.more-from-card-body {
+  min-width: 0;
+}
+
+.more-from-card-body h3 {
+  margin: 0 0 4px;
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+}
+
+.more-from-card-body p {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--ink-secondary);
+  line-height: 1.45;
+}
+
+body.theme-dark .more-from-card-body p {
+  color: #b7b0a4;
+}
+
+.more-from-pill {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: rgba(128, 128, 128, 0.08);
+  white-space: nowrap;
+}
+
+body.theme-dark .more-from-pill {
+  border-color: #3a332b;
+  background: #231f1a;
+  color: #f4efe6;
+}
+
+/* Shared Hero App Preview Phone Frame */
+.preview-phone-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.preview-bezel {
+  position: relative;
+  width: 286px;
+  max-width: 100%;
+  padding: 11px;
+  border-radius: 40px;
+  background: linear-gradient(155deg, #2b2926, #141312 65%, #23211e);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    0 24px 54px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.preview-dynamic-island {
+  position: absolute;
+  top: 19px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 78px;
+  height: 22px;
+  border-radius: 999px;
+  background: #0a0a0a;
+  z-index: 3;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.65);
+  pointer-events: none;
+}
+
+.preview-screen {
+  position: relative;
+  border-radius: 30px;
+  overflow: hidden;
+  background: #0b0b0b;
+  aspect-ratio: 9 / 19.5;
+}
+
+.preview-screen video {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  cursor: pointer;
+}
+
+.preview-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 286px;
+  max-width: 100%;
+  gap: 10px;
+}
+
+.preview-play-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.14s ease, border-color 0.14s ease;
+}
+
+.preview-play-btn:hover {
+  transform: translateY(-1px);
+  border-color: var(--ink-primary);
+}
+
+.preview-status-pill {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+}
+
+@media (max-width: 560px) {
+  .more-from-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .preview-bezel,
+  .preview-controls {
+    width: 262px;
+  }
 }

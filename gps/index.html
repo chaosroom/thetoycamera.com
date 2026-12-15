@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>[The Toy] GPS Tagger — Pocket GPS Logger for Real Cameras</title>
+  <meta name="description" content="Pocket GPS companion for Sony, Canon, Nikon, Fujifilm, Leica, and Ricoh cameras. Record walks, fix clock drift with QR Clock Sync, pair RAW + JPG, and embed lossless EXIF GPS.">
+  <link rel="canonical" href="https://thetoycamera.com/gps/">
+  <link rel="icon" type="image/jpeg" href="/assets/gps/icon.jpg">
+  <link rel="stylesheet" href="/assets/shared.css">
+  <style>
+    body {
+      background:
+        linear-gradient(to right, rgba(37, 99, 235, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(37, 99, 235, 0.04) 1px, transparent 1px),
+        #f7f6f1;
+      background-size: 32px 32px;
+      color: #1a2233;
+    }
+
+    .gps-hero {
+      padding: 44px 0 36px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(240px, 310px);
+      align-items: center;
+      gap: 36px;
+    }
+
+    .gps-hero-left {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .gps-hero-header {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .gps-icon {
+      width: 78px;
+      height: 78px;
+      border-radius: 18px;
+      box-shadow: 0 12px 28px rgba(26, 34, 51, 0.16);
+      border: 1px solid #d0d8e8;
+      flex-shrink: 0;
+    }
+
+    .gps-badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .gps-stamp {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      padding: 3px 9px;
+      border-radius: 5px;
+      background: rgba(37, 99, 235, 0.11);
+      color: #1d4ed8;
+      border: 1px solid rgba(37, 99, 235, 0.28);
+      text-transform: uppercase;
+    }
+
+    .gps-stamp--neutral {
+      background: #ffffff;
+      color: #4f5968;
+      border-color: #d2d9e4;
+    }
+
+    .gps-hero h1 {
+      margin: 0;
+      font-size: clamp(1.9rem, 3.8vw, 2.75rem);
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+    }
+
+    .gps-hero p {
+      margin: 0;
+      color: #4a5464;
+      font-size: 1.03rem;
+      max-width: 40rem;
+    }
+
+    .gps-quick-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .gps-quick-pill {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: #ffffff;
+      border: 1px solid #d1daea;
+      color: #2c3749;
+    }
+
+    .gps-hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .btn-gps {
+      background: #2563eb;
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .btn-gps:hover {
+      background: #1d4ed8;
+    }
+
+    /* Interactive Route & QR Clock Sync Console */
+    .gps-shell {
+      --g-chassis: #EFE8DA;
+      --g-surface: #FAF6EE;
+      --g-recessed: #E2D9C6;
+      --g-ink: #1A2233;
+      --g-muted: #515B70;
+      --g-accent: #2563EB;
+      --g-accent-ink: #ffffff;
+      --g-border: rgba(26, 34, 51, 0.15);
+
+      background: var(--g-chassis);
+      color: var(--g-ink);
+      border: 1px solid var(--g-border);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 0 20px 52px rgba(26, 34, 51, 0.10);
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .gps-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--g-border);
+      margin-bottom: 18px;
+    }
+
+    .gps-toolbar-sub {
+      font-size: 0.88rem;
+      color: var(--g-muted);
+      margin-top: 3px;
+    }
+
+    .gps-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--g-accent);
+      background: var(--g-surface);
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--g-border);
+    }
+
+    .gps-led {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--g-accent);
+    }
+
+    .skin-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--g-recessed);
+      border: 1px solid var(--g-border);
+      margin-bottom: 18px;
+    }
+
+    .skin-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--g-muted);
+    }
+
+    .skin-swatches {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .skin-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--g-border);
+      background: var(--g-surface);
+      color: var(--g-ink);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .skin-btn.is-active {
+      border-color: var(--g-accent);
+      box-shadow: 0 0 0 2px var(--g-accent);
+    }
+
+    .skin-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, 0.25);
+      flex-shrink: 0;
+    }
+
+    .gps-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .map-card,
+    .controls-card {
+      background: var(--g-surface);
+      border: 1px solid var(--g-border);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .map-frame {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--g-border);
+      background: #e9eff7;
+    }
+
+    .map-frame svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .map-legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--g-muted);
+    }
+
+    .drift-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--g-border);
+    }
+
+    .drift-readout-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .drift-badge {
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      background: #fff3df;
+      color: #935800;
+      border: 1px solid #efc98e;
+    }
+
+    .drift-badge.is-locked {
+      background: #e3f6ee;
+      color: #0e6f51;
+      border-color: #aee0ca;
+    }
+
+    .drift-slider {
+      width: 100%;
+      accent-color: var(--g-accent);
+      cursor: pointer;
+    }
+
+    .qr-sync-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .qr-card {
+      display: none;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--g-recessed);
+      border: 1px solid var(--g-border);
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      color: var(--g-ink);
+    }
+
+    .qr-card.is-visible {
+      display: flex;
+    }
+
+    .qr-mini {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      background: #ffffff;
+      padding: 4px;
+      border-radius: 6px;
+      border: 1px solid rgba(0, 0, 0, 0.12);
+    }
+
+    .mode-group-label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--g-muted);
+      margin-bottom: 8px;
+    }
+
+    .mode-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .mode-btn {
+      text-align: left;
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--g-border);
+      background: var(--g-chassis);
+      color: var(--g-ink);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      cursor: pointer;
+    }
+
+    .mode-btn strong {
+      display: block;
+      font-size: 0.76rem;
+    }
+
+    .mode-btn span {
+      display: block;
+      font-size: 0.68rem;
+      color: var(--g-muted);
+      margin-top: 2px;
+    }
+
+    .mode-btn.is-active {
+      background: var(--g-accent);
+      color: var(--g-accent-ink);
+      border-color: var(--g-accent);
+    }
+
+    .mode-btn.is-active span {
+      color: var(--g-accent-ink);
+      opacity: 0.88;
+    }
+
+    .mode-caption {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--g-muted);
+      margin-bottom: 14px;
+    }
+
+    .shot-queue {
+      display: grid;
+      gap: 8px;
+    }
+
+    .shot-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      background: var(--g-chassis);
+      border: 1px solid var(--g-border);
+      font-size: 0.8rem;
+    }
+
+    .shot-row-left {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .shot-row-name {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.76rem;
+    }
+
+    .shot-row-coords {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--g-muted);
+    }
+
+    .shot-tag {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+      background: #e5efff;
+      color: #1d4ed8;
+      border: 1px solid #b8d0fc;
+    }
+
+    .shot-tag.is-tagged {
+      background: #e3f6ee;
+      color: #0e6f51;
+      border-color: #aee0ca;
+    }
+
+    .gps-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--g-border);
+    }
+
+    .gps-action-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .gps-btn-accent {
+      background: var(--g-accent);
+      color: var(--g-accent-ink);
+      font-weight: 700;
+    }
+
+    .gps-btn-ghost {
+      background: var(--g-surface);
+      color: var(--g-ink);
+      border-color: var(--g-border);
+    }
+
+    .gps-log {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--g-muted);
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 48px 0 20px;
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+    }
+
+    .section-heading span {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: #657179;
+    }
+
+    .shots-strip {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(195px, 220px);
+      gap: 16px;
+      overflow-x: auto;
+      padding-bottom: 12px;
+      scroll-snap-type: x mandatory;
+    }
+
+    .shot-card {
+      scroll-snap-align: start;
+      background: #ffffff;
+      border: 1px solid #d0d9ea;
+      border-radius: 16px;
+      padding: 10px;
+    }
+
+    .shot-card img {
+      width: 100%;
+      border-radius: 12px;
+    }
+
+    .shot-caption {
+      margin: 10px 4px 2px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: #4b5769;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .feature-panel {
+      background: #ffffff;
+      border: 1px solid #d0d9ea;
+      border-radius: 16px;
+      padding: 24px;
+    }
+
+    .feature-panel h3 {
+      margin: 0 0 12px;
+      font-size: 1rem;
+      font-family: var(--font-mono);
+      color: #1d4ed8;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .feature-panel ul {
+      margin: 0;
+      padding-left: 18px;
+      color: #364152;
+      font-size: 0.94rem;
+      display: grid;
+      gap: 8px;
+    }
+
+    @media (max-width: 960px) {
+      .gps-hero {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .gps-grid,
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .gps-hero {
+        padding: 28px 0 24px;
+      }
+
+      .gps-hero-header {
+        align-items: flex-start;
+        gap: 14px;
+      }
+
+      .gps-icon {
+        width: 64px;
+        height: 64px;
+        border-radius: 15px;
+      }
+
+      .gps-hero-actions .btn,
+      .gps-action-btns .btn {
+        flex: 1 1 auto;
+      }
+
+      .gps-shell {
+        padding: 16px;
+        border-radius: 16px;
+      }
+
+      .mode-row {
+        grid-template-columns: 1fr;
+      }
+
+      .feature-panel {
+        padding: 20px;
+      }
+
+      .section-heading {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+        margin: 34px 0 16px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .shots-strip {
+        grid-auto-columns: minmax(175px, 64vw);
+        -webkit-overflow-scrolling: touch;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container site-header-inner">
+      <a href="/" class="toy-wordmark">
+        <span class="toy-bracket"><span class="toy-bracket-mark">[</span>The Toy<span class="toy-bracket-mark">]</span></span>
+        <span>Camera</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="/">Studio</a>
+        <a href="/lut/">LUT Camera</a>
+        <a href="/photo-backup/">Photo Backup</a>
+        <a href="/gps/" aria-current="page">GPS Tagger</a>
+        <a href="/support/">Support</a>
+        <a href="/privacy/">Privacy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="gps-hero" id="app-preview">
+      <div class="gps-hero-left">
+        <div class="gps-hero-header">
+          <img src="/assets/gps/icon.jpg" alt="[The Toy] GPS Tagger icon" class="gps-icon" width="78" height="78">
+          <div>
+            <div class="gps-badge-row">
+              <span class="gps-stamp">[The Toy] GPS Tagger</span>
+              <span class="gps-stamp gps-stamp--neutral">100% Free · Pocket GPS for Cameras</span>
+            </div>
+            <h1>Your real camera takes the photo. Your iPhone remembers where.</h1>
+          </div>
+        </div>
+        <p>Pocket GPS companion for Sony, Canon, Nikon, Fujifilm, Panasonic, OM System, Ricoh, and Leica. Record your walk, calibrate camera clock drift with one QR scan, preview RAW + JPG pins on the map, and embed lossless EXIF GPS.</p>
+        <div class="gps-quick-pills">
+          <span class="gps-quick-pill">COMPLETELY FREE</span>
+          <span class="gps-quick-pill">QR CLOCK SYNC</span>
+          <span class="gps-quick-pill">RAW + JPG PAIRING</span>
+          <span class="gps-quick-pill">LOSSLESS EXIF</span>
+          <span class="gps-quick-pill">GPX 1.1</span>
+        </div>
+        <div class="gps-hero-actions">
+          <a href="https://apps.apple.com/us/app/the-toy-gps-tagger/id6846998935" target="_blank" rel="noopener" class="btn btn-gps">Download Free on App Store ↗</a>
+          <a href="#gps-simulator" class="btn btn-secondary">Try Route &amp; Clock Sync ↓</a>
+        </div>
+      </div>
+
+      <div class="preview-phone-wrap">
+        <div class="preview-bezel">
+          <div class="preview-screen">
+            <video id="gpsPreviewVideo" autoplay muted loop playsinline preload="metadata" poster="/assets/gps/preview-poster.jpg" aria-label="[The Toy] GPS Tagger App Preview">
+              <source src="/assets/gps/app-preview.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+        <div class="preview-controls">
+          <button type="button" class="preview-play-btn" id="gpsPreviewPlayBtn">Pause</button>
+          <span class="preview-status-pill">0:22 APP PREVIEW</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive GPS Route & QR Camera Clock Sync Simulator -->
+    <section class="gps-shell" id="gps-simulator" aria-label="Interactive GPS Route and QR Camera Clock Sync Simulator">
+      <div class="gps-toolbar">
+        <div>
+          <strong style="font-size:1.08rem;">Live GPS Route &amp; QR Camera Clock Sync Simulator</strong>
+          <div class="gps-toolbar-sub">Drag Camera Clock Drift to see shots slide off the trail—then click <strong>Snap via QR Clock Sync</strong> and embed lossless EXIF GPS.</div>
+        </div>
+        <span class="gps-status-pill"><span class="gps-led"></span> <span id="gpsStatusPill">BALANCED · +47S DRIFT</span></span>
+      </div>
+
+      <div class="skin-bar" aria-label="Body skin switcher">
+        <span class="skin-label">Body Skins (6 Tactile Finishes)</span>
+        <div class="skin-swatches" id="skinGroup">
+          <button type="button" class="skin-btn" data-skin="putty"><span class="skin-dot" style="background:#EEEAE0;"></span>Warm Putty</button>
+          <button type="button" class="skin-btn" data-skin="obsidian"><span class="skin-dot" style="background:#141516;"></span>Obsidian</button>
+          <button type="button" class="skin-btn" data-skin="coral"><span class="skin-dot" style="background:#E84533;"></span>Putty &amp; Coral</button>
+          <button type="button" class="skin-btn is-active" data-skin="cobalt"><span class="skin-dot" style="background:#2563EB;"></span>Cream &amp; Cobalt</button>
+          <button type="button" class="skin-btn" data-skin="orange"><span class="skin-dot" style="background:#FF5A1F;"></span>Charcoal &amp; Orange</button>
+          <button type="button" class="skin-btn" data-skin="olive"><span class="skin-dot" style="background:#6F775D;"></span>Olive &amp; Crimson</button>
+        </div>
+      </div>
+
+      <div class="gps-grid">
+        <div class="map-card">
+          <div class="card-head">
+            <span>Coastline Photowalk Track · Sony a7 IV</span>
+            <span id="trackFixSummary">264 GPS points · Balanced</span>
+          </div>
+          <div class="map-frame">
+            <svg viewBox="0 0 600 310" role="img" aria-label="Interactive photowalk GPS route map">
+              <!-- Stylized coastal water & terrain backdrop -->
+              <rect x="0" y="0" width="600" height="310" fill="#eef3ea"/>
+              <path d="M0,195 C110,180 185,245 310,235 C430,225 505,165 600,175 L600,310 L0,310 Z" fill="#d9e8f8"/>
+              <path d="M0,218 C125,204 200,262 325,254 C445,246 510,192 600,198" fill="none" stroke="#b6d2f0" stroke-width="2" stroke-dasharray="6 5"/>
+              <!-- Subtle topo grid -->
+              <path d="M35,55 Q190,25 320,75 T575,52" fill="none" stroke="#dce3d5" stroke-width="1.5"/>
+              <path d="M20,120 Q175,90 330,135 T580,115" fill="none" stroke="#dce3d5" stroke-width="1.5"/>
+
+              <!-- GPS Breadcrumb Route -->
+              <path id="gpsRoutePath" d="M62,226 C125,180 165,120 242,102 C312,86 355,152 435,142 C495,134 530,84 552,64" fill="none" stroke="#2563eb" stroke-width="4.5" stroke-linecap="round" opacity="0.28"/>
+              <g id="breadcrumbDots"></g>
+
+              <!-- Start & End Waypoints -->
+              <g transform="translate(62,226)">
+                <circle r="6" fill="#188a68" stroke="#ffffff" stroke-width="2"/>
+                <text x="11" y="4" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#1a2233">START 07:12</text>
+              </g>
+              <g transform="translate(552,64)">
+                <rect x="-5" y="-5" width="10" height="10" rx="2" fill="#1a2233" stroke="#ffffff" stroke-width="2"/>
+                <text x="-76" y="-10" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#1a2233">END 08:48</text>
+              </g>
+
+              <!-- Dynamic Shot Pins & Ghost True Positions -->
+              <g id="ghostPinsLayer"></g>
+              <g id="activePinsLayer"></g>
+            </svg>
+          </div>
+          <div class="map-legend">
+            <span>● Dashed hollow = true shutter spot · Solid pin = camera timestamp match</span>
+            <span id="offsetDistanceLabel">~68 m offset along trail</span>
+          </div>
+        </div>
+
+        <div class="controls-card">
+          <div class="drift-panel">
+            <div class="drift-readout-row">
+              <span>Camera Clock Drift</span>
+              <span class="drift-badge" id="driftBadge">+47s OFF</span>
+            </div>
+            <input type="range" min="-120" max="120" value="47" id="driftSlider" class="drift-slider" aria-label="Camera clock drift in seconds">
+            <div class="qr-sync-row">
+              <button type="button" class="btn gps-btn-accent" id="qrSyncBtn">Snap via QR Clock Sync</button>
+              <button type="button" class="btn gps-btn-ghost" id="resetDriftBtn">Simulate +47s Drift</button>
+            </div>
+            <div class="qr-card" id="qrCard">
+              <svg class="qr-mini" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="1" y="1" width="7" height="7" fill="none" stroke="#111" stroke-width="2"/>
+                <rect x="3" y="3" width="3" height="3" fill="#111"/>
+                <rect x="16" y="1" width="7" height="7" fill="none" stroke="#111" stroke-width="2"/>
+                <rect x="18" y="3" width="3" height="3" fill="#111"/>
+                <rect x="1" y="16" width="7" height="7" fill="none" stroke="#111" stroke-width="2"/>
+                <rect x="3" y="18" width="3" height="3" fill="#111"/>
+                <rect x="11" y="4" width="3" height="3" fill="#111"/>
+                <rect x="10" y="10" width="4" height="4" fill="#111"/>
+                <rect x="16" y="13" width="3" height="3" fill="#111"/>
+                <rect x="13" y="18" width="4" height="4" fill="#111"/>
+                <rect x="19" y="19" width="4" height="4" fill="#111"/>
+              </svg>
+              <div>
+                <strong>QR Clock Sync Calibrated</strong><br>
+                <span>Captured QR reference frame &amp; locked 0.0s camera offset.</span>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <span class="mode-group-label">Recording Battery Mode</span>
+            <div class="mode-row" id="modeGroup">
+              <button type="button" class="mode-btn" data-mode="precise">
+                <strong>Precise</strong>
+                <span>1 fix/s · ~4%/hr</span>
+              </button>
+              <button type="button" class="mode-btn is-active" data-mode="balanced">
+                <strong>Balanced</strong>
+                <span>5s / 10m · ~1.5%/hr</span>
+              </button>
+              <button type="button" class="mode-btn" data-mode="saver">
+                <strong>Saver</strong>
+                <span>Low power · &lt;0.6%/hr</span>
+              </button>
+            </div>
+            <div class="mode-caption" id="modeCaption">Balanced: logs every 5s or 10m for crisp street &amp; travel accuracy all day.</div>
+          </div>
+
+          <span class="mode-group-label">Paired Camera Shots (RAW + JPG)</span>
+          <div class="shot-queue" id="shotQueue"></div>
+        </div>
+      </div>
+
+      <div class="gps-actions">
+        <div class="gps-action-btns">
+          <button type="button" class="btn gps-btn-accent" id="tagPhotosBtn">Tag Photos (Lossless EXIF)</button>
+          <button type="button" class="btn gps-btn-ghost" id="exportGpxBtn">Preview GPX 1.1 Output</button>
+        </div>
+        <div class="gps-log" id="gpsLog">Sync clock drift or adjust the slider, then write lossless EXIF tags.</div>
+      </div>
+    </section>
+
+    <!-- Official App Store Screenshots -->
+    <div class="section-heading">
+      <h2>Inside the app</h2>
+      <span>[OFFICIAL APP STORE SCREENSHOTS]</span>
+    </div>
+
+    <div class="shots-strip">
+      <div class="shot-card">
+        <img src="/assets/gps/01-record.jpg" alt="[The Toy] GPS Tagger pocket GPS recording screen" loading="lazy">
+        <div class="shot-caption">01 · Pocket GPS Logger</div>
+      </div>
+      <div class="shot-card">
+        <img src="/assets/gps/02-import.jpg" alt="Import camera photos via USB-C cable, SD card reader, or Files" loading="lazy">
+        <div class="shot-caption">02 · USB-C / SD / Files Import</div>
+      </div>
+      <div class="shot-card">
+        <img src="/assets/gps/03-map.jpg" alt="Interactive map preview before writing GPS tags" loading="lazy">
+        <div class="shot-caption">03 · Interactive Map Alignment</div>
+      </div>
+      <div class="shot-card">
+        <img src="/assets/gps/04-clock.jpg" alt="QR Camera Clock Sync sub-second calibration" loading="lazy">
+        <div class="shot-caption">04 · QR Camera Clock Sync</div>
+      </div>
+      <div class="shot-card">
+        <img src="/assets/gps/05-gpx.jpg" alt="GPX 1.1 export and camera profiles" loading="lazy">
+        <div class="shot-caption">05 · GPX 1.1 &amp; Profiles</div>
+      </div>
+      <div class="shot-card">
+        <img src="/assets/gps/06-skins.jpg" alt="Six tactile camera body skins" loading="lazy">
+        <div class="shot-caption">06 · 6 Tactile Body Skins</div>
+      </div>
+    </div>
+
+    <!-- Feature Grid -->
+    <div class="section-heading">
+      <h2>Built for standalone cameras &amp; purist workflows</h2>
+      <span>[SPECIFICATIONS]</span>
+    </div>
+
+    <section class="features-grid">
+      <article class="feature-panel">
+        <h3>[01] Record → Connect → Tag → Clean Up</h3>
+        <ul>
+          <li>Start logging in your pocket before you shoot, then connect your Sony, Canon, Nikon, Fujifilm, Panasonic, OM System, Ricoh, or Leica via <strong>USB-C, SD reader, or Apple Files</strong>.</li>
+          <li>Revisit saved walks anytime on a built-in interactive map—no external laptop or paid desktop software required.</li>
+          <li>Batch review imported files, write coordinates with a tap, and clear completed sessions cleanly.</li>
+        </ul>
+      </article>
+
+      <article class="feature-panel">
+        <h3>[02] QR Camera Clock Sync &amp; Map Preview</h3>
+        <ul>
+          <li>Photograph an on-screen <strong>QR timestamp</strong> directly with your camera—sub-second clock offset is decoded automatically when you import.</li>
+          <li>See every photo pin placed live along your GPS route before touching a single file.</li>
+          <li>Drag or nudge time-offset sliders manually for older travel shoots where no QR sync frame was captured.</li>
+        </ul>
+      </article>
+
+      <article class="feature-panel">
+        <h3>[03] Lossless EXIF &amp; RAW + JPG Pairing</h3>
+        <ul>
+          <li>Embeds EXIF GPS tags into JPEGs <strong>losslessly without re-encoding pixels</strong>, while keeping original RAW files completely untouched.</li>
+          <li>Automatically pairs matching <code>RAW + JPG</code> files together and dims already-imported duplicates so large cards stay tidy.</li>
+          <li>Supports per-camera profiles and reading/writing Sony XML sidecar metadata for catalog compatibility.</li>
+        </ul>
+      </article>
+
+      <article class="feature-panel">
+        <h3>[04] 3 Battery Modes, GPX 1.1 &amp; Privacy</h3>
+        <ul>
+          <li>Choose <strong>Precise</strong> (<code>1 fix/s</code>), <strong>Balanced</strong> (<code>5 s / 10 m</code>), or <strong>Saver</strong> for multi-day hikes on a single charge.</li>
+          <li>Export standard <strong>GPX 1.1</strong> track files ready for Adobe Lightroom, Capture One, Darktable, or archive storage, styled across <strong>6 tactile body skins</strong>.</li>
+          <li><strong>100% Free · Zero Tracking:</strong> Routes, clock offsets, and camera photos never leave your iPhone.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="more-from-section" aria-label="More from [The Toy]">
+      <div class="more-from-head">
+        <span class="more-from-head-label">More from [The Toy]</span>
+        <a href="/" class="more-from-head-link">View all studio apps →</a>
+      </div>
+      <div class="more-from-grid">
+        <a href="/lut/" class="more-from-card">
+          <div class="more-from-card-left">
+            <img src="/assets/lut/icon.jpg" alt="[The Toy] LUT Camera icon" class="more-from-icon" width="56" height="56" loading="lazy">
+            <div class="more-from-card-body">
+              <h3>[The Toy] LUT Camera</h3>
+              <p>Shoot photos &amp; 4K60 video live through your own <code>.cube</code> LUTs, mist, grain, and QR recipes.</p>
+            </div>
+          </div>
+          <span class="more-from-pill">Viewfinder Lab →</span>
+        </a>
+        <a href="/photo-backup/" class="more-from-card">
+          <div class="more-from-card-left">
+            <img src="/assets/photo-backup/icon.jpg" alt="[The Toy] Photo Backup icon" class="more-from-icon" width="56" height="56" loading="lazy">
+            <div class="more-from-card-body">
+              <h3>[The Toy] Photo Backup</h3>
+              <p>Free iPhone photo &amp; video backup directly to your NAS or Mac/PC over SMB—zero cloud fees.</p>
+            </div>
+          </div>
+          <span class="more-from-pill">FREE · Demo →</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer-inner">
+      <div>
+        <span>© 2026</span>
+        <span class="toy-wordmark" style="margin-left: 6px;">
+          <span class="toy-bracket"><span class="toy-bracket-mark">[</span>The Toy<span class="toy-bracket-mark">]</span></span>
+          <span>Camera</span>
+        </span>
+      </div>
+      <div class="footer-links">
+        <a href="/">Studio</a>
+        <a href="/lut/">LUT Camera</a>
+        <a href="/photo-backup/">Photo Backup</a>
+        <a href="/support/">Support</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="mailto:support@thetoycamera.com">support@thetoycamera.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const SKINS = {
+        putty: {
+          chassis: '#EEEAE0', surface: '#F8F5EE', recessed: '#E5E0D5',
+          ink: '#171614', muted: '#5A564E', accent: '#188a68', accentInk: '#ffffff',
+          border: 'rgba(23, 22, 20, 0.14)'
+        },
+        obsidian: {
+          chassis: '#141516', surface: '#1C1E20', recessed: '#232629',
+          ink: '#F2EFE9', muted: '#A39E95', accent: '#3B82F6', accentInk: '#ffffff',
+          border: 'rgba(242, 239, 233, 0.14)'
+        },
+        coral: {
+          chassis: '#C4BDB3', surface: '#F3EFE9', recessed: '#B6AEA3',
+          ink: '#1E1D1B', muted: '#4F4C46', accent: '#E84533', accentInk: '#ffffff',
+          border: 'rgba(30, 29, 27, 0.16)'
+        },
+        cobalt: {
+          chassis: '#EFE8DA', surface: '#FAF6EE', recessed: '#E2D9C6',
+          ink: '#1A2233', muted: '#515B70', accent: '#2563EB', accentInk: '#ffffff',
+          border: 'rgba(26, 34, 51, 0.15)'
+        },
+        orange: {
+          chassis: '#303338', surface: '#3B3F45', recessed: '#26292D',
+          ink: '#F3F1EC', muted: '#B7B3AA', accent: '#FF5A1F', accentInk: '#ffffff',
+          border: 'rgba(243, 241, 236, 0.16)'
+        },
+        olive: {
+          chassis: '#6F775D', surface: '#7D8669', recessed: '#5F664F',
+          ink: '#F7F5EE', muted: '#DDE2D1', accent: '#D92B3A', accentInk: '#ffffff',
+          border: 'rgba(247, 245, 238, 0.22)'
+        }
+      };
+
+      const MODES = {
+        precise:  { label: 'PRECISE',  dots: 34, points: 1120, desc: 'Precise: 1 fix/s (~4%/hr). Maximum density for fast transit & bike shoots.' },
+        balanced: { label: 'BALANCED', dots: 20, points: 264,  desc: 'Balanced: logs every 5s or 10m (~1.5%/hr) for crisp street & travel accuracy all day.' },
+        saver:    { label: 'SAVER',    dots: 11, points: 78,   desc: 'Saver: low-power interval (<0.6%/hr) built for multi-day trips.' }
+      };
+
+      const SHOTS = [
+        { name: 'DSC0412.ARW + .JPG', spot: 'Pier Sunrise',       t: 0.18, baseLat: 36.9612, baseLon: -122.0174 },
+        { name: 'DSC0428.ARW + .JPG', spot: 'Harbor Stairs',      t: 0.41, baseLat: 36.9639, baseLon: -122.0138 },
+        { name: 'DSC0445.ARW + .JPG', spot: 'Cliffside Overlook', t: 0.66, baseLat: 36.9658, baseLon: -122.0085 },
+        { name: 'DSC0461.ARW + .JPG', spot: 'Coffee Alley',       t: 0.87, baseLat: 36.9681, baseLon: -122.0042 }
+      ];
+
+      const shell = document.getElementById('gps-simulator');
+      const routePath = document.getElementById('gpsRoutePath');
+      const totalLen = routePath.getTotalLength();
+      const breadcrumbDots = document.getElementById('breadcrumbDots');
+      const ghostPinsLayer = document.getElementById('ghostPinsLayer');
+      const activePinsLayer = document.getElementById('activePinsLayer');
+      const shotQueue = document.getElementById('shotQueue');
+      const driftSlider = document.getElementById('driftSlider');
+      const driftBadge = document.getElementById('driftBadge');
+      const gpsStatusPill = document.getElementById('gpsStatusPill');
+      const offsetDistanceLabel = document.getElementById('offsetDistanceLabel');
+      const trackFixSummary = document.getElementById('trackFixSummary');
+      const modeCaption = document.getElementById('modeCaption');
+      const qrCard = document.getElementById('qrCard');
+      const gpsLog = document.getElementById('gpsLog');
+
+      let mode = 'balanced';
+      let driftSec = 47;
+      let tagged = false;
+
+      function clamp(v, lo, hi) {
+        return Math.max(lo, Math.min(hi, v));
+      }
+
+      function renderBreadcrumbs() {
+        const cfg = MODES[mode];
+        breadcrumbDots.innerHTML = '';
+        for (let i = 0; i <= cfg.dots; i++) {
+          const pt = routePath.getPointAtLength((i / cfg.dots) * totalLen);
+          const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          c.setAttribute('cx', pt.x.toFixed(1));
+          c.setAttribute('cy', pt.y.toFixed(1));
+          c.setAttribute('r', mode === 'precise' ? '2.4' : '2.8');
+          c.setAttribute('fill', '#2563eb');
+          c.setAttribute('opacity', '0.78');
+          breadcrumbDots.appendChild(c);
+        }
+        trackFixSummary.textContent = cfg.points + ' GPS points · ' + cfg.label.charAt(0) + cfg.label.slice(1).toLowerCase();
+        modeCaption.textContent = cfg.desc;
+      }
+
+      function renderPinsAndQueue() {
+        ghostPinsLayer.innerHTML = '';
+        activePinsLayer.innerHTML = '';
+        shotQueue.innerHTML = '';
+
+        const tShift = driftSec / 640; // ~0.073 shift at 47s
+        const metersOff = Math.round(Math.abs(driftSec) * 1.45);
+        const locked = driftSec === 0;
+
+        driftBadge.textContent = locked ? '0s · QR LOCKED' : (driftSec > 0 ? '+' : '') + driftSec + 's OFF';
+        driftBadge.classList.toggle('is-locked', locked);
+        offsetDistanceLabel.textContent = locked ? 'EXACT ROUTE MATCH · ±2 m' : '~' + metersOff + ' m offset along trail';
+        gpsStatusPill.textContent = MODES[mode].label + ' · ' + (locked ? 'SYNCED 0S' : (driftSec > 0 ? '+' : '') + driftSec + 'S DRIFT');
+
+        SHOTS.forEach((shot, idx) => {
+          const truePt = routePath.getPointAtLength(shot.t * totalLen);
+          const shiftedT = clamp(shot.t + tShift, 0.03, 0.97);
+          const curPt = routePath.getPointAtLength(shiftedT * totalLen);
+
+          // Ghost dashed ring marks true capture location
+          if (!locked) {
+            const g = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+            g.setAttribute('cx', truePt.x.toFixed(1));
+            g.setAttribute('cy', truePt.y.toFixed(1));
+            g.setAttribute('r', '7');
+            g.setAttribute('fill', 'none');
+            g.setAttribute('stroke', '#188a68');
+            g.setAttribute('stroke-width', '2');
+            g.setAttribute('stroke-dasharray', '3 2');
+            ghostPinsLayer.appendChild(g);
+          }
+
+          // Active pin along shifted timestamp
+          const grp = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+          grp.setAttribute('transform', 'translate(' + curPt.x.toFixed(1) + ',' + curPt.y.toFixed(1) + ')');
+
+          const pinColor = tagged ? '#188a68' : (locked ? '#2563eb' : '#d95d39');
+          const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          circle.setAttribute('r', '9');
+          circle.setAttribute('fill', pinColor);
+          circle.setAttribute('stroke', '#ffffff');
+          circle.setAttribute('stroke-width', '2.5');
+
+          const num = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+          num.setAttribute('y', '3.5');
+          num.setAttribute('text-anchor', 'middle');
+          num.setAttribute('font-family', 'ui-monospace, monospace');
+          num.setAttribute('font-size', '9');
+          num.setAttribute('font-weight', '700');
+          num.setAttribute('fill', '#ffffff');
+          num.textContent = String(idx + 1);
+
+          grp.appendChild(circle);
+          grp.appendChild(num);
+          activePinsLayer.appendChild(grp);
+
+          // Queue row
+          const lat = (shot.baseLat + tShift * 0.011).toFixed(4);
+          const lon = (shot.baseLon + tShift * 0.014).toFixed(4);
+          const row = document.createElement('div');
+          row.className = 'shot-row';
+          row.innerHTML =
+            '<div class="shot-row-left">' +
+              '<span class="shot-row-name">#' + (idx + 1) + ' · ' + shot.name + ' (' + shot.spot + ')</span>' +
+              '<span class="shot-row-coords">' + lat + '°, ' + lon + '°</span>' +
+            '</div>' +
+            '<span class="shot-tag ' + (tagged ? 'is-tagged' : '') + '">' +
+              (tagged ? '✓ GPS TAGGED · RAW UNTOUCHED' : (locked ? 'READY · SYNCED' : 'SHIFTED ' + (driftSec > 0 ? '+' : '') + driftSec + 's')) +
+            '</span>';
+          shotQueue.appendChild(row);
+        });
+      }
+
+      document.getElementById('skinGroup').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-skin]');
+        if (!btn) return;
+        const s = SKINS[btn.dataset.skin];
+        if (!s) return;
+        document.querySelectorAll('#skinGroup .skin-btn').forEach(b => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        shell.style.setProperty('--g-chassis', s.chassis);
+        shell.style.setProperty('--g-surface', s.surface);
+        shell.style.setProperty('--g-recessed', s.recessed);
+        shell.style.setProperty('--g-ink', s.ink);
+        shell.style.setProperty('--g-muted', s.muted);
+        shell.style.setProperty('--g-accent', s.accent);
+        shell.style.setProperty('--g-accent-ink', s.accentInk);
+        shell.style.setProperty('--g-border', s.border);
+      });
+
+      document.getElementById('modeGroup').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-mode]');
+        if (!btn) return;
+        mode = btn.dataset.mode;
+        document.querySelectorAll('#modeGroup .mode-btn').forEach(b => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        renderBreadcrumbs();
+        renderPinsAndQueue();
+      });
+
+      driftSlider.addEventListener('input', () => {
+        driftSec = Number(driftSlider.value);
+        tagged = false;
+        if (driftSec !== 0) qrCard.classList.remove('is-visible');
+        renderPinsAndQueue();
+        gpsLog.textContent = driftSec === 0
+          ? 'Offset is 0s — camera shutter timestamps align directly with your iPhone track.'
+          : 'Clock offset set to ' + (driftSec > 0 ? '+' : '') + driftSec + 's. Snap via QR Clock Sync or write tags.';
+      });
+
+      document.getElementById('qrSyncBtn').addEventListener('click', () => {
+        driftSec = 0;
+        driftSlider.value = '0';
+        tagged = false;
+        qrCard.classList.add('is-visible');
+        renderPinsAndQueue();
+        gpsLog.textContent = 'QR Camera Clock Sync matched all 4 RAW + JPG pairs to exact GPS route fixes.';
+      });
+
+      document.getElementById('resetDriftBtn').addEventListener('click', () => {
+        driftSec = 47;
+        driftSlider.value = '47';
+        tagged = false;
+        qrCard.classList.remove('is-visible');
+        renderPinsAndQueue();
+        gpsLog.textContent = 'Simulated +47s camera clock drift. Drag the slider or tap Snap via QR Clock Sync.';
+      });
+
+      document.getElementById('tagPhotosBtn').addEventListener('click', () => {
+        tagged = true;
+        renderPinsAndQueue();
+        gpsLog.textContent = 'Embedded lossless EXIF GPS into 4 JPEGs & Sony XML sidecars (original .ARW files untouched).';
+      });
+
+      document.getElementById('exportGpxBtn').addEventListener('click', () => {
+        gpsLog.textContent = 'Ready: coastline_walk.gpx (GPX 1.1 · ' + MODES[mode].points + ' trkpts) — open in Lightroom, Capture One, or Darktable.';
+      });
+
+      // Hero App Preview Video Play/Pause
+      const gpsVideo = document.getElementById('gpsPreviewVideo');
+      const gpsPlayBtn = document.getElementById('gpsPreviewPlayBtn');
+      if (gpsVideo && gpsPlayBtn) {
+        const toggleVideo = () => {
+          if (gpsVideo.paused) {
+            gpsVideo.play();
+            gpsPlayBtn.textContent = 'Pause';
+          } else {
+            gpsVideo.pause();
+            gpsPlayBtn.textContent = 'Play';
+          }
+        };
+        gpsPlayBtn.addEventListener('click', toggleVideo);
+        gpsVideo.addEventListener('click', toggleVideo);
+      }
+
+      renderBreadcrumbs();
+      renderPinsAndQueue();
+    })();
+  </script>
+</body>
+</html>

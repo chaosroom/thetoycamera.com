@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>[The Toy] Camera — Indie iOS Photography Tools</title>
-  <meta name="description" content="[The Toy] Camera builds focused, privacy-first iOS photography apps: LUT Camera: Film Recipes and Homebound: Photo Backup.">
+  <meta name="description" content="[The Toy] Camera builds focused, privacy-first iOS photography tools: [The Toy] LUT Camera, [The Toy] Photo Backup, and [The Toy] GPS Tagger.">
   <link rel="canonical" href="https://thetoycamera.com/">
   <link rel="icon" type="image/jpeg" href="/assets/lut/icon.jpg">
   <link rel="stylesheet" href="/assets/shared.css">
@@ -81,11 +81,11 @@
       text-transform: uppercase;
     }
 
-    /* Two Published App Cards */
+    /* Three Published App Cards */
     .apps-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 24px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
     }
 
     .app-card {
@@ -115,21 +115,31 @@
       border-color: #f0a53a;
     }
 
-    .app-card--homebound {
+    .app-card--backup {
       background: linear-gradient(165deg, #ffffff 0%, #eef5f2 100%);
       color: #131a20;
       border-color: #cddbd5;
     }
 
-    .app-card--homebound:hover {
+    .app-card--backup:hover {
       border-color: #188a68;
     }
 
+    .app-card--gps {
+      background: linear-gradient(165deg, #fbfaf7 0%, #edf2fb 100%);
+      color: #1a2233;
+      border-color: #cbd7ee;
+    }
+
+    .app-card--gps:hover {
+      border-color: #2563eb;
+    }
+
     .app-card-body {
-      padding: 28px 28px 20px;
+      padding: 24px 22px 18px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
       flex: 1;
     }
 
@@ -214,20 +224,26 @@
       border: 1px solid rgba(240, 165, 58, 0.28);
     }
 
-    .app-card--homebound .pill {
+    .app-card--backup .pill {
       background: rgba(24, 138, 104, 0.10);
       color: #106a4f;
       border: 1px solid rgba(24, 138, 104, 0.25);
     }
 
+    .app-card--gps .pill {
+      background: rgba(37, 99, 235, 0.10);
+      color: #1d4ed8;
+      border: 1px solid rgba(37, 99, 235, 0.25);
+    }
+
     .app-preview-stage {
       display: grid;
-      grid-template-columns: 112px 1fr;
-      gap: 16px;
+      grid-template-columns: 92px 1fr;
+      gap: 14px;
       align-items: center;
-      padding: 14px;
+      padding: 12px;
       border-radius: var(--radius-md);
-      margin-top: 2px;
+      margin-top: auto;
     }
 
     .app-card--lut .app-preview-stage {
@@ -235,35 +251,40 @@
       border: 1px solid rgba(255, 255, 255, 0.09);
     }
 
-    .app-card--homebound .app-preview-stage {
+    .app-card--backup .app-preview-stage {
       background: rgba(19, 26, 32, 0.04);
       border: 1px solid rgba(19, 26, 32, 0.09);
     }
 
+    .app-card--gps .app-preview-stage {
+      background: rgba(26, 34, 51, 0.04);
+      border: 1px solid rgba(26, 34, 51, 0.10);
+    }
+
     .app-preview-thumb {
-      width: 112px;
-      height: 148px;
-      border-radius: 12px;
+      width: 92px;
+      height: 124px;
+      border-radius: 10px;
       object-fit: cover;
       object-position: top center;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
     }
 
     .app-preview-copy strong {
       display: block;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       margin-bottom: 4px;
     }
 
     .app-preview-copy span {
       display: block;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       opacity: 0.78;
-      line-height: 1.45;
+      line-height: 1.42;
     }
 
     .app-card-actions {
-      padding: 0 28px 28px;
+      padding: 0 22px 22px;
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
@@ -288,23 +309,42 @@
       background: rgba(255, 255, 255, 0.14);
     }
 
-    .btn-homebound {
+    .btn-backup {
       background: #188a68;
       color: #ffffff;
     }
 
-    .btn-homebound:hover {
+    .btn-backup:hover {
       background: #137356;
     }
 
-    .btn-homebound-ghost {
+    .btn-backup-ghost {
       background: #ffffff;
       color: #131a20;
       border-color: #c2d1cb;
     }
 
-    .btn-homebound-ghost:hover {
+    .btn-backup-ghost:hover {
       background: #e9f2ee;
+    }
+
+    .btn-gps {
+      background: #2563eb;
+      color: #ffffff;
+    }
+
+    .btn-gps:hover {
+      background: #1d4ed8;
+    }
+
+    .btn-gps-ghost {
+      background: #ffffff;
+      color: #1a2233;
+      border-color: #c2d0ea;
+    }
+
+    .btn-gps-ghost:hover {
+      background: #e9effc;
     }
 
     /* Principles + Darkroom strips */
@@ -361,7 +401,7 @@
       color: var(--ink-secondary);
     }
 
-    @media (max-width: 880px) {
+    @media (max-width: 1060px) {
       .apps-grid {
         grid-template-columns: 1fr;
       }
@@ -424,7 +464,8 @@
       <nav class="site-nav" aria-label="Primary navigation">
         <a href="/" aria-current="page">Studio</a>
         <a href="/lut/">LUT Camera</a>
-        <a href="/homebound/">Homebound</a>
+        <a href="/photo-backup/">Photo Backup</a>
+        <a href="/gps/">GPS Tagger</a>
         <a href="/support/">Support</a>
         <a href="/privacy/">Privacy</a>
       </nav>
@@ -435,7 +476,7 @@
     <section class="hero">
       <div class="hero-panel vf-corners">
         <div class="hero-meta">
-          <span class="toy-stamp">[02 PUBLISHED APPS]</span>
+          <span class="toy-stamp">[03 PUBLISHED APPS]</span>
           <span class="toy-stamp">[ZERO TRACKING]</span>
           <span class="toy-stamp">[IOS NATIVE]</span>
         </div>
@@ -443,7 +484,7 @@
           <span class="toy-bracket"><span class="toy-bracket-mark">[</span>The Toy<span class="toy-bracket-mark">]</span></span>Camera
         </h1>
         <p class="hero-lead">
-          Indie photography apps built like small, deliberate pieces of hardware—from shooting live film recipes through your own <code>.cube</code> LUTs to backing up every memory straight to storage you own at home.
+          Indie photography apps built like small, deliberate pieces of hardware—from shooting live film recipes through your own <code>.cube</code> LUTs, to GPS-tagging camera RAWs by QR clock sync, to backing up every memory straight to storage you own at home.
         </p>
       </div>
     </section>
@@ -459,82 +500,124 @@
         <div class="app-card-body">
           <div class="app-card-top">
             <div class="app-identity">
-              <img src="/assets/lut/icon.jpg" alt="LUT Camera app icon" class="app-icon" width="60" height="60">
+              <img src="/assets/lut/icon.jpg" alt="[The Toy] LUT Camera app icon" class="app-icon" width="60" height="60">
               <div>
                 <h3 class="app-title">
                   <span class="toy-bracket"><span class="toy-bracket-mark">[</span>The Toy<span class="toy-bracket-mark">]</span></span>LUT Camera
                 </h3>
-                <p class="app-store-subtitle">App Store: LUT Camera: Film Recipes</p>
+                <p class="app-store-subtitle">App Store: [The Toy] LUT Camera</p>
               </div>
             </div>
             <span class="app-price-tag">FREE + PRO</span>
           </div>
 
           <p class="app-desc">
-            Bring your own <code>.cube</code> LUTs and see them live in the viewfinder while you shoot. Dial in black mist, grain, vignette, and save complete film recipes—or share them as QR codes.
+            Bring your own <code>.cube</code> LUTs and see them live in a real-time Metal viewfinder with an orientation-aware histogram. Press-and-hold any LUT into a film recipe or share it as a QR code.
           </p>
 
           <div class="pill-row">
             <span class="pill">17/33/65-PT .CUBE</span>
             <span class="pill">48MP + PRORAW</span>
-            <span class="pill">4K60 + APPLE LOG</span>
+            <span class="pill">4K60 + LOG</span>
             <span class="pill">QR RECIPES</span>
           </div>
 
           <div class="app-preview-stage">
-            <img src="/assets/lut/01-viewfinder.jpg" alt="LUT Camera live viewfinder screenshot" class="app-preview-thumb" loading="lazy">
+            <img src="/assets/lut/01-viewfinder.jpg" alt="[The Toy] LUT Camera live viewfinder screenshot" class="app-preview-thumb" loading="lazy">
             <div class="app-preview-copy">
-              <strong>Interactive Preview: App Video &amp; Viewfinder Lab</strong>
-              <span>Watch the app preview in action, switch between <code>GOLDEN 200</code>, <code>SLIDE 100</code>, <code>TOY CAMERA</code>, and <code>STREET MONO</code>, dial Black Mist &amp; Grain, or test your own photo in-browser.</span>
+              <strong>Interactive Preview: Video &amp; Viewfinder Lab</strong>
+              <span>Watch the app preview, test <code>GOLDEN 200</code>, <code>SLIDE 100</code>, <code>TOY CAMERA</code> &amp; <code>STREET MONO</code>, dial Mist &amp; Grain, or upload your own photo.</span>
             </div>
           </div>
         </div>
 
         <div class="app-card-actions">
           <a href="/lut/" class="btn btn-lut">Open Viewfinder Lab →</a>
-          <a href="https://apps.apple.com/us/app/lut-camera-film-recipes/id6841754724" target="_blank" rel="noopener" class="btn btn-lut-ghost">App Store ↗</a>
+          <a href="https://apps.apple.com/us/app/the-toy-lut-camera/id6841754724" target="_blank" rel="noopener" class="btn btn-lut-ghost">App Store ↗</a>
         </div>
       </article>
 
-      <!-- App 2: Homebound -->
-      <article class="app-card app-card--homebound">
+      <!-- App 2: Photo Backup -->
+      <article class="app-card app-card--backup">
         <div class="app-card-body">
           <div class="app-card-top">
             <div class="app-identity">
-              <img src="/assets/homebound/icon.jpg" alt="Homebound app icon" class="app-icon" width="60" height="60">
+              <img src="/assets/photo-backup/icon.jpg" alt="[The Toy] Photo Backup app icon" class="app-icon" width="60" height="60">
               <div>
                 <h3 class="app-title">
-                  <span class="toy-bracket"><span class="toy-bracket-mark">[</span>The Toy<span class="toy-bracket-mark">]</span></span>Homebound
+                  <span class="toy-bracket"><span class="toy-bracket-mark">[</span>The Toy<span class="toy-bracket-mark">]</span></span>Photo Backup
                 </h3>
-                <p class="app-store-subtitle">App Store: Homebound: Photo Backup</p>
+                <p class="app-store-subtitle">App Store: [The Toy] Photo Backup</p>
               </div>
             </div>
-            <span class="app-price-tag">$4.99 ONCE</span>
+            <span class="app-price-tag">FREE</span>
           </div>
 
           <p class="app-desc">
-            Back up your iPhone photos and videos directly to a NAS or shared folder on your Mac, PC, or Linux machine—in original quality, organized by year and month, with zero cloud fees.
+            Completely free iPhone photo and video backup straight to your Synology NAS or shared folder on Mac, Windows, or Linux over SMB—with atomic uploads, Live Photo companions, and zero cloud fees.
           </p>
 
           <div class="pill-row">
-            <span class="pill">NO CLOUD</span>
-            <span class="pill">NO MONTHLY FEE</span>
+            <span class="pill">COMPLETELY FREE</span>
             <span class="pill">SYNOLOGY / SMB</span>
+            <span class="pill">ATOMIC .TMP</span>
             <span class="pill">TAILSCALE</span>
           </div>
 
           <div class="app-preview-stage">
-            <img src="/assets/homebound/01-homebound.jpg" alt="Homebound photo backup screenshot" class="app-preview-thumb" loading="lazy">
+            <img src="/assets/photo-backup/01-home-light.jpg" alt="[The Toy] Photo Backup home screen screenshot" class="app-preview-thumb" loading="lazy">
             <div class="app-preview-copy">
               <strong>Interactive Experience: Home Vault Simulator</strong>
-              <span>Run a live incremental sync to a NAS or Mac folder, inspect the green-verified monthly archive, verify before freeing iPhone space, and calculate 5-year cloud savings.</span>
+              <span>Switch hardware skins, run an incremental NAS sync via LAN or Tailscale, check green-verified months, and estimate 5-year savings.</span>
             </div>
           </div>
         </div>
 
         <div class="app-card-actions">
-          <a href="/homebound/" class="btn btn-homebound">Open Home Vault Demo →</a>
-          <a href="https://apps.apple.com/us/app/homebound-photo-backup/id6838601674" target="_blank" rel="noopener" class="btn btn-homebound-ghost">App Store ↗</a>
+          <a href="/photo-backup/" class="btn btn-backup">Open Home Vault Demo →</a>
+          <a href="https://apps.apple.com/us/app/the-toy-photo-backup/id6838601674" target="_blank" rel="noopener" class="btn btn-backup-ghost">App Store ↗</a>
+        </div>
+      </article>
+
+      <!-- App 3: GPS Tagger -->
+      <article class="app-card app-card--gps">
+        <div class="app-card-body">
+          <div class="app-card-top">
+            <div class="app-identity">
+              <img src="/assets/gps/icon.jpg" alt="[The Toy] GPS Tagger app icon" class="app-icon" width="60" height="60">
+              <div>
+                <h3 class="app-title">
+                  <span class="toy-bracket"><span class="toy-bracket-mark">[</span>The Toy<span class="toy-bracket-mark">]</span></span>GPS Tagger
+                </h3>
+                <p class="app-store-subtitle">App Store: [The Toy] GPS Tagger</p>
+              </div>
+            </div>
+            <span class="app-price-tag">FREE</span>
+          </div>
+
+          <p class="app-desc">
+            A pocket GPS logger for Sony, Canon, Nikon, Fujifilm, Leica, and Ricoh cameras. Record your walk, sync camera clock drift with a QR scan, preview RAW+JPG pins on the map, and embed lossless EXIF GPS.
+          </p>
+
+          <div class="pill-row">
+            <span class="pill">QR CLOCK SYNC</span>
+            <span class="pill">RAW + JPG</span>
+            <span class="pill">USB-C / SD</span>
+            <span class="pill">GPX 1.1</span>
+          </div>
+
+          <div class="app-preview-stage">
+            <img src="/assets/gps/03-map.jpg" alt="[The Toy] GPS Tagger map alignment screenshot" class="app-preview-thumb" loading="lazy">
+            <div class="app-preview-copy">
+              <strong>Interactive Route &amp; Clock Sync</strong>
+              <span>Scrub camera clock drift on a coastal walk, snap exact coordinates with QR Clock Sync, switch battery modes, and preview 6 body skins.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="app-card-actions">
+          <a href="/gps/" class="btn btn-gps">Open GPS &amp; Clock Demo →</a>
+          <a href="https://apps.apple.com/us/app/the-toy-gps-tagger/id6846998935" target="_blank" rel="noopener" class="btn btn-gps-ghost">App Store ↗</a>
         </div>
       </article>
     </section>
@@ -548,23 +631,23 @@
       <div class="principle-card">
         <span class="principle-code">[01 / PRIVATE]</span>
         <h3>No accounts, ads, or tracking</h3>
-        <p>Your photos stay on your camera roll, your own private iCloud, or your own storage at home. Nothing is sent to our servers.</p>
+        <p>Your photos stay on your camera roll, your own camera card, or your own storage at home. Zero telemetry, zero analytics SDKs.</p>
       </div>
       <div class="principle-card">
         <span class="principle-code">[02 / TACTILE]</span>
         <h3>Focused single-purpose tools</h3>
-        <p>Each app does one craft deeply—live Metal LUTs and optical filters in the viewfinder, or set-and-forget local photo archiving.</p>
+        <p>Each app does one craft deeply—live Metal LUTs in the viewfinder, QR-synced camera GPS tagging, or local NAS photo archiving.</p>
       </div>
       <div class="principle-card">
         <span class="principle-code">[03 / DIRECT]</span>
         <h3>Honest indie pricing</h3>
-        <p>Try LUT Camera free or unlock Pro with monthly, yearly, or lifetime options. Get Homebound once for $4.99—no cloud subscription.</p>
+        <p>Photo Backup and GPS Tagger are 100% free with no paywalls. LUT Camera is free to shoot with optional monthly, yearly, or lifetime Pro.</p>
       </div>
     </section>
 
     <aside class="darkroom-banner">
       <p>
-        <strong>[IN THE DARKROOM]</strong> More tools under the <strong>[The Toy]</strong> umbrella—including dedicated Toy Camera, Infrared, Artist B&amp;W, and GPS EXIF Tagger apps—are currently in active development.
+        <strong>[IN THE DARKROOM]</strong> More tools under the <strong>[The Toy]</strong> umbrella—including dedicated Toy Camera, Infrared, and Artist B&amp;W apps—are currently in active development.
       </p>
       <a href="https://apps.apple.com/us/developer/id6838601676" target="_blank" rel="noopener" class="btn btn-secondary">All Apps on App Store ↗</a>
     </aside>
@@ -581,7 +664,8 @@
       </div>
       <div class="footer-links">
         <a href="/lut/">LUT Camera</a>
-        <a href="/homebound/">Homebound</a>
+        <a href="/photo-backup/">Photo Backup</a>
+        <a href="/gps/">GPS Tagger</a>
         <a href="/support/">Support</a>
         <a href="/privacy/">Privacy</a>
         <a href="mailto:support@thetoycamera.com">support@thetoycamera.com</a>
