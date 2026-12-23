@@ -452,6 +452,23 @@ body.theme-dark .more-from-head-label {
   gap: 18px;
 }
 
+.more-from-grid--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.more-from-grid--3 .more-from-card {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+@media (max-width: 940px) {
+  .more-from-grid--3 {
+    grid-template-columns: 1fr;
+  }
+}
+
 .more-from-card {
   padding: 20px 22px;
   border-radius: 20px;

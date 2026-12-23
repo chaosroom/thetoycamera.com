@@ -1,0 +1,1437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>[The Toy] Camera — Ten Analog Toy Cameras in Your Pocket</title>
+  <meta name="description" content="Shoot ten tactile analog toy cameras live on iPhone: Plastic 120, Soviet 32, Dream 75, Fisheye 170, Pocket 8-Bit, and 4-lens bursts with 5 film stocks and 4 molded body skins.">
+  <link rel="canonical" href="https://thetoycamera.com/camera/">
+  <link rel="icon" type="image/jpeg" href="/assets/camera/icon.jpg">
+  <link rel="stylesheet" href="/assets/shared.css">
+  <style>
+    body {
+      background:
+        linear-gradient(to right, rgba(232, 69, 51, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(232, 69, 51, 0.035) 1px, transparent 1px),
+        #f4f1ea;
+      background-size: 32px 32px;
+      color: #1e1d1b;
+    }
+
+    .cam-hero {
+      padding: 44px 0 36px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(240px, 310px);
+      align-items: center;
+      gap: 36px;
+    }
+
+    .cam-hero-left {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .cam-hero-header {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .cam-icon {
+      width: 78px;
+      height: 78px;
+      border-radius: 18px;
+      box-shadow: 0 12px 28px rgba(30, 29, 27, 0.18);
+      border: 1px solid #d4cec4;
+      flex-shrink: 0;
+    }
+
+    .cam-badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .cam-stamp {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      padding: 3px 9px;
+      border-radius: 5px;
+      background: rgba(232, 69, 51, 0.12);
+      color: #b82f20;
+      border: 1px solid rgba(232, 69, 51, 0.30);
+      text-transform: uppercase;
+    }
+
+    .cam-stamp--neutral {
+      background: #ffffff;
+      color: #4f4c46;
+      border-color: #d4cec4;
+    }
+
+    .cam-hero h1 {
+      margin: 0;
+      font-size: clamp(1.9rem, 3.8vw, 2.75rem);
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+    }
+
+    .cam-hero p {
+      margin: 0;
+      color: #4f4c46;
+      font-size: 1.03rem;
+      max-width: 40rem;
+    }
+
+    .cam-quick-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .cam-quick-pill {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: #ffffff;
+      border: 1px solid #d6d0c6;
+      color: #35322d;
+    }
+
+    .cam-hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .btn-coral {
+      background: #e84533;
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .btn-coral:hover {
+      background: #cf3928;
+    }
+
+    /* Interactive Toy Camera Lab */
+    .lab-shell {
+      --t-chassis: #C4BDB3;
+      --t-surface: #F3EFE9;
+      --t-recessed: #B6AEA3;
+      --t-ink: #1E1D1B;
+      --t-muted: #4F4C46;
+      --t-accent: #E84533;
+      --t-accent-ink: #FFFFFF;
+      --t-border: rgba(30, 29, 27, 0.16);
+
+      background: var(--t-chassis);
+      color: var(--t-ink);
+      border: 1px solid var(--t-border);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 0 22px 54px rgba(30, 29, 27, 0.14);
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .lab-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--t-border);
+      margin-bottom: 16px;
+    }
+
+    .lab-toolbar-sub {
+      font-size: 0.87rem;
+      color: var(--t-muted);
+      margin-top: 3px;
+    }
+
+    .lab-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--t-ink);
+      background: var(--t-surface);
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--t-border);
+    }
+
+    .lab-led {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--t-accent);
+    }
+
+    .skin-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: 14px;
+      background: var(--t-recessed);
+      border: 1px solid var(--t-border);
+      margin-bottom: 18px;
+    }
+
+    .skin-label {
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--t-muted);
+    }
+
+    .skin-swatches {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .skin-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--t-border);
+      background: var(--t-surface);
+      color: var(--t-ink);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .skin-btn.is-active {
+      border-color: var(--t-accent);
+      box-shadow: 0 0 0 2px var(--t-accent);
+    }
+
+    .skin-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, 0.25);
+      flex-shrink: 0;
+    }
+
+    .lab-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .vf-card,
+    .ctrl-card {
+      background: var(--t-surface);
+      border: 1px solid var(--t-border);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .vf-frame {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #0d0c0b;
+      border: 1px solid rgba(0, 0, 0, 0.22);
+      aspect-ratio: 4 / 3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .vf-frame canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .vf-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: rgba(15, 14, 13, 0.78);
+      color: #f4f1ea;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      pointer-events: none;
+    }
+
+    .vf-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .mini-btn {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--t-border);
+      background: var(--t-chassis);
+      color: var(--t-ink);
+      cursor: pointer;
+    }
+
+    .mini-btn.is-active {
+      background: var(--t-accent);
+      color: var(--t-accent-ink);
+      border-color: var(--t-accent);
+    }
+
+    .mini-upload {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .mini-upload input[type="file"] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    .ctrl-block {
+      margin-bottom: 15px;
+    }
+
+    .ctrl-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .ctrl-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--t-muted);
+      margin-bottom: 8px;
+    }
+
+    .ctrl-val {
+      color: var(--t-ink);
+    }
+
+    .camera-pills {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .cam-pill {
+      text-align: left;
+      padding: 7px 9px;
+      border-radius: 8px;
+      border: 1px solid var(--t-border);
+      background: var(--t-chassis);
+      color: var(--t-ink);
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .cam-pill small {
+      font-weight: 500;
+      font-size: 0.64rem;
+      color: var(--t-muted);
+    }
+
+    .cam-pill.is-active {
+      background: var(--t-accent);
+      color: var(--t-accent-ink);
+      border-color: var(--t-accent);
+    }
+
+    .cam-pill.is-active small {
+      color: var(--t-accent-ink);
+      opacity: 0.88;
+    }
+
+    .film-row {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .film-btn {
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      font-weight: 700;
+      padding: 7px 4px;
+      border-radius: 8px;
+      border: 1px solid var(--t-border);
+      background: var(--t-chassis);
+      color: var(--t-ink);
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .film-btn.is-active {
+      background: var(--t-accent);
+      color: var(--t-accent-ink);
+      border-color: var(--t-accent);
+    }
+
+    .range-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .toy-range {
+      width: 100%;
+      accent-color: var(--t-accent);
+      cursor: pointer;
+    }
+
+    /* Hardware Trio Editorial Showcase */
+    .trio-card {
+      margin-top: 28px;
+      border-radius: 20px;
+      overflow: hidden;
+      background: #1a1715;
+      border: 1px solid #302b27;
+      box-shadow: 0 18px 42px rgba(26, 23, 21, 0.16);
+    }
+
+    .trio-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .trio-caption {
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: #d6cfc5;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 48px 0 20px;
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+    }
+
+    .section-heading span {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: #656058;
+    }
+
+    .shots-strip {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(195px, 220px);
+      gap: 16px;
+      overflow-x: auto;
+      padding-bottom: 12px;
+      scroll-snap-type: x mandatory;
+    }
+
+    .shot-card {
+      scroll-snap-align: start;
+      background: #ffffff;
+      border: 1px solid #d5cfc5;
+      border-radius: 16px;
+      padding: 10px;
+    }
+
+    .shot-card img {
+      width: 100%;
+      border-radius: 12px;
+    }
+
+    .shot-caption {
+      margin: 10px 4px 2px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: #4f4c46;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .feature-panel {
+      background: #ffffff;
+      border: 1px solid #d5cfc5;
+      border-radius: 16px;
+      padding: 24px;
+    }
+
+    .feature-panel h3 {
+      margin: 0 0 12px;
+      font-size: 1rem;
+      font-family: var(--font-mono);
+      color: #b82f20;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .feature-panel ul {
+      margin: 0;
+      padding-left: 18px;
+      color: #3f3c37;
+      font-size: 0.94rem;
+      display: grid;
+      gap: 8px;
+    }
+
+    .pro-banner {
+      margin-top: 28px;
+      padding: 26px 28px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(232, 69, 51, 0.11), rgba(232, 69, 51, 0.03));
+      border: 1px solid rgba(232, 69, 51, 0.30);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .pro-banner h3 {
+      margin: 0 0 6px;
+      font-size: 1.2rem;
+    }
+
+    .pro-banner p {
+      margin: 0;
+      color: #3f3c37;
+      max-width: 45rem;
+      font-size: 0.94rem;
+    }
+
+    @media (max-width: 960px) {
+      .cam-hero {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .lab-grid,
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .cam-hero {
+        padding: 28px 0 24px;
+      }
+
+      .cam-hero-header {
+        align-items: flex-start;
+        gap: 14px;
+      }
+
+      .cam-icon {
+        width: 64px;
+        height: 64px;
+        border-radius: 15px;
+      }
+
+      .cam-hero-actions .btn {
+        flex: 1 1 auto;
+      }
+
+      .lab-shell {
+        padding: 16px;
+        border-radius: 16px;
+      }
+
+      .range-row {
+        grid-template-columns: 1fr;
+      }
+
+      .feature-panel,
+      .pro-banner {
+        padding: 20px;
+      }
+
+      .section-heading {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+        margin: 34px 0 16px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .shots-strip {
+        grid-auto-columns: minmax(175px, 64vw);
+        -webkit-overflow-scrolling: touch;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container site-header-inner">
+      <a href="/" class="toy-wordmark">
+        <span class="toy-bracket"><span class="toy-bracket-mark">[</span>The Toy<span class="toy-bracket-mark">]</span></span>
+        <span>Camera</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="/">Studio</a>
+        <a href="/camera/" aria-current="page">Toy Camera</a>
+        <a href="/lut/">LUT Camera</a>
+        <a href="/photo-backup/">Photo Backup</a>
+        <a href="/gps/">GPS Tagger</a>
+        <a href="/about/">About</a>
+        <a href="/support/">Support</a>
+        <a href="/privacy/">Privacy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="cam-hero" id="app-preview">
+      <div class="cam-hero-left">
+        <div class="cam-hero-header">
+          <img src="/assets/camera/icon.jpg" alt="[The Toy] Camera icon" class="cam-icon" width="78" height="78">
+          <div>
+            <div class="cam-badge-row">
+              <span class="cam-stamp">[The Toy] Camera</span>
+              <span class="cam-stamp cam-stamp--neutral">Free + $9.99 One-Time Pro</span>
+            </div>
+            <h1>Ten analog toy cameras, molded for your pocket.</h1>
+          </div>
+        </div>
+        <p>Pick a plastic lens, spin the knurled wheel, tap the <code>FILM</code> keycap, and shoot live stills, Live Photos, or 4K video straight through ten distinct analog optical pipelines—with zero accounts, zero ads, and zero tracking.</p>
+        <div class="cam-quick-pills">
+          <span class="cam-quick-pill">10 TOY CAMERAS</span>
+          <span class="cam-quick-pill">5 FILM STOCKS</span>
+          <span class="cam-quick-pill">4-LENS BURSTS</span>
+          <span class="cam-quick-pill">48MP + 4K VIDEO</span>
+          <span class="cam-quick-pill">4 BODY SKINS</span>
+        </div>
+        <div class="cam-hero-actions">
+          <a href="https://apps.apple.com/us/app/the-toy-camera/id6850572491" target="_blank" rel="noopener" class="btn btn-coral">Download Free on App Store ↗</a>
+          <a href="#toy-camera-lab" class="btn btn-secondary">Try Toy Camera Lab ↓</a>
+        </div>
+      </div>
+
+      <div class="preview-phone-wrap">
+        <div class="preview-bezel">
+          <div class="preview-screen">
+            <video id="camPreviewVideo" autoplay muted loop playsinline preload="metadata" poster="/assets/camera/preview-poster.jpg" aria-label="[The Toy] Camera App Preview">
+              <source src="/assets/camera/app-preview.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+        <div class="preview-controls">
+          <button type="button" class="preview-play-btn" id="camPreviewPlayBtn">Pause</button>
+          <span class="preview-status-pill">0:22 APP PREVIEW</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Analog Toy Camera Lab -->
+    <section class="lab-shell" id="toy-camera-lab" aria-label="Interactive Analog Toy Camera Lab">
+      <div class="lab-toolbar">
+        <div>
+          <strong style="font-size:1.08rem;">Interactive Analog Toy Camera Lab</strong>
+          <div class="lab-toolbar-sub">Preview all 10 toy cameras, 5 film stocks, randomized light leaks, and 4 molded Body Skins live on real launch photos—or drop in your own.</div>
+        </div>
+        <span class="lab-status-pill"><span class="lab-led"></span> <span id="labStatus">PLASTIC 120 · COLOR</span></span>
+      </div>
+
+      <div class="skin-bar" aria-label="Molded body skin switcher">
+        <span class="skin-label">Body Skins (4 Molded Finishes)</span>
+        <div class="skin-swatches" id="skinGroup">
+          <button type="button" class="skin-btn is-active" data-skin="coral"><span class="skin-dot" style="background:#E84533;"></span>Putty &amp; Coral</button>
+          <button type="button" class="skin-btn" data-skin="orange"><span class="skin-dot" style="background:#FF5A1F;"></span>Charcoal &amp; Orange</button>
+          <button type="button" class="skin-btn" data-skin="cobalt"><span class="skin-dot" style="background:#2563EB;"></span>Cream &amp; Cobalt</button>
+          <button type="button" class="skin-btn" data-skin="olive"><span class="skin-dot" style="background:#6F775D;"></span>Olive &amp; Crimson</button>
+        </div>
+      </div>
+
+      <div class="lab-grid">
+        <div class="vf-card">
+          <div class="vf-frame">
+            <canvas id="toyCanvas" width="720" height="540"></canvas>
+            <span class="vf-badge" id="vfBadge">PLASTIC 120 · COLOR</span>
+          </div>
+          <div class="vf-footer">
+            <div class="btn-row" id="sceneGroup">
+              <button type="button" class="mini-btn is-active" data-scene="streetcar">SF Streetcar</button>
+              <button type="button" class="mini-btn" data-scene="bike">Coastal Bike</button>
+              <button type="button" class="mini-btn" data-scene="diner">Neon Diner</button>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="mini-btn" id="compareBtn">Hold Original</button>
+              <label class="mini-btn mini-upload">
+                <span>Test Your Photo</span>
+                <input type="file" id="photoInput" accept="image/*">
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="ctrl-card">
+          <div class="ctrl-block">
+            <div class="ctrl-head">
+              <span>10 Toy Cameras</span>
+              <span class="ctrl-val" id="camDescVal">60mm warm plastic · 1:1</span>
+            </div>
+            <div class="camera-pills" id="cameraGroup">
+              <button type="button" class="cam-pill is-active" data-cam="plastic">Plastic 120<small>60mm · 1:1 square</small></button>
+              <button type="button" class="cam-pill" data-cam="soviet">Soviet 32<small>32mm tunnel contrast</small></button>
+              <button type="button" class="cam-pill" data-cam="dream">Dream 75<small>75mm pastel haze · 1:1</small></button>
+              <button type="button" class="cam-pill" data-cam="wide">Ultra Wide 22<small>22mm rim aberration</small></button>
+              <button type="button" class="cam-pill" data-cam="action2x2">Action 2×2<small>4-shot corner quad</small></button>
+              <button type="button" class="cam-pill" data-cam="action4">Action 4-Strip<small>4-frame film strip</small></button>
+              <button type="button" class="cam-pill" data-cam="color2x2">Color 2×2<small>4-gel pop-art quad</small></button>
+              <button type="button" class="cam-pill" data-cam="color4">Color 4-Strip<small>4-gel burst strip</small></button>
+              <button type="button" class="cam-pill" data-cam="fisheye">Fisheye 170<small>10mm circular dome</small></button>
+              <button type="button" class="cam-pill" data-cam="bit8">Pocket 8-Bit<small>Bayer dither LCD</small></button>
+            </div>
+          </div>
+
+          <div class="ctrl-block">
+            <div class="ctrl-head">
+              <span>FILM Keycap (5 Stocks)</span>
+              <span class="ctrl-val" id="filmVal">COLOR</span>
+            </div>
+            <div class="film-row" id="filmGroup">
+              <button type="button" class="film-btn is-active" data-film="color">COLOR</button>
+              <button type="button" class="film-btn" data-film="xpro">X-PRO</button>
+              <button type="button" class="film-btn" data-film="bw">B&amp;W</button>
+              <button type="button" class="film-btn" data-film="silver">SILVER</button>
+              <button type="button" class="film-btn" data-film="noir">NOIR</button>
+            </div>
+          </div>
+
+          <div class="ctrl-block range-row">
+            <div>
+              <div class="ctrl-head">
+                <span>Grain</span>
+                <span class="ctrl-val" id="grainVal">26%</span>
+              </div>
+              <input type="range" min="0" max="100" value="26" id="grainSlider" class="toy-range">
+            </div>
+            <div>
+              <div class="ctrl-head">
+                <span>Vignette</span>
+                <span class="ctrl-val" id="vigVal">44%</span>
+              </div>
+              <input type="range" min="0" max="100" value="44" id="vigSlider" class="toy-range">
+            </div>
+          </div>
+
+          <div class="ctrl-block">
+            <div class="btn-row">
+              <button type="button" class="mini-btn is-active" id="leakToggleBtn">Light Leak: ON</button>
+              <button type="button" class="mini-btn" id="leakRandBtn">Randomize Leak</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <figure class="trio-card">
+      <img src="/assets/camera/promo-trio.jpg" alt="[The Toy] Camera hardware skins trio featuring Plastic 120, Color 2x2, and Fisheye 170" loading="lazy">
+      <figcaption class="trio-caption">
+        <span>[HARDWARE LINEUP] Plastic 120 · Color 2×2 · Fisheye 170</span>
+        <span>4 Molded Body Skins · Matching Home Screen Icons</span>
+      </figcaption>
+    </figure>
+
+    <!-- Official App Store Screenshots -->
+    <div class="section-heading">
+      <h2>Inside the app</h2>
+      <span>[OFFICIAL APP STORE SCREENSHOTS]</span>
+    </div>
+
+    <div class="shots-strip">
+      <div class="shot-card">
+        <img src="/assets/camera/01-hero.jpg" alt="[The Toy] Camera Plastic 120 viewfinder" loading="lazy">
+        <div class="shot-caption">01 · Plastic 120 Viewfinder</div>
+      </div>
+      <div class="shot-card">
+        <img src="/assets/camera/02-cameras.jpg" alt="10 distinct analog toy cameras selector" loading="lazy">
+        <div class="shot-caption">02 · 10 Toy Cameras Grid</div>
+      </div>
+      <div class="shot-card">
+        <img src="/assets/camera/03-xpro-fx.jpg" alt="Soviet 32 X-Pro film stock and FX Drawer" loading="lazy">
+        <div class="shot-caption">03 · X-Pro &amp; FX Drawer</div>
+      </div>
+      <div class="shot-card">
+        <img src="/assets/camera/04-multilens.jpg" alt="Color 2x2 multi-lens pop-art burst" loading="lazy">
+        <div class="shot-caption">04 · Color 2×2 Multi-Lens</div>
+      </div>
+      <div class="shot-card">
+        <img src="/assets/camera/05-optics.jpg" alt="Fisheye 170 circular dome optics" loading="lazy">
+        <div class="shot-caption">05 · Fisheye 170 &amp; +/− Lenses</div>
+      </div>
+      <div class="shot-card">
+        <img src="/assets/camera/06-skins-privacy.jpg" alt="4 molded hardware body skins and privacy badge" loading="lazy">
+        <div class="shot-caption">06 · 4 Body Skins &amp; Privacy</div>
+      </div>
+    </div>
+
+    <!-- Feature Grid -->
+    <div class="section-heading">
+      <h2>Built like molded hardware, powered by Metal</h2>
+      <span>[SPECIFICATIONS]</span>
+    </div>
+
+    <section class="features-grid">
+      <article class="feature-panel">
+        <h3>[01] Ten Analog Toy Cameras</h3>
+        <ul>
+          <li><strong>Plastic 120</strong> (60mm warm square), <strong>Soviet 32</strong> (cobalt/amber tunnel contrast), <strong>Dream 75</strong> (soft pastel haze), and <strong>Ultra Wide 22</strong> (barrel distortion &amp; rim shift).</li>
+          <li><strong>Action 2×2 / 4-Strip</strong> sequential 4-shot film borders (0.3s / 0.8s / 2.0s) and <strong>Color 2×2 / 4-Strip</strong> 4-panel color gel bursts or 1-shot pop art.</li>
+          <li><strong>Fisheye 170</strong> circular dome optics with rainbow rim fringing and <strong>Pocket 8-Bit</strong> 128×112 Bayer dither with Mono, Olive &amp; X-Pro LCD palettes.</li>
+        </ul>
+      </article>
+
+      <article class="feature-panel">
+        <h3>[02] Five Film Stocks &amp; Zero-Scroll FX</h3>
+        <ul>
+          <li>Tap the physical <strong>FILM</strong> keycap to flip live between <strong>Color, X-Pro, B&amp;W, Silver,</strong> and <strong>Noir</strong> across any camera.</li>
+          <li>Dial <strong>grain, vignette, black mist, soft corners, super saturation,</strong> and <strong>randomized light leaks</strong> in the zero-scroll FX Drawer—it fades clear while dragging so you judge every tweak live.</li>
+          <li>Spin the top dial, swipe across the viewfinder, or star favorites to cycle quickly while shooting.</li>
+        </ul>
+      </article>
+
+      <article class="feature-panel">
+        <h3>[03] Tactile Hardware &amp; 4K Video</h3>
+        <ul>
+          <li>Physical optical <strong>+ / − lens switcher</strong> (default) or optional wide knurled zoom wheel, plus a stepless 1/8-stop exposure compensation dial with haptics &amp; mechanical clicks.</li>
+          <li>Shoot <strong>12MP / 24MP / 48MP</strong> HEIC or JPEG stills, graded Live Photos, and <strong>HD / 4K HEVC video</strong> with per-lens soft corners &amp; vignetting on all 4 multi-lens panels.</li>
+          <li>Optional Save Clean Copy, self-timer (3s / 10s), grid, horizon level, and subtle <code>[The Toy]</code> watermark.</li>
+        </ul>
+      </article>
+
+      <article class="feature-panel">
+        <h3>[04] Four Molded Skins &amp; Privacy</h3>
+        <ul>
+          <li>Switch live between <strong>Putty &amp; Coral, Charcoal &amp; Orange, Cream &amp; Cobalt,</strong> and <strong>Olive &amp; Crimson</strong>—each with a matching Home Screen icon.</li>
+          <li>Guided first-launch walkthrough with clear Camera, Photos, Location, and Microphone explanations (replay anytime in Settings).</li>
+          <li><strong>Private by Design:</strong> No accounts, no ads, no tracking, no analytics. Photos, videos, and optional GPS EXIF tags stay strictly on your iPhone.</li>
+        </ul>
+      </article>
+    </section>
+
+    <aside class="pro-banner">
+      <div>
+        <h3>Free starter kit. Pay once for Pro — no subscription.</h3>
+        <p><strong>Free</strong> includes Plastic 120, Soviet 32 &amp; Action 2×2; Color &amp; B&amp;W film stocks; full 12/24/48MP photo resolution; Grain &amp; Vignette; Putty &amp; Coral skin; and live try-before-you-buy previews of every Pro camera and effect (with watermark). <strong>[The Toy] Camera Pro ($9.99 one-time unlock)</strong> unlocks all 10 cameras, X-Pro/Silver/Noir stocks, Random Light Leaks, Black Mist, Soft Corners, Super Saturation, 4K/HD Toy Video, Live Photos, Save Clean Copy, all 4 Body Skins with matching icons, and watermark removal.</p>
+      </div>
+      <a href="https://apps.apple.com/us/app/the-toy-camera/id6850572491" target="_blank" rel="noopener" class="btn btn-coral">Get [The Toy] Camera ↗</a>
+    </aside>
+
+    <section class="more-from-section" aria-label="More from [The Toy]">
+      <div class="more-from-head">
+        <span class="more-from-head-label">More from [The Toy]</span>
+        <a href="/" class="more-from-head-link">View all studio apps →</a>
+      </div>
+      <div class="more-from-grid more-from-grid--3">
+        <a href="/lut/" class="more-from-card">
+          <div class="more-from-card-left">
+            <img src="/assets/lut/icon.jpg" alt="[The Toy] LUT Camera icon" class="more-from-icon" width="56" height="56" loading="lazy">
+            <div class="more-from-card-body">
+              <h3>[The Toy] LUT Camera</h3>
+              <p>Bring your own <code>.cube</code> LUTs, dial mist &amp; grain live, and shoot ProRAW &amp; Apple Log.</p>
+            </div>
+          </div>
+          <span class="more-from-pill">Viewfinder Lab →</span>
+        </a>
+        <a href="/photo-backup/" class="more-from-card">
+          <div class="more-from-card-left">
+            <img src="/assets/photo-backup/icon.jpg" alt="[The Toy] Photo Backup icon" class="more-from-icon" width="56" height="56" loading="lazy">
+            <div class="more-from-card-body">
+              <h3>[The Toy] Photo Backup</h3>
+              <p>Free iPhone &amp; iPad photo backup straight to your NAS or Mac/PC over SMB—zero cloud fees.</p>
+            </div>
+          </div>
+          <span class="more-from-pill">FREE · Demo →</span>
+        </a>
+        <a href="/gps/" class="more-from-card">
+          <div class="more-from-card-left">
+            <img src="/assets/gps/icon.jpg" alt="[The Toy] GPS Tagger icon" class="more-from-icon" width="56" height="56" loading="lazy">
+            <div class="more-from-card-body">
+              <h3>[The Toy] GPS Tagger</h3>
+              <p>Log walks in your pocket, sync camera clock drift via QR, and embed lossless EXIF GPS.</p>
+            </div>
+          </div>
+          <span class="more-from-pill">Route &amp; Sync Demo →</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer-inner">
+      <div>
+        <span>© 2026</span>
+        <span class="toy-wordmark" style="margin-left: 6px;">
+          <span class="toy-bracket"><span class="toy-bracket-mark">[</span>The Toy<span class="toy-bracket-mark">]</span></span>
+          <span>Camera</span>
+        </span>
+      </div>
+      <div class="footer-links">
+        <a href="/">Studio</a>
+        <a href="/lut/">LUT Camera</a>
+        <a href="/photo-backup/">Photo Backup</a>
+        <a href="/gps/">GPS Tagger</a>
+        <a href="/about/">About</a>
+        <a href="/support/">Support</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="mailto:support@thetoycamera.com">support@thetoycamera.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const SKINS = {
+        coral: {
+          chassis: '#C4BDB3', surface: '#F3EFE9', recessed: '#B6AEA3',
+          ink: '#1E1D1B', muted: '#4F4C46', accent: '#E84533', accentInk: '#FFFFFF',
+          border: 'rgba(30, 29, 27, 0.16)'
+        },
+        orange: {
+          chassis: '#303338', surface: '#3B3F45', recessed: '#26292D',
+          ink: '#F3F1EC', muted: '#B7B3AA', accent: '#FF5A1F', accentInk: '#FFFFFF',
+          border: 'rgba(243, 241, 236, 0.16)'
+        },
+        cobalt: {
+          chassis: '#EFE8DA', surface: '#FAF6EE', recessed: '#E2D9C6',
+          ink: '#1A2233', muted: '#515B70', accent: '#2563EB', accentInk: '#FFFFFF',
+          border: 'rgba(26, 34, 51, 0.15)'
+        },
+        olive: {
+          chassis: '#6F775D', surface: '#7D8669', recessed: '#5F664F',
+          ink: '#F7F5EE', muted: '#DDE2D1', accent: '#D92B3A', accentInk: '#FFFFFF',
+          border: 'rgba(247, 245, 238, 0.22)'
+        }
+      };
+
+      const CAMERAS = {
+        plastic:   { name: 'PLASTIC 120',   desc: '60mm warm plastic · 1:1',   square: true,  mode: 'single',    sat: 1.08, con: 1.12, r: 14, g: 5,  b: -10, vig: 44, grain: 26, haze: 0.10 },
+        soviet:    { name: 'SOVIET 32',     desc: '32mm tunnel contrast',      square: false, mode: 'single',    sat: 1.24, con: 1.32, r: 8,  g: 2,  b: 14,  vig: 74, grain: 30, haze: 0.04, split: true },
+        dream:     { name: 'DREAM 75',      desc: '75mm pastel haze · 1:1',    square: true,  mode: 'single',    sat: 0.96, con: 0.98, r: 16, g: 6,  b: 8,   vig: 28, grain: 18, haze: 0.34 },
+        wide:      { name: 'ULTRA WIDE 22', desc: '22mm sunlit rim shift',     square: false, mode: 'single',    sat: 1.18, con: 1.22, r: 10, g: 6,  b: -6,  vig: 46, grain: 22, haze: 0.08, chroma: true },
+        action2x2: { name: 'ACTION 2×2',    desc: '4-shot corner quad',        square: false, mode: 'quad',      sat: 1.10, con: 1.18, r: 8,  g: 4,  b: -4,  vig: 36, grain: 28, haze: 0.05 },
+        action4:   { name: 'ACTION 4-STRIP',desc: '4-frame film strip',        square: false, mode: 'strip',     sat: 1.10, con: 1.18, r: 8,  g: 4,  b: -4,  vig: 32, grain: 28, haze: 0.05 },
+        color2x2:  { name: 'COLOR 2×2',     desc: '4-gel pop-art quad',        square: false, mode: 'colorquad', sat: 1.28, con: 1.26, r: 0,  g: 0,  b: 0,   vig: 30, grain: 22, haze: 0.02 },
+        color4:    { name: 'COLOR 4-STRIP', desc: '4-gel burst strip',         square: false, mode: 'colorstrip',sat: 1.28, con: 1.26, r: 0,  g: 0,  b: 0,   vig: 26, grain: 22, haze: 0.02 },
+        fisheye:   { name: 'FISHEYE 170',   desc: '10mm circular dome',        square: true,  mode: 'fisheye',   sat: 1.22, con: 1.26, r: 6,  g: 2,  b: -2,  vig: 55, grain: 20, haze: 0.04 },
+        bit8:      { name: 'POCKET 8-BIT',  desc: 'Bayer dither LCD',          square: true,  mode: 'bit8',      sat: 0,    con: 1.20, r: 0,  g: 0,  b: 0,   vig: 10, grain: 0,  haze: 0 }
+      };
+
+      const FILMS = {
+        color:  { label: 'COLOR',  mono: false, sat: 1.00, con: 1.00, r: 0,  g: 0,  b: 0,   lift: 0 },
+        xpro:   { label: 'X-PRO',  mono: false, sat: 1.28, con: 1.18, r: -4, g: 16, b: -16, lift: 6, xpro: true },
+        bw:     { label: 'B&W',    mono: true,  sat: 0,    con: 1.22, r: 0,  g: 0,  b: 0,   lift: 4 },
+        silver: { label: 'SILVER', mono: true,  sat: 0,    con: 1.10, r: 6,  g: 3,  b: -4,  lift: 8 },
+        noir:   { label: 'NOIR',   mono: true,  sat: 0,    con: 1.48, r: 0,  g: 0,  b: 0,   lift: -6 }
+      };
+
+      const SAMPLES = {
+        streetcar: '/assets/camera/sample-streetcar.jpg',
+        bike:      '/assets/camera/sample-bike.jpg',
+        diner:     '/assets/camera/sample-diner.jpg'
+      };
+
+      const BAYER4 = [
+        [ 0,  8,  2, 10],
+        [12,  4, 14,  6],
+        [ 3, 11,  1,  9],
+        [15,  7, 13,  5]
+      ];
+
+      const shell = document.getElementById('toy-camera-lab');
+      const canvas = document.getElementById('toyCanvas');
+      const ctx = canvas.getContext('2d', { willReadFrequently: true });
+      const off = document.createElement('canvas');
+      off.width = canvas.width;
+      off.height = canvas.height;
+      const octx = off.getContext('2d', { willReadFrequently: true });
+      const small = document.createElement('canvas');
+      small.width = 160;
+      small.height = 120;
+      const sctx = small.getContext('2d', { willReadFrequently: true });
+
+      const labStatus = document.getElementById('labStatus');
+      const vfBadge = document.getElementById('vfBadge');
+      const camDescVal = document.getElementById('camDescVal');
+      const filmVal = document.getElementById('filmVal');
+      const grainSlider = document.getElementById('grainSlider');
+      const vigSlider = document.getElementById('vigSlider');
+      const grainVal = document.getElementById('grainVal');
+      const vigVal = document.getElementById('vigVal');
+      const leakToggleBtn = document.getElementById('leakToggleBtn');
+
+      const cache = {};
+      const state = {
+        scene: 'streetcar',
+        cam: 'plastic',
+        film: 'color',
+        grain: 26,
+        vig: 44,
+        leakOn: true,
+        leakSeed: 1,
+        comparing: false,
+        customImg: null
+      };
+
+      function drawCover(targetCtx, img, dx, dy, dw, dh, zoom, panX, panY) {
+        const z = zoom || 1;
+        const iw = img.naturalWidth || img.width;
+        const ih = img.naturalHeight || img.height;
+        const ir = iw / ih;
+        const dr = dw / dh;
+        let sw, sh;
+        if (ir > dr) {
+          sh = ih / z;
+          sw = sh * dr;
+        } else {
+          sw = iw / z;
+          sh = sw / dr;
+        }
+        const sx = Math.max(0, Math.min(iw - sw, (iw - sw) * (0.5 + (panX || 0))));
+        const sy = Math.max(0, Math.min(ih - sh, (ih - sh) * (0.5 + (panY || 0))));
+        targetCtx.drawImage(img, sx, sy, sw, sh, dx, dy, dw, dh);
+      }
+
+      function applyGrade(targetCtx, w, h, cam, film, tint, grainPct, vigPct) {
+        const id = targetCtx.getImageData(0, 0, w, h);
+        const d = id.data;
+        const sat = film.mono ? 0 : cam.sat * film.sat;
+        const con = cam.con * film.con;
+        const gAmt = grainPct * 0.42;
+        const tr = tint ? tint[0] : 0;
+        const tg = tint ? tint[1] : 0;
+        const tb = tint ? tint[2] : 0;
+
+        for (let i = 0; i < d.length; i += 4) {
+          let r = d[i], g = d[i + 1], b = d[i + 2];
+          const l = 0.299 * r + 0.587 * g + 0.114 * b;
+          r = l + (r - l) * sat;
+          g = l + (g - l) * sat;
+          b = l + (b - l) * sat;
+
+          r = (r - 128) * con + 128 + cam.r + film.r + film.lift;
+          g = (g - 128) * con + 128 + cam.g + film.g + film.lift;
+          b = (b - 128) * con + 128 + cam.b + film.b + film.lift;
+
+          if (cam.split) {
+            const k = (1 - l / 255);
+            b += 26 * k;
+            r += 18 * (l / 255);
+          }
+          if (film.xpro) {
+            const k = (1 - l / 255);
+            g += 12 * (l / 255);
+            b += 24 * k;
+            r += 18 * (l / 255);
+          }
+          if (tint) {
+            r = r * 0.58 + tr * 0.85;
+            g = g * 0.58 + tg * 0.85;
+            b = b * 0.58 + tb * 0.85;
+          }
+          if (gAmt > 0) {
+            const n = ((Math.sin(i * 0.0173 + state.leakSeed * 13.7) * 43758.5453) % 1 - 0.5) * gAmt * 2;
+            r += n; g += n; b += n;
+          }
+          d[i] = r < 0 ? 0 : (r > 255 ? 255 : r);
+          d[i + 1] = g < 0 ? 0 : (g > 255 ? 255 : g);
+          d[i + 2] = b < 0 ? 0 : (b > 255 ? 255 : b);
+        }
+        targetCtx.putImageData(id, 0, 0);
+
+        if (cam.haze > 0) {
+          sctx.clearRect(0, 0, 160, 120);
+          sctx.drawImage(targetCtx.canvas, 0, 0, 160, 120);
+          targetCtx.save();
+          targetCtx.globalCompositeOperation = 'screen';
+          targetCtx.globalAlpha = cam.haze;
+          targetCtx.filter = 'blur(8px)';
+          targetCtx.drawImage(small, 0, 0, w, h);
+          targetCtx.restore();
+        }
+
+        if (vigPct > 0) {
+          const v = vigPct / 100;
+          const grad = targetCtx.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.28, w / 2, h / 2, Math.max(w, h) * 0.72);
+          grad.addColorStop(0, 'rgba(0,0,0,0)');
+          grad.addColorStop(1, 'rgba(10,8,6,' + Math.min(0.88, v * 0.92).toFixed(2) + ')');
+          targetCtx.fillStyle = grad;
+          targetCtx.fillRect(0, 0, w, h);
+        }
+      }
+
+      function paintLeak(targetCtx, w, h, seed) {
+        const x1 = ((seed * 197) % 100) < 50 ? w * 0.08 : w * 0.92;
+        const y1 = h * (0.15 + ((seed * 37) % 60) / 100);
+        const rad = Math.max(w, h) * 0.52;
+        targetCtx.save();
+        targetCtx.globalCompositeOperation = 'screen';
+        const g1 = targetCtx.createRadialGradient(x1, y1, 4, x1, y1, rad);
+        g1.addColorStop(0, 'rgba(255, 118, 68, 0.72)');
+        g1.addColorStop(0.4, 'rgba(242, 72, 92, 0.34)');
+        g1.addColorStop(1, 'rgba(255, 180, 70, 0)');
+        targetCtx.fillStyle = g1;
+        targetCtx.fillRect(0, 0, w, h);
+        const g2 = targetCtx.createLinearGradient(0, 0, w, 0);
+        g2.addColorStop(0, 'rgba(255, 186, 82, 0.28)');
+        g2.addColorStop(0.28, 'rgba(255, 186, 82, 0)');
+        g2.addColorStop(0.75, 'rgba(232, 69, 51, 0)');
+        g2.addColorStop(1, 'rgba(232, 69, 51, 0.22)');
+        targetCtx.fillStyle = g2;
+        targetCtx.fillRect(0, 0, w, h);
+        targetCtx.restore();
+      }
+
+      function renderBit8(img, w, h, film) {
+        const pw = 128, ph = 96;
+        const tmp = document.createElement('canvas');
+        tmp.width = pw; tmp.height = ph;
+        const tctx = tmp.getContext('2d', { willReadFrequently: true });
+        drawCover(tctx, img, 0, 0, pw, ph, 1, 0, 0);
+        const id = tctx.getImageData(0, 0, pw, ph);
+        const d = id.data;
+        const palette = film.label === 'X-PRO'
+          ? [[28, 18, 44], [220, 68, 72], [74, 194, 186], [248, 232, 168]]
+          : (film.mono || film.label === 'NOIR')
+            ? [[20, 22, 20], [88, 92, 86], [168, 172, 164], [238, 240, 232]]
+            : [[24, 48, 24], [62, 108, 44], [134, 172, 62], [202, 222, 128]];
+        for (let y = 0; y < ph; y++) {
+          for (let x = 0; x < pw; x++) {
+            const idx = (y * pw + x) * 4;
+            const lum = (0.299 * d[idx] + 0.587 * d[idx + 1] + 0.114 * d[idx + 2]) / 255;
+            const threshold = (BAYER4[y & 3][x & 3] / 16 - 0.5) * 0.24;
+            const q = Math.max(0, Math.min(3, Math.floor((lum + threshold) * 4)));
+            d[idx] = palette[q][0];
+            d[idx + 1] = palette[q][1];
+            d[idx + 2] = palette[q][2];
+          }
+        }
+        tctx.putImageData(id, 0, 0);
+        ctx.fillStyle = '#111311';
+        ctx.fillRect(0, 0, w, h);
+        const sq = Math.min(w, h) - 24;
+        ctx.imageSmoothingEnabled = false;
+        ctx.drawImage(tmp, (w - sq) / 2, (h - sq) / 2, sq, sq);
+        ctx.imageSmoothingEnabled = true;
+      }
+
+      function render() {
+        const img = state.customImg || cache[state.scene];
+        if (!img || !img.complete) return;
+
+        const w = canvas.width, h = canvas.height;
+        const cam = CAMERAS[state.cam];
+        const film = FILMS[state.film];
+
+        const statusTxt = cam.name + ' · ' + film.label;
+        labStatus.textContent = statusTxt;
+        vfBadge.textContent = state.comparing ? 'ORIGINAL (UNGRADED)' : statusTxt;
+        camDescVal.textContent = cam.desc;
+        filmVal.textContent = film.label;
+        grainVal.textContent = state.grain + '%';
+        vigVal.textContent = state.vig + '%';
+
+        ctx.clearRect(0, 0, w, h);
+        if (state.comparing) {
+          drawCover(ctx, img, 0, 0, w, h, 1, 0, 0);
+          return;
+        }
+
+        if (cam.mode === 'bit8') {
+          renderBit8(img, w, h, film);
+          return;
+        }
+
+        const gels = [
+          [232, 69, 51],
+          [32, 198, 210],
+          [246, 178, 42],
+          [222, 56, 148]
+        ];
+
+        if (cam.mode === 'quad' || cam.mode === 'colorquad') {
+          ctx.fillStyle = '#0d0c0b';
+          ctx.fillRect(0, 0, w, h);
+          const pad = 16, gap = 10;
+          const pw = Math.floor((w - pad * 2 - gap) / 2);
+          const ph = Math.floor((h - pad * 2 - gap) / 2);
+          const offsets = [[-0.08, -0.05, 1.04], [0.06, -0.03, 1.12], [-0.04, 0.06, 1.16], [0.07, 0.05, 1.08]];
+          offsets.forEach((o, i) => {
+            const x = pad + (i % 2) * (pw + gap);
+            const y = pad + Math.floor(i / 2) * (ph + gap);
+            octx.clearRect(0, 0, w, h);
+            drawCover(octx, img, 0, 0, pw, ph, o[2], o[0], o[1]);
+            applyGrade(octx, pw, ph, cam, film, cam.mode === 'colorquad' ? gels[i] : null, state.grain, state.vig);
+            ctx.drawImage(off, 0, 0, pw, ph, x, y, pw, ph);
+          });
+          if (state.leakOn) paintLeak(ctx, w, h, state.leakSeed);
+          return;
+        }
+
+        if (cam.mode === 'strip' || cam.mode === 'colorstrip') {
+          ctx.fillStyle = '#0d0c0b';
+          ctx.fillRect(0, 0, w, h);
+          const padX = 18, padY = 44, gap = 10;
+          const pw = Math.floor((w - padX * 2 - gap * 3) / 4);
+          const ph = h - padY * 2;
+          // film sprockets
+          ctx.fillStyle = '#242220';
+          for (let sx = 24; sx < w - 20; sx += 28) {
+            ctx.fillRect(sx, 14, 14, 16);
+            ctx.fillRect(sx, h - 30, 14, 16);
+          }
+          for (let i = 0; i < 4; i++) {
+            octx.clearRect(0, 0, w, h);
+            drawCover(octx, img, 0, 0, pw, ph, 1.08 + i * 0.05, (i - 1.5) * 0.06, 0);
+            applyGrade(octx, pw, ph, cam, film, cam.mode === 'colorstrip' ? gels[i] : null, state.grain, state.vig);
+            ctx.drawImage(off, 0, 0, pw, ph, padX + i * (pw + gap), padY, pw, ph);
+          }
+          if (state.leakOn) paintLeak(ctx, w, h, state.leakSeed);
+          return;
+        }
+
+        if (cam.mode === 'fisheye') {
+          ctx.fillStyle = '#080808';
+          ctx.fillRect(0, 0, w, h);
+          const r = Math.min(w, h) * 0.44;
+          const cx = w / 2, cy = h / 2;
+          octx.clearRect(0, 0, w, h);
+          drawCover(octx, img, 0, 0, w, h, 1.02, 0, 0);
+          applyGrade(octx, w, h, cam, film, null, state.grain, state.vig);
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(cx, cy, r, 0, Math.PI * 2);
+          ctx.clip();
+          ctx.drawImage(off, 0, 0);
+          const rim = ctx.createRadialGradient(cx, cy, r * 0.80, cx, cy, r);
+          rim.addColorStop(0, 'rgba(0,0,0,0)');
+          rim.addColorStop(0.75, 'rgba(255,100,60,0.18)');
+          rim.addColorStop(0.92, 'rgba(60,180,255,0.22)');
+          rim.addColorStop(1, 'rgba(0,0,0,0.85)');
+          ctx.fillStyle = rim;
+          ctx.fillRect(0, 0, w, h);
+          if (state.leakOn) paintLeak(ctx, w, h, state.leakSeed);
+          ctx.restore();
+          return;
+        }
+
+        if (cam.square) {
+          ctx.fillStyle = '#0d0c0b';
+          ctx.fillRect(0, 0, w, h);
+          const sq = h;
+          const ox = Math.floor((w - sq) / 2);
+          octx.clearRect(0, 0, w, h);
+          drawCover(octx, img, 0, 0, sq, sq, 1, 0, 0);
+          applyGrade(octx, sq, sq, cam, film, null, state.grain, state.vig);
+          ctx.drawImage(off, 0, 0, sq, sq, ox, 0, sq, sq);
+          if (state.leakOn) {
+            ctx.save();
+            ctx.beginPath();
+            ctx.rect(ox, 0, sq, sq);
+            ctx.clip();
+            paintLeak(ctx, w, h, state.leakSeed);
+            ctx.restore();
+          }
+          return;
+        }
+
+        drawCover(ctx, img, 0, 0, w, h, 1, 0, 0);
+        applyGrade(ctx, w, h, cam, film, null, state.grain, state.vig);
+        if (cam.chroma) {
+          ctx.save();
+          ctx.globalCompositeOperation = 'screen';
+          ctx.globalAlpha = 0.14;
+          ctx.drawImage(canvas, -4, 0);
+          ctx.drawImage(canvas, 4, 0);
+          ctx.restore();
+        }
+        if (state.leakOn) paintLeak(ctx, w, h, state.leakSeed);
+      }
+
+      function loadScene(key) {
+        if (cache[key]) {
+          render();
+          return;
+        }
+        const img = new Image();
+        img.onload = () => { cache[key] = img; render(); };
+        img.src = SAMPLES[key];
+      }
+
+      document.getElementById('skinGroup').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-skin]');
+        if (!btn) return;
+        const s = SKINS[btn.dataset.skin];
+        if (!s) return;
+        document.querySelectorAll('#skinGroup .skin-btn').forEach(b => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        shell.style.setProperty('--t-chassis', s.chassis);
+        shell.style.setProperty('--t-surface', s.surface);
+        shell.style.setProperty('--t-recessed', s.recessed);
+        shell.style.setProperty('--t-ink', s.ink);
+        shell.style.setProperty('--t-muted', s.muted);
+        shell.style.setProperty('--t-accent', s.accent);
+        shell.style.setProperty('--t-accent-ink', s.accentInk);
+        shell.style.setProperty('--t-border', s.border);
+      });
+
+      document.getElementById('cameraGroup').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-cam]');
+        if (!btn) return;
+        state.cam = btn.dataset.cam;
+        const cfg = CAMERAS[state.cam];
+        state.grain = cfg.grain;
+        state.vig = cfg.vig;
+        grainSlider.value = String(cfg.grain);
+        vigSlider.value = String(cfg.vig);
+        document.querySelectorAll('#cameraGroup .cam-pill').forEach(b => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        render();
+      });
+
+      document.getElementById('filmGroup').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-film]');
+        if (!btn) return;
+        state.film = btn.dataset.film;
+        document.querySelectorAll('#filmGroup .film-btn').forEach(b => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        render();
+      });
+
+      document.getElementById('sceneGroup').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-scene]');
+        if (!btn) return;
+        state.scene = btn.dataset.scene;
+        state.customImg = null;
+        document.querySelectorAll('#sceneGroup .mini-btn').forEach(b => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        loadScene(state.scene);
+      });
+
+      grainSlider.addEventListener('input', () => { state.grain = Number(grainSlider.value); render(); });
+      vigSlider.addEventListener('input', () => { state.vig = Number(vigSlider.value); render(); });
+
+      leakToggleBtn.addEventListener('click', () => {
+        state.leakOn = !state.leakOn;
+        leakToggleBtn.classList.toggle('is-active', state.leakOn);
+        leakToggleBtn.textContent = 'Light Leak: ' + (state.leakOn ? 'ON' : 'OFF');
+        render();
+      });
+
+      document.getElementById('leakRandBtn').addEventListener('click', () => {
+        state.leakOn = true;
+        state.leakSeed += 1;
+        leakToggleBtn.classList.add('is-active');
+        leakToggleBtn.textContent = 'Light Leak: ON';
+        render();
+      });
+
+      const compareBtn = document.getElementById('compareBtn');
+      const setCompare = (on) => { state.comparing = on; compareBtn.classList.toggle('is-active', on); render(); };
+      compareBtn.addEventListener('pointerdown', () => setCompare(true));
+      compareBtn.addEventListener('pointerup', () => setCompare(false));
+      compareBtn.addEventListener('pointerleave', () => { if (state.comparing) setCompare(false); });
+      compareBtn.addEventListener('pointercancel', () => setCompare(false));
+
+      document.getElementById('photoInput').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            state.customImg = img;
+            document.querySelectorAll('#sceneGroup .mini-btn').forEach(b => b.classList.remove('is-active'));
+            render();
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+
+      // Hero App Preview Video Play/Pause
+      const v = document.getElementById('camPreviewVideo');
+      const playBtn = document.getElementById('camPreviewPlayBtn');
+      if (v && playBtn) {
+        const toggle = () => {
+          if (v.paused) { v.play(); playBtn.textContent = 'Pause'; }
+          else { v.pause(); playBtn.textContent = 'Play'; }
+        };
+        playBtn.addEventListener('click', toggle);
+        v.addEventListener('click', toggle);
+      }
+
+      loadScene('streetcar');
+    })();
+  </script>
+</body>
+</html>

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>[The Toy] Camera — Indie iOS Photography Tools</title>
-  <meta name="description" content="[The Toy] Camera builds focused, privacy-first iOS photography tools: [The Toy] LUT Camera, [The Toy] Photo Backup, and [The Toy] GPS Tagger.">
+  <meta name="description" content="[The Toy] Camera builds focused, privacy-first iOS photography tools: [The Toy] Camera, [The Toy] LUT Camera, [The Toy] Photo Backup, and [The Toy] GPS Tagger.">
   <link rel="canonical" href="https://thetoycamera.com/">
   <link rel="icon" type="image/jpeg" href="/assets/lut/icon.jpg">
   <link rel="stylesheet" href="/assets/shared.css">
@@ -81,11 +81,11 @@
       text-transform: uppercase;
     }
 
-    /* Three Published App Cards */
+    /* Four Published App Cards (2x2 balanced grid) */
     .apps-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
     }
 
     .app-card {
@@ -103,6 +103,16 @@
     .app-card:hover {
       transform: translateY(-3px);
       box-shadow: var(--shadow-hover);
+    }
+
+    .app-card--camera {
+      background: linear-gradient(165deg, #f3efe9 0%, #eae3da 100%);
+      color: #1e1d1b;
+      border-color: #cfc6b9;
+    }
+
+    .app-card--camera:hover {
+      border-color: #e84533;
     }
 
     .app-card--lut {
@@ -216,6 +226,12 @@
       border-radius: var(--radius-sm);
     }
 
+    .app-card--camera .pill {
+      background: rgba(232, 69, 51, 0.11);
+      color: #b82f20;
+      border: 1px solid rgba(232, 69, 51, 0.28);
+    }
+
     .app-card--lut .pill {
       background: rgba(240, 165, 58, 0.14);
       color: #f4b961;
@@ -242,6 +258,11 @@
       padding: 12px;
       border-radius: var(--radius-md);
       margin-top: auto;
+    }
+
+    .app-card--camera .app-preview-stage {
+      background: rgba(30, 29, 27, 0.05);
+      border: 1px solid rgba(30, 29, 27, 0.10);
     }
 
     .app-card--lut .app-preview-stage {
@@ -305,6 +326,25 @@
 
     .btn-lut-ghost:hover {
       background: rgba(255, 255, 255, 0.14);
+    }
+
+    .btn-camera {
+      background: #e84533;
+      color: #ffffff;
+    }
+
+    .btn-camera:hover {
+      background: #cf3928;
+    }
+
+    .btn-camera-ghost {
+      background: #ffffff;
+      color: #1e1d1b;
+      border-color: #c8bfb2;
+    }
+
+    .btn-camera-ghost:hover {
+      background: #f5eee9;
     }
 
     .btn-backup {
@@ -504,6 +544,7 @@
       </a>
       <nav class="site-nav" aria-label="Primary navigation">
         <a href="/" aria-current="page">Studio</a>
+        <a href="/camera/">Toy Camera</a>
         <a href="/lut/">LUT Camera</a>
         <a href="/photo-backup/">Photo Backup</a>
         <a href="/gps/">GPS Tagger</a>
@@ -518,7 +559,7 @@
     <section class="hero">
       <div class="hero-panel vf-corners">
         <div class="hero-meta">
-          <span class="toy-stamp">[03 PUBLISHED APPS]</span>
+          <span class="toy-stamp">[04 PUBLISHED APPS]</span>
           <span class="toy-stamp">[PHOTOGRAPHER-BUILT]</span>
           <span class="toy-stamp">[ZERO TRACKING]</span>
           <span class="toy-stamp">[IOS NATIVE]</span>
@@ -538,7 +579,48 @@
     </div>
 
     <section class="apps-grid" aria-label="Published apps">
-      <!-- App 1: LUT Camera -->
+      <!-- App 1: [The Toy] Camera -->
+      <article class="app-card app-card--camera">
+        <div class="app-card-body">
+          <div class="app-card-top">
+            <img src="/assets/camera/icon.jpg" alt="[The Toy] Camera app icon" class="app-icon" width="60" height="60">
+            <span class="app-price-tag">FREE + PRO</span>
+          </div>
+
+          <div class="app-heading-block">
+            <h3 class="app-title">
+              <span class="toy-bracket"><span class="toy-bracket-mark">[</span>The Toy<span class="toy-bracket-mark">]</span></span>Camera
+            </h3>
+            <p class="app-store-subtitle">App Store: [The Toy] Camera</p>
+          </div>
+
+          <p class="app-desc">
+            Ten tactile analog toy cameras in your pocket—Plastic 120, Soviet 32, Dream 75, Fisheye 170, Pocket 8-Bit, and 4-lens bursts—with 5 film stocks including X-Pro, random light leaks, and 4 molded body skins.
+          </p>
+
+          <div class="pill-row">
+            <span class="pill">10 TOY CAMERAS</span>
+            <span class="pill">5 FILM STOCKS</span>
+            <span class="pill">4-LENS BURSTS</span>
+            <span class="pill">48MP + 4K</span>
+          </div>
+
+          <div class="app-preview-stage">
+            <img src="/assets/camera/01-hero.jpg" alt="[The Toy] Camera Plastic 120 viewfinder screenshot" class="app-preview-thumb" loading="lazy">
+            <div class="app-preview-copy">
+              <strong>Interactive Toy Camera Lab</strong>
+              <span>Try all 10 analog lenses, flip between Color, X-Pro, B&amp;W, Silver &amp; Noir, randomize light leaks, and swap 4 molded hardware skins live.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="app-card-actions">
+          <a href="/camera/" class="btn btn-camera">Open Toy Camera Lab →</a>
+          <a href="https://apps.apple.com/us/app/the-toy-camera/id6850572491" target="_blank" rel="noopener" class="btn btn-camera-ghost">App Store ↗</a>
+        </div>
+      </article>
+
+      <!-- App 2: LUT Camera -->
       <article class="app-card app-card--lut">
         <div class="app-card-body">
           <div class="app-card-top">
@@ -595,7 +677,7 @@
           </div>
 
           <p class="app-desc">
-            Completely free iPhone photo and video backup straight to your Synology NAS or shared folder on Mac, Windows, or Linux over SMB—with atomic uploads, Live Photo companions, and zero cloud fees.
+            Completely free iPhone &amp; iPad photo and video backup straight to your Synology NAS or shared folder on Mac, Windows, or Linux over SMB—with atomic uploads, Live Photo companions, and zero cloud fees.
           </p>
 
           <div class="pill-row">
@@ -693,13 +775,13 @@
       <div class="principle-card">
         <span class="principle-code">[03 / DIRECT]</span>
         <h3>Honest indie pricing</h3>
-        <p>Photo Backup is 100% free with no paywalls. GPS Tagger is free to record &amp; tag with a one-time $7.99 Pro unlock (no subscription). LUT Camera is free to shoot with monthly, yearly, or lifetime Pro.</p>
+        <p>Photo Backup is 100% free. Toy Camera ($9.99) and GPS Tagger ($7.99) offer one-time Pro unlocks with no subscriptions. LUT Camera is free to shoot with monthly, yearly, or lifetime Pro.</p>
       </div>
     </section>
 
     <aside class="darkroom-banner">
       <p>
-        <strong>[IN THE DARKROOM]</strong> More tools under the <strong>[The Toy]</strong> umbrella—including dedicated Toy Camera, Infrared, and Artist B&amp;W apps—are currently in active development.
+        <strong>[IN THE DARKROOM]</strong> More tools under the <strong>[The Toy]</strong> umbrella—including dedicated Infrared and Artist B&amp;W apps—are currently in active development.
       </p>
       <a href="https://apps.apple.com/us/developer/the-toy-camera/id6838601676" target="_blank" rel="noopener" class="btn btn-secondary">All Apps on App Store ↗</a>
     </aside>
@@ -715,6 +797,7 @@
         </span>
       </div>
       <div class="footer-links">
+        <a href="/camera/">Toy Camera</a>
         <a href="/lut/">LUT Camera</a>
         <a href="/photo-backup/">Photo Backup</a>
         <a href="/gps/">GPS Tagger</a>
