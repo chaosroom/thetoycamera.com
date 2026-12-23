@@ -752,7 +752,7 @@
         <p>Back up iPhone photos, Live Photos, and videos directly over SMB to your Synology, QNAP, TrueNAS, Unraid, Mac, Windows, or Linux shared folder—organized in full quality with zero cloud fees.</p>
         <div class="pb-quick-pills">
           <span class="pb-quick-pill">COMPLETELY FREE</span>
-          <span class="pb-quick-pill">ATOMIC .TMP WRITES</span>
+          <span class="pb-quick-pill">VERIFIED UPLOADS</span>
           <span class="pb-quick-pill">LOCAL ID SYNC</span>
           <span class="pb-quick-pill">TAILSCALE AWAY</span>
           <span class="pb-quick-pill">8 HARDWARE SKINS</span>
@@ -783,7 +783,7 @@
       <div class="vault-toolbar">
         <div>
           <strong style="font-size:1.08rem;">Interactive Home Vault Simulator</strong>
-          <div class="vault-toolbar-sub">Test local-ID tracking (even older AirDrops), atomic <code>.tmp</code> SMB writes, Excluded-item toggles, and verify-before-freeing-space.</div>
+          <div class="vault-toolbar-sub">Test local-ID tracking (even older AirDrops), verified uploads into <code>YYYY/MM/</code> folders, Excluded-item toggles, and verify-before-freeing-space.</div>
         </div>
         <span class="vault-status-pill"><span class="vault-led"></span> <span id="vaultBadgeText">READY · SYNOLOGY NAS</span></span>
       </div>
@@ -839,7 +839,7 @@
         </div>
 
         <div class="vault-bridge">
-          <div>ATOMIC SMB TRANSFER</div>
+          <div>DIRECT SMB TRANSFER</div>
           <div class="bridge-route" id="bridgeRoute">Home Wi-Fi (SMB LAN)</div>
           <div style="font-size:1.3rem;">⇄</div>
           <div id="bridgeAuto">Trigger: Overnight Charging</div>
@@ -861,7 +861,7 @@
           <button type="button" class="btn vault-btn-ghost" id="freeSpaceBtn">Verify &amp; Free Up Space</button>
           <button type="button" class="btn vault-btn-ghost" id="resetSimBtn">Reset Demo</button>
         </div>
-        <div class="vault-log" id="vaultLog">Click "Run Smart Backup" to stage .tmp uploads atomically into YYYY/MM/ folders.</div>
+        <div class="vault-log" id="vaultLog">Click "Run Smart Backup" for verified uploads into YYYY/MM/ folders.</div>
       </div>
     </section>
 
@@ -958,10 +958,10 @@
       </article>
 
       <article class="feature-panel">
-        <h3>[02] Atomic Sync &amp; Local ID Tracking</h3>
+        <h3>[02] Verified Uploads &amp; Local ID Tracking</h3>
         <ul>
           <li>Tracks every backed-up item by local photo identifier in SQLite rather than cutoff timestamps—so even older photos imported or AirDropped later get backed up automatically.</li>
-          <li>Uploads stream sequentially to <code>.tmp</code> staging files and rename only after complete transfer, preventing half-written corrupted files on Wi-Fi drops.</li>
+          <li>Transfers only finish and save once the complete file arrives safely, preventing half-written or corrupted photos if Wi-Fi drops.</li>
           <li>Pulls full-resolution originals from iCloud Photos when the local iPhone copy is optimized.</li>
         </ul>
       </article>
@@ -1146,7 +1146,7 @@
           } else if (!item.onPhone) {
             pBadge = '<span class="status-tag status-tag--freed">FREED FROM PHONE</span>';
           } else if (item.status === 'staging') {
-            pBadge = '<span class="status-tag status-tag--staging">WRITING .TMP…</span>';
+            pBadge = '<span class="status-tag status-tag--staging">UPLOADING…</span>';
           } else if (item.status === 'synced') {
             pBadge = '<span class="status-tag status-tag--safe">✓ BACKED UP</span>';
           } else {
@@ -1171,7 +1171,7 @@
             nRow.innerHTML =
               '<div class="photo-meta">' +
                 '<span class="photo-name">' + item.folder + '/' + item.name + '</span>' +
-                '<span class="photo-sub">Renamed from .tmp · Full quality verified</span>' +
+                '<span class="photo-sub">Full quality verified</span>' +
               '</div>' +
               '<span class="status-tag status-tag--safe">✓ SAFE</span>';
             nasList.appendChild(nRow);
@@ -1183,7 +1183,7 @@
         nasHeader.textContent = dest + ' (' + basePath + ')';
         bridgeRoute.textContent = net;
         bridgeAuto.textContent = 'Trigger: ' + auto;
-        vaultBadgeText.textContent = (busy ? 'SYNCING .TMP' : 'READY') + ' · ' + dest.toUpperCase();
+        vaultBadgeText.textContent = (busy ? 'SYNCING' : 'READY') + ' · ' + dest.toUpperCase();
       }
 
       phoneList.addEventListener('click', (e) => {
@@ -1236,7 +1236,7 @@
           return;
         }
         busy = true;
-        vaultLog.textContent = 'Skipped existing photo. Streaming ' + pending.length + ' items to .tmp over ' + net + '...';
+        vaultLog.textContent = 'Skipped existing photo. Uploading & verifying ' + pending.length + ' items over ' + net + '...';
         renderVault();
 
         pending.forEach((item, idx) => {
@@ -1249,7 +1249,7 @@
             item.status = 'synced';
             if (idx === pending.length - 1) {
               busy = false;
-              vaultLog.textContent = 'Atomic backup complete: ' + pending.length + ' files verified into YYYY/MM/ folders (older AirDrop caught via local ID; 0 bytes sent to cloud).';
+              vaultLog.textContent = 'Backup complete: ' + pending.length + ' files verified into YYYY/MM/ folders (older AirDrop caught via local ID; 0 bytes sent to cloud).';
             }
             renderVault();
           }, 420 + idx * 420);
@@ -1271,7 +1271,7 @@
       document.getElementById('resetSimBtn').addEventListener('click', () => {
         if (busy) return;
         items = initialItems.map(item => ({ ...item }));
-        vaultLog.textContent = 'Demo reset. Click "Run Smart Backup" to stage .tmp uploads atomically into YYYY/MM/ folders.';
+        vaultLog.textContent = 'Demo reset. Click "Run Smart Backup" for verified uploads into YYYY/MM/ folders.';
         renderVault();
       });
 
