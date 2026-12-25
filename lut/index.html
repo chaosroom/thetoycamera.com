@@ -621,20 +621,89 @@
 <body class="theme-dark">
   <header class="site-header">
     <div class="container site-header-inner">
-      <a href="/" class="toy-wordmark">
+      <a href="/" class="site-brand" aria-label="[The Toy] Camera — Home">
         <span class="toy-bracket"><span class="toy-bracket-mark">[</span>The Toy<span class="toy-bracket-mark">]</span></span>
-        <span>Camera</span>
+        <span class="site-brand-word">Camera</span>
       </a>
       <nav class="site-nav" aria-label="Primary navigation">
-        <a href="/">Studio</a>
-        <a href="/camera/">Toy Camera</a>
-        <a href="/lut/" aria-current="page">LUT Camera</a>
-        <a href="/photo-backup/">Photo Backup</a>
-        <a href="/gps/">GPS Tagger</a>
-        <a href="/about/">About</a>
-        <a href="/support/">Support</a>
-        <a href="/privacy/">Privacy</a>
+        <div class="nav-dropdown" data-nav-dropdown>
+          <button type="button" class="nav-link nav-dropdown-trigger is-current-section" aria-expanded="false" aria-haspopup="true" aria-controls="desktopAppsMenu">
+            <span>Apps</span>
+            <svg class="nav-chevron" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="nav-dropdown-panel" id="desktopAppsMenu">
+            <div class="nav-dropdown-label">Published Apps</div>
+            <div class="nav-app-list">
+              <a href="/camera/" class="nav-app-item">
+                <img src="/assets/camera/icon.jpg" alt="" class="nav-app-icon" width="36" height="36">
+                <span class="nav-app-copy"><strong>[The Toy] Camera</strong><span>10 analog toy cameras &amp; 5 film stocks</span></span>
+              </a>
+              <a href="/lut/" class="nav-app-item" aria-current="page">
+                <img src="/assets/lut/icon.jpg" alt="" class="nav-app-icon" width="36" height="36">
+                <span class="nav-app-copy"><strong>[The Toy] LUT Camera</strong><span>Live .cube LUTs, recipes &amp; photo editor</span></span>
+              </a>
+              <a href="/photo-backup/" class="nav-app-item">
+                <img src="/assets/photo-backup/icon.jpg" alt="" class="nav-app-icon" width="36" height="36">
+                <span class="nav-app-copy"><strong>[The Toy] Photo Backup</strong><span>Free SMB backup for iPhone &amp; iPad</span></span>
+              </a>
+              <a href="/gps/" class="nav-app-item">
+                <img src="/assets/gps/icon.jpg" alt="" class="nav-app-icon" width="36" height="36">
+                <span class="nav-app-copy"><strong>[The Toy] GPS Tagger</strong><span>Route logger &amp; free QR clock sync</span></span>
+              </a>
+            </div>
+            <div class="nav-dropdown-foot">
+              <a href="/">All Studio Apps →</a>
+              <a href="https://apps.apple.com/us/developer/the-toy-camera/id6838601676" target="_blank" rel="noopener">App Store ↗</a>
+            </div>
+          </div>
+        </div>
+        <a href="/about/" class="nav-link">About</a>
+        <a href="/support/" class="nav-link">Support</a>
+        <a href="https://apps.apple.com/us/developer/the-toy-camera/id6838601676" target="_blank" rel="noopener" class="nav-cta">App Store ↗</a>
       </nav>
+      <button type="button" class="nav-menu-toggle" id="mobileMenuToggle" aria-expanded="false" aria-controls="mobileNavDrawer">
+        <span class="nav-menu-label">Menu</span>
+        <span class="nav-menu-icon" aria-hidden="true"><span></span><span></span></span>
+      </button>
+    </div>
+    <div class="mobile-nav-drawer" id="mobileNavDrawer" hidden>
+      <div class="container mobile-nav-inner">
+        <div>
+          <div class="mobile-nav-section-label">Published Apps</div>
+          <div class="mobile-app-list">
+            <a href="/camera/" class="mobile-app-link">
+              <img src="/assets/camera/icon.jpg" alt="" class="mobile-app-icon" width="40" height="40">
+              <span class="mobile-app-meta"><strong>[The Toy] Camera</strong><span>10 analog toy cameras &amp; 5 film stocks</span></span>
+              <span class="mobile-app-arrow" aria-hidden="true">→</span>
+            </a>
+            <a href="/lut/" class="mobile-app-link" aria-current="page">
+              <img src="/assets/lut/icon.jpg" alt="" class="mobile-app-icon" width="40" height="40">
+              <span class="mobile-app-meta"><strong>[The Toy] LUT Camera</strong><span>Live .cube LUTs, recipes &amp; photo editor</span></span>
+              <span class="mobile-app-arrow" aria-hidden="true">→</span>
+            </a>
+            <a href="/photo-backup/" class="mobile-app-link">
+              <img src="/assets/photo-backup/icon.jpg" alt="" class="mobile-app-icon" width="40" height="40">
+              <span class="mobile-app-meta"><strong>[The Toy] Photo Backup</strong><span>Free SMB backup for iPhone &amp; iPad</span></span>
+              <span class="mobile-app-arrow" aria-hidden="true">→</span>
+            </a>
+            <a href="/gps/" class="mobile-app-link">
+              <img src="/assets/gps/icon.jpg" alt="" class="mobile-app-icon" width="40" height="40">
+              <span class="mobile-app-meta"><strong>[The Toy] GPS Tagger</strong><span>Route logger &amp; free QR clock sync</span></span>
+              <span class="mobile-app-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+        <div>
+          <div class="mobile-nav-section-label">Studio</div>
+          <div class="mobile-studio-links">
+            <a href="/" class="mobile-studio-link">Studio Home</a>
+            <a href="/about/" class="mobile-studio-link">About</a>
+            <a href="/support/" class="mobile-studio-link">Support</a>
+            <a href="/privacy/" class="mobile-studio-link">Privacy</a>
+          </div>
+        </div>
+        <a href="https://apps.apple.com/us/developer/the-toy-camera/id6838601676" target="_blank" rel="noopener" class="btn btn-primary mobile-store-btn">All Apps on App Store ↗</a>
+      </div>
     </div>
   </header>
 
@@ -1350,5 +1419,6 @@
       syncPreviewButtons();
     })();
   </script>
+  <script src="/assets/nav.js" defer></script>
 </body>
 </html>
