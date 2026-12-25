@@ -36,9 +36,10 @@ jobs:
         run: python3 scripts/process_incoming_photos.py
       - name: Commit and push processed photos
         id: commit
-        if: steps.process.outputs.published == 'true'
+        if: steps.process.outputs.changed == 'true'
         env:
-          PHOTO_COUNT: ${{ steps.process.outputs.count }}
+          PUBLISHED_COUNT: ${{ steps.process.outputs.count }}
+          SKIPPED_COUNT: ${{ steps.process.outputs.skipped }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -49,10 +50,16 @@ jobs:
             echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          if [ "$PHOTO_COUNT" = "1" ]; then
+          if [ "$PUBLISHED_COUNT" = "0" ] && [ "$SKIPPED_COUNT" = "1" ]; then
+            MSG="Skip duplicate gallery photo upload"
+          elif [ "$PUBLISHED_COUNT" = "0" ]; then
+            MSG="Skip ${SKIPPED_COUNT} duplicate gallery photo uploads"
+          elif [ "$SKIPPED_COUNT" = "0" ] && [ "$PUBLISHED_COUNT" = "1" ]; then
             MSG="Add photo to personal gallery"
+          elif [ "$SKIPPED_COUNT" = "0" ]; then
+            MSG="Add ${PUBLISHED_COUNT} photos to personal gallery"
           else
-            MSG="Add ${PHOTO_COUNT} photos to personal gallery"
+            MSG="Add ${PUBLISHED_COUNT} photo(s) to personal gallery (skipped ${SKIPPED_COUNT} duplicate(s))"
           fi
           git commit -m "$MSG"
           for attempt in 1 2 3; do
