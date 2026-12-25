@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>[The Toy] Photo Backup — Free Private NAS &amp; SMB Backup</title>
-  <meta name="description" content="Back up iPhone photos and videos directly to your Synology NAS or shared folder on Mac, Windows, or Linux. Completely free, original quality, zero cloud fees.">
+  <meta name="description" content="Back up iPhone &amp; iPad photos, Apple Photos edits, Live Photos, and videos directly to your Synology NAS or shared folder on Mac, Windows, or Linux. Completely free, original quality, zero cloud fees.">
   <link rel="canonical" href="https://thetoycamera.com/photo-backup/">
   <link rel="icon" type="image/jpeg" href="/assets/photo-backup/icon.jpg">
   <link rel="stylesheet" href="/assets/shared.css">
@@ -591,6 +591,38 @@
       scroll-snap-type: x mandatory;
     }
 
+    .shots-strip--ipad {
+      grid-auto-columns: minmax(270px, 310px);
+    }
+
+    .device-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 999px;
+      background: #e7edea;
+      border: 1px solid #cbd7d2;
+    }
+
+    .device-toggle-btn {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 0;
+      background: transparent;
+      color: #46535b;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .device-toggle-btn.is-active {
+      background: #188a68;
+      color: #ffffff;
+    }
+
     .shot-card {
       scroll-snap-align: start;
       background: #ffffff;
@@ -713,6 +745,10 @@
         grid-auto-columns: minmax(175px, 64vw);
         -webkit-overflow-scrolling: touch;
       }
+
+      .shots-strip--ipad {
+        grid-auto-columns: minmax(245px, 82vw);
+      }
     }
   </style>
 </head>
@@ -749,11 +785,12 @@
             <h1>Your memories stay in your house, not someone else's cloud.</h1>
           </div>
         </div>
-        <p>Back up iPhone photos, Live Photos, and videos directly over SMB to your Synology, QNAP, TrueNAS, Unraid, Mac, Windows, or Linux shared folder—organized in full quality with zero cloud fees.</p>
+        <p>Back up iPhone &amp; iPad photos, Apple Photos edits, Live Photos, and videos directly over SMB to your Synology, QNAP, TrueNAS, Unraid, Mac, Windows, or Linux shared folder—organized in full quality with zero cloud fees.</p>
         <div class="pb-quick-pills">
           <span class="pb-quick-pill">COMPLETELY FREE</span>
+          <span class="pb-quick-pill">IPHONE + IPAD</span>
+          <span class="pb-quick-pill">ORIGINALS + EDITS</span>
           <span class="pb-quick-pill">VERIFIED UPLOADS</span>
-          <span class="pb-quick-pill">LOCAL ID SYNC</span>
           <span class="pb-quick-pill">TAILSCALE AWAY</span>
           <span class="pb-quick-pill">8 HARDWARE SKINS</span>
         </div>
@@ -832,7 +869,7 @@
       <div class="vault-panels">
         <div class="vault-pane">
           <div class="vault-pane-head">
-            <span>iPhone Camera Roll (SQLite ID Log)</span>
+            <span>iPhone &amp; iPad Library (SQLite ID Log)</span>
             <span id="phoneSummary">4 new · 1 synced</span>
           </div>
           <div id="phoneList"></div>
@@ -907,10 +944,13 @@
     <!-- Official App Store Screenshots -->
     <div class="section-heading">
       <h2>Inside the app</h2>
-      <span>[OFFICIAL APP STORE SCREENSHOTS]</span>
+      <div class="device-toggle" id="deviceToggle" role="tablist" aria-label="Choose screenshot device">
+        <button type="button" class="device-toggle-btn is-active" data-device="iphone" role="tab" aria-selected="true">iPhone · 7</button>
+        <button type="button" class="device-toggle-btn" data-device="ipad" role="tab" aria-selected="false">iPad · 8</button>
+      </div>
     </div>
 
-    <div class="shots-strip">
+    <div class="shots-strip" id="iphoneShots">
       <div class="shot-card">
         <img src="/assets/photo-backup/01-home-light.jpg" alt="[The Toy] Photo Backup Warm Putty home screen" loading="lazy">
         <div class="shot-caption">01 · Warm Putty Console</div>
@@ -941,6 +981,41 @@
       </div>
     </div>
 
+    <div class="shots-strip shots-strip--ipad" id="ipadShots" style="display:none;">
+      <div class="shot-card">
+        <img src="/assets/photo-backup/ipad-01-home-light.jpg" alt="[The Toy] Photo Backup universal iPad home console" loading="lazy">
+        <div class="shot-caption">01 · Universal iPad Console</div>
+      </div>
+      <div class="shot-card">
+        <img src="/assets/photo-backup/ipad-02-remote-grid.jpg" alt="Multi-column remote backup photo grid on iPad" loading="lazy">
+        <div class="shot-caption">02 · Remote Backup Grid</div>
+      </div>
+      <div class="shot-card">
+        <img src="/assets/photo-backup/ipad-03-remote-viewer.jpg" alt="Full-resolution remote photo viewer on iPad" loading="lazy">
+        <div class="shot-caption">03 · Remote Photo Viewer</div>
+      </div>
+      <div class="shot-card">
+        <img src="/assets/photo-backup/ipad-04-folder-browser.jpg" alt="Browse SMB shares and create folders on iPad" loading="lazy">
+        <div class="shot-caption">04 · SMB Folder Browser</div>
+      </div>
+      <div class="shot-card">
+        <img src="/assets/photo-backup/ipad-05-themes-picker.jpg" alt="Eight hardware finishes picker on iPad" loading="lazy">
+        <div class="shot-caption">05 · 8 Hardware Finishes</div>
+      </div>
+      <div class="shot-card">
+        <img src="/assets/photo-backup/ipad-06-home-dark.jpg" alt="Obsidian dark theme and Free Up Space on iPad" loading="lazy">
+        <div class="shot-caption">06 · Obsidian Verify &amp; Free Up</div>
+      </div>
+      <div class="shot-card">
+        <img src="/assets/photo-backup/ipad-07-location-tailscale.jpg" alt="Home Wi-Fi and Tailscale setup on iPad" loading="lazy">
+        <div class="shot-caption">07 · Home Wi-Fi + Tailscale</div>
+      </div>
+      <div class="shot-card">
+        <img src="/assets/photo-backup/ipad-08-settings-automation.jpg" alt="Background sync, daily schedule, and exclusions on iPad" loading="lazy">
+        <div class="shot-caption">08 · Automation &amp; Exclusions</div>
+      </div>
+    </div>
+
     <!-- Feature Grid -->
     <div class="section-heading">
       <h2>Built for families &amp; photographers who want control</h2>
@@ -951,18 +1026,18 @@
       <article class="feature-panel">
         <h3>[01] Your Hardware, Your Folders</h3>
         <ul>
+          <li><strong>Native universal iPhone &amp; iPad support</strong> with adaptive portrait and landscape layouts, Split View, Stage Manager, and multi-column photo grids.</li>
           <li>Connect directly over <strong>SMB</strong> to Synology, QNAP, TrueNAS, Unraid, Asustor, or any shared folder on Mac, Windows, or Linux.</li>
-          <li>Browse network shares visually and create new backup folders right inside the app—with saved-server quick pickers for switching destinations.</li>
-          <li>Automatic <code>&lt;folder&gt;/YYYY/MM/&lt;file&gt;</code> structure preserves original HEIC, JPEG, RAW, DNG, 4K video, and paired Live Photo <code>.MOV</code> companions.</li>
+          <li>Browse network shares visually and create new backup folders right inside the app, storing full-quality HEIC, JPEG, ProRAW, 4K video, and Live Photo <code>.MOV</code> companions in <code>YYYY/MM/</code> folders.</li>
         </ul>
       </article>
 
       <article class="feature-panel">
-        <h3>[02] Verified Uploads &amp; Local ID Tracking</h3>
+        <h3>[02] Verified Uploads, Edits &amp; Local ID Tracking</h3>
         <ul>
+          <li><strong>Automatic Edited Photo &amp; Video Backup:</strong> Crops, exposure adjustments, color tweaks, and filters made in Apple Photos back up automatically alongside your untouched original (<code>name_edited.jpg</code> / <code>.mov</code>)—ignoring metadata-only changes like Favorites or albums.</li>
           <li>Tracks every backed-up item by local photo identifier in SQLite rather than cutoff timestamps—so even older photos imported or AirDropped later get backed up automatically.</li>
           <li>Transfers only finish and save once the complete file arrives safely, preventing half-written or corrupted photos if Wi-Fi drops.</li>
-          <li>Pulls full-resolution originals from iCloud Photos when the local iPhone copy is optimized.</li>
         </ul>
       </article>
 
@@ -970,7 +1045,7 @@
         <h3>[03] Remote Viewer &amp; Safe Cleanup</h3>
         <ul>
           <li>Browse your backed-up archive directly on your NAS with an interactive draggable video scrubber, swipeable lightbox, and green-check verification badges.</li>
-          <li><strong>Free Up Space:</strong> Filter backed-up items older than 30 days or all time, double-check live destination existence, then let iOS safely reclaim gigabytes of storage.</li>
+          <li><strong>Free Up Space:</strong> Filter backed-up items older than 30 days or all time and verify <strong>both</strong> original and edited copies live on your NAS before iOS safely reclaims storage—with multi-device deduplication across iPhone and iPad.</li>
           <li>Hide photos you never want to archive or free up in your <strong>Excluded from Backup</strong> list—reversible anytime from Settings.</li>
         </ul>
       </article>
@@ -1102,7 +1177,7 @@
 
       const initialItems = [
         { id: 1, name: 'IMG_4809.HEIC',    folder: '2026/11', detail: '4.1 MB · Original + Live',     status: 'synced',  onPhone: true, excluded: false },
-        { id: 2, name: 'IMG_4812.HEIC',    folder: '2026/12', detail: '48 MP · Original HEIC',        status: 'pending', onPhone: true, excluded: false },
+        { id: 2, name: 'IMG_4812.HEIC',    folder: '2026/12', detail: '48 MP · Original + Edited .jpg', status: 'pending', onPhone: true, excluded: false, editedName: 'IMG_4812_edited.jpg' },
         { id: 3, name: 'IMG_4813.HEIC',    folder: '2026/12', detail: '6.8 MB · Live Photo + .MOV',   status: 'pending', onPhone: true, excluded: false },
         { id: 4, name: 'VID_4814.MOV',     folder: '2026/12', detail: '118 MB · 4K Video',            status: 'pending', onPhone: true, excluded: false },
         { id: 5, name: 'AIRDROP_0924.HEIC',folder: '2025/09', detail: '5.4 MB · Older import via ID', status: 'pending', onPhone: true, excluded: false }
@@ -1170,8 +1245,8 @@
             nRow.className = 'photo-item';
             nRow.innerHTML =
               '<div class="photo-meta">' +
-                '<span class="photo-name">' + item.folder + '/' + item.name + '</span>' +
-                '<span class="photo-sub">Full quality verified</span>' +
+                '<span class="photo-name">' + item.folder + '/' + item.name + (item.editedName ? ' + ' + item.editedName : '') + '</span>' +
+                '<span class="photo-sub">' + (item.editedName ? 'Original + edited copy verified' : 'Full quality verified') + '</span>' +
               '</div>' +
               '<span class="status-tag status-tag--safe">✓ SAFE</span>';
             nasList.appendChild(nRow);
@@ -1319,6 +1394,25 @@
         };
         pbPlayBtn.addEventListener('click', toggleVideo);
         pbVideo.addEventListener('click', toggleVideo);
+      }
+
+      // iPhone / iPad Screenshot Gallery Toggle
+      const deviceToggle = document.getElementById('deviceToggle');
+      const iphoneShots = document.getElementById('iphoneShots');
+      const ipadShots = document.getElementById('ipadShots');
+      if (deviceToggle && iphoneShots && ipadShots) {
+        deviceToggle.addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-device]');
+          if (!btn) return;
+          const isIpad = btn.dataset.device === 'ipad';
+          deviceToggle.querySelectorAll('.device-toggle-btn').forEach(b => {
+            const active = b === btn;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-selected', String(active));
+          });
+          iphoneShots.style.display = isIpad ? 'none' : 'grid';
+          ipadShots.style.display = isIpad ? 'grid' : 'none';
+        });
       }
 
       renderVault();
