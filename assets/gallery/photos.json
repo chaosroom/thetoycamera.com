@@ -1,5 +1,14 @@
 [
   {
+    "id": "infrared-joshua-tree",
+    "src": "/assets/gallery/infrared-joshua-tree.jpg",
+    "thumb": "/assets/gallery/thumbs/infrared-joshua-tree.jpg",
+    "alt": "Infrared Joshua tree with pink foliage and pale desert boulders under a deep blue sky",
+    "width": 768,
+    "height": 1024,
+    "added": "2026-12-25"
+  },
+  {
     "id": "stainless-rail-yard",
     "src": "/assets/gallery/stainless-rail-yard.jpg",
     "thumb": "/assets/gallery/thumbs/stainless-rail-yard.jpg",
