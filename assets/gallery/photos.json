@@ -1,0 +1,74 @@
+[
+  {
+    "id": "stainless-rail-yard",
+    "src": "/assets/gallery/stainless-rail-yard.jpg",
+    "thumb": "/assets/gallery/thumbs/stainless-rail-yard.jpg",
+    "alt": "Monochrome perspective between two fluted stainless-steel passenger trains",
+    "width": 1200,
+    "height": 1600,
+    "added": "2026-11-29"
+  },
+  {
+    "id": "pullman-lounge",
+    "src": "/assets/gallery/pullman-lounge.jpg",
+    "thumb": "/assets/gallery/thumbs/pullman-lounge.jpg",
+    "alt": "Ornate vintage railcar lounge with arched stained transom and warm ceiling lamps",
+    "width": 1200,
+    "height": 1600,
+    "added": "2026-11-29"
+  },
+  {
+    "id": "locomotive-controls",
+    "src": "/assets/gallery/locomotive-controls.jpg",
+    "thumb": "/assets/gallery/thumbs/locomotive-controls.jpg",
+    "alt": "Vintage locomotive temperature control switches and brass dials behind glass",
+    "width": 1200,
+    "height": 1600,
+    "added": "2026-11-29"
+  },
+  {
+    "id": "sleeper-corridor",
+    "src": "/assets/gallery/sleeper-corridor.jpg",
+    "thumb": "/assets/gallery/thumbs/sleeper-corridor.jpg",
+    "alt": "Narrow wooden sleeper car corridor lit by warm sunlight at the far chair",
+    "width": 1200,
+    "height": 1600,
+    "added": "2026-11-29"
+  },
+  {
+    "id": "observation-car-403",
+    "src": "/assets/gallery/observation-car-403.jpg",
+    "thumb": "/assets/gallery/thumbs/observation-car-403.jpg",
+    "alt": "Green steel observation railcar numbered 403 under bright blue sky",
+    "width": 1600,
+    "height": 1200,
+    "added": "2026-11-29"
+  },
+  {
+    "id": "vintage-coach-mono",
+    "src": "/assets/gallery/vintage-coach-mono.jpg",
+    "thumb": "/assets/gallery/thumbs/vintage-coach-mono.jpg",
+    "alt": "High-contrast monochrome view down an empty vintage passenger railcar",
+    "width": 1200,
+    "height": 1600,
+    "added": "2026-11-29"
+  },
+  {
+    "id": "vestibule-window",
+    "src": "/assets/gallery/vestibule-window.jpg",
+    "thumb": "/assets/gallery/thumbs/vestibule-window.jpg",
+    "alt": "Deep green railcar vestibule door framing sunlight on the next coach",
+    "width": 1200,
+    "height": 1600,
+    "added": "2026-11-29"
+  },
+  {
+    "id": "coach-doorway-580",
+    "src": "/assets/gallery/coach-doorway-580.jpg",
+    "thumb": "/assets/gallery/thumbs/coach-doorway-580.jpg",
+    "alt": "Riveted doorway looking down a vintage green rail coach interior",
+    "width": 1200,
+    "height": 1600,
+    "added": "2026-11-29"
+  }
+]

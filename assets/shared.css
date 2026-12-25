@@ -537,6 +537,10 @@ img {
   border-color: var(--ink-primary);
 }
 
+.mobile-studio-link--wide {
+  grid-column: 1 / -1;
+}
+
 .mobile-store-btn {
   width: 100%;
   justify-content: center;

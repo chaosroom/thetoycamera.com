@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery — [The Toy] Camera</title>
+  <meta name="description" content="Personal photography and Art Center College of Design film and Polaroid archive from Johnny, founder of [The Toy] Camera.">
+  <link rel="canonical" href="https://thetoycamera.com/gallery/">
+  <link rel="icon" type="image/jpeg" href="/assets/lut/icon.jpg">
+  <link rel="stylesheet" href="/assets/shared.css">
+  <style>
+    .gallery-wrap {
+      padding: 44px 0 24px;
+      max-width: 980px;
+      margin-inline: auto;
+    }
+
+    .gallery-hero {
+      padding: 36px 34px;
+      border-radius: var(--radius-lg);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-card);
+    }
+
+    .gallery-hero h1 {
+      margin: 14px 0 12px;
+      font-size: clamp(1.85rem, 3.8vw, 2.55rem);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      text-wrap: balance;
+    }
+
+    .gallery-hero p {
+      margin: 0;
+      max-width: 44rem;
+      font-size: 1.03rem;
+      color: var(--ink-secondary);
+      line-height: 1.62;
+    }
+
+    .sheet-stack {
+      margin-top: 26px;
+      display: grid;
+      gap: 24px;
+    }
+
+    .sheet-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 28px 30px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .sheet-kicker {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent-coral);
+      margin-bottom: 8px;
+    }
+
+    .sheet-card h2 {
+      margin: 0 0 8px;
+      font-size: 1.24rem;
+      letter-spacing: -0.02em;
+    }
+
+    .sheet-intro {
+      margin: 0;
+      color: var(--ink-secondary);
+      font-size: 0.95rem;
+      line-height: 1.6;
+      max-width: 46rem;
+    }
+
+    .gallery-grid {
+      margin-top: 20px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .gallery-frame {
+      appearance: none;
+      background: #ffffff;
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+
+    .gallery-frame:hover,
+    .gallery-frame:focus-visible {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-card);
+    }
+
+    .gallery-mat {
+      width: 100%;
+      height: 195px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+      overflow: hidden;
+      border-radius: 6px;
+    }
+
+    .gallery-mat img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+    }
+
+    .closing-card {
+      margin-top: 24px;
+      padding: 26px 30px;
+      border-radius: var(--radius-lg);
+      background: var(--bg-recessed);
+      border: 1px dashed var(--border-strong);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .closing-copy {
+      max-width: 34rem;
+    }
+
+    .closing-copy p {
+      margin: 0;
+      font-size: 0.96rem;
+      color: var(--ink-secondary);
+      line-height: 1.6;
+    }
+
+    .closing-sig {
+      margin-top: 8px !important;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--ink-primary) !important;
+    }
+
+    .closing-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Unified Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(18, 17, 15, 0.88);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .lightbox.is-open {
+      display: flex;
+    }
+
+    .lightbox-panel {
+      width: auto;
+      max-width: min(920px, 94vw);
+      background: #ffffff;
+      color: var(--ink-primary);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .lightbox-panel.is-native {
+      max-width: min(460px, 92vw);
+    }
+
+    .lightbox-stage {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #ffffff;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .lightbox-stage img {
+      max-width: min(860px, 88vw);
+      max-height: 75vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+    }
+
+    .lightbox-panel.is-native .lightbox-stage img {
+      max-width: 400px;
+      max-height: 70vh;
+    }
+
+    .lightbox-bar {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-subtle);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+    }
+
+    .lightbox-controls {
+      display: flex;
+      gap: 8px;
+    }
+
+    .lightbox-btn {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-studio);
+      color: var(--ink-primary);
+      cursor: pointer;
+    }
+
+    .lightbox-btn:hover {
+      background: var(--bg-recessed);
+    }
+
+    @media (max-width: 860px) {
+      .gallery-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 580px) {
+      .gallery-wrap {
+        padding: 26px 0 16px;
+      }
+
+      .gallery-hero,
+      .sheet-card,
+      .closing-card {
+        padding: 20px 16px;
+      }
+
+      .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .gallery-frame {
+        padding: 8px;
+      }
+
+      .gallery-mat {
+        height: 165px;
+      }
+
+      .closing-actions,
+      .closing-actions .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container site-header-inner">
+      <a href="/" class="site-brand" aria-label="[The Toy] Camera — Home">
+        <span class="toy-bracket"><span class="toy-bracket-mark">[</span>The Toy<span class="toy-bracket-mark">]</span></span>
+        <span class="site-brand-word">Camera</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <div class="nav-dropdown" data-nav-dropdown>
+          <button type="button" class="nav-link nav-dropdown-trigger" aria-expanded="false" aria-haspopup="true" aria-controls="desktopAppsMenu">
+            <span>Apps</span>
+            <svg class="nav-chevron" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="nav-dropdown-panel" id="desktopAppsMenu">
+            <div class="nav-dropdown-label">Published Apps</div>
+            <div class="nav-app-list">
+              <a href="/camera/" class="nav-app-item">
+                <img src="/assets/camera/icon.jpg" alt="" class="nav-app-icon" width="36" height="36">
+                <span class="nav-app-copy"><strong>[The Toy] Camera</strong><span>10 analog toy cameras &amp; 5 film stocks</span></span>
+              </a>
+              <a href="/lut/" class="nav-app-item">
+                <img src="/assets/lut/icon.jpg" alt="" class="nav-app-icon" width="36" height="36">
+                <span class="nav-app-copy"><strong>[The Toy] LUT Camera</strong><span>Live .cube LUTs, recipes &amp; photo editor</span></span>
+              </a>
+              <a href="/photo-backup/" class="nav-app-item">
+                <img src="/assets/photo-backup/icon.jpg" alt="" class="nav-app-icon" width="36" height="36">
+                <span class="nav-app-copy"><strong>[The Toy] Photo Backup</strong><span>Free SMB backup for iPhone &amp; iPad</span></span>
+              </a>
+              <a href="/gps/" class="nav-app-item">
+                <img src="/assets/gps/icon.jpg" alt="" class="nav-app-icon" width="36" height="36">
+                <span class="nav-app-copy"><strong>[The Toy] GPS Tagger</strong><span>Route logger &amp; free QR clock sync</span></span>
+              </a>
+            </div>
+            <div class="nav-dropdown-foot">
+              <a href="/">All Studio Apps →</a>
+              <a href="https://apps.apple.com/us/developer/the-toy-camera/id6838601676" target="_blank" rel="noopener">App Store ↗</a>
+            </div>
+          </div>
+        </div>
+        <a href="/gallery/" class="nav-link" aria-current="page">Gallery</a>
+        <a href="/about/" class="nav-link">About</a>
+        <a href="/support/" class="nav-link">Support</a>
+        <a href="https://apps.apple.com/us/developer/the-toy-camera/id6838601676" target="_blank" rel="noopener" class="nav-cta">App Store ↗</a>
+      </nav>
+      <button type="button" class="nav-menu-toggle" id="mobileMenuToggle" aria-expanded="false" aria-controls="mobileNavDrawer">
+        <span class="nav-menu-label">Menu</span>
+        <span class="nav-menu-icon" aria-hidden="true"><span></span><span></span></span>
+      </button>
+    </div>
+    <div class="mobile-nav-drawer" id="mobileNavDrawer" hidden>
+      <div class="container mobile-nav-inner">
+        <div>
+          <div class="mobile-nav-section-label">Published Apps</div>
+          <div class="mobile-app-list">
+            <a href="/camera/" class="mobile-app-link">
+              <img src="/assets/camera/icon.jpg" alt="" class="mobile-app-icon" width="40" height="40">
+              <span class="mobile-app-meta"><strong>[The Toy] Camera</strong><span>10 analog toy cameras &amp; 5 film stocks</span></span>
+              <span class="mobile-app-arrow" aria-hidden="true">→</span>
+            </a>
+            <a href="/lut/" class="mobile-app-link">
+              <img src="/assets/lut/icon.jpg" alt="" class="mobile-app-icon" width="40" height="40">
+              <span class="mobile-app-meta"><strong>[The Toy] LUT Camera</strong><span>Live .cube LUTs, recipes &amp; photo editor</span></span>
+              <span class="mobile-app-arrow" aria-hidden="true">→</span>
+            </a>
+            <a href="/photo-backup/" class="mobile-app-link">
+              <img src="/assets/photo-backup/icon.jpg" alt="" class="mobile-app-icon" width="40" height="40">
+              <span class="mobile-app-meta"><strong>[The Toy] Photo Backup</strong><span>Free SMB backup for iPhone &amp; iPad</span></span>
+              <span class="mobile-app-arrow" aria-hidden="true">→</span>
+            </a>
+            <a href="/gps/" class="mobile-app-link">
+              <img src="/assets/gps/icon.jpg" alt="" class="mobile-app-icon" width="40" height="40">
+              <span class="mobile-app-meta"><strong>[The Toy] GPS Tagger</strong><span>Route logger &amp; free QR clock sync</span></span>
+              <span class="mobile-app-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+        <div>
+          <div class="mobile-nav-section-label">Studio</div>
+          <div class="mobile-studio-links">
+            <a href="/gallery/" class="mobile-studio-link mobile-studio-link--wide" aria-current="page">Personal Gallery</a>
+            <a href="/" class="mobile-studio-link">Studio Home</a>
+            <a href="/about/" class="mobile-studio-link">About</a>
+            <a href="/support/" class="mobile-studio-link">Support</a>
+            <a href="/privacy/" class="mobile-studio-link">Privacy</a>
+          </div>
+        </div>
+        <a href="https://apps.apple.com/us/developer/the-toy-camera/id6838601676" target="_blank" rel="noopener" class="btn btn-primary mobile-store-btn">All Apps on App Store ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="gallery-wrap">
+      <div class="gallery-hero vf-corners">
+        <span class="toy-stamp">[PERSONAL WORK &amp; CONTACT SHEETS]</span>
+        <h1>Before the code, there's the photograph.</h1>
+        <p>
+          A living light table of personal frames—from recent walks with a pocket camera back to 4×5 and Polaroid peel-apart prints from my Art Center College of Design years. Click any frame to inspect.
+        </p>
+      </div>
+
+      <div class="sheet-stack">
+        <article class="sheet-card">
+          <span class="sheet-kicker">[01 / IN THE FIELD · RECENT FRAMES]</span>
+          <h2>Recent photographs</h2>
+          <p class="sheet-intro">
+            New frames added as I shoot—rail yards, quiet corridors, light through old windows, and everyday walks. All location metadata is stripped before publishing.
+          </p>
+          <div class="gallery-grid" id="fieldGrid">
+            <!-- GALLERY_FIELD_START -->
+            <button type="button" class="gallery-frame" data-full="/assets/gallery/stainless-rail-yard.jpg">
+              <span class="gallery-mat"><img src="/assets/gallery/thumbs/stainless-rail-yard.jpg" alt="Monochrome perspective between two fluted stainless-steel passenger trains" loading="lazy"></span>
+            </button>
+            <button type="button" class="gallery-frame" data-full="/assets/gallery/pullman-lounge.jpg">
+              <span class="gallery-mat"><img src="/assets/gallery/thumbs/pullman-lounge.jpg" alt="Ornate vintage railcar lounge with arched stained transom and warm ceiling lamps" loading="lazy"></span>
+            </button>
+            <button type="button" class="gallery-frame" data-full="/assets/gallery/locomotive-controls.jpg">
+              <span class="gallery-mat"><img src="/assets/gallery/thumbs/locomotive-controls.jpg" alt="Vintage locomotive temperature control switches and brass dials behind glass" loading="lazy"></span>
+            </button>
+            <button type="button" class="gallery-frame" data-full="/assets/gallery/sleeper-corridor.jpg">
+              <span class="gallery-mat"><img src="/assets/gallery/thumbs/sleeper-corridor.jpg" alt="Narrow wooden sleeper car corridor lit by warm sunlight at the far chair" loading="lazy"></span>
+            </button>
+            <button type="button" class="gallery-frame" data-full="/assets/gallery/observation-car-403.jpg">
+              <span class="gallery-mat"><img src="/assets/gallery/thumbs/observation-car-403.jpg" alt="Green steel observation railcar numbered 403 under bright blue sky" loading="lazy"></span>
+            </button>
+            <button type="button" class="gallery-frame" data-full="/assets/gallery/vintage-coach-mono.jpg">
+              <span class="gallery-mat"><img src="/assets/gallery/thumbs/vintage-coach-mono.jpg" alt="High-contrast monochrome view down an empty vintage passenger railcar" loading="lazy"></span>
+            </button>
+            <button type="button" class="gallery-frame" data-full="/assets/gallery/vestibule-window.jpg">
+              <span class="gallery-mat"><img src="/assets/gallery/thumbs/vestibule-window.jpg" alt="Deep green railcar vestibule door framing sunlight on the next coach" loading="lazy"></span>
+            </button>
+            <button type="button" class="gallery-frame" data-full="/assets/gallery/coach-doorway-580.jpg">
+              <span class="gallery-mat"><img src="/assets/gallery/thumbs/coach-doorway-580.jpg" alt="Riveted doorway looking down a vintage green rail coach interior" loading="lazy"></span>
+            </button>
+            <!-- GALLERY_FIELD_END -->
+          </div>
+        </article>
+
+        <article class="sheet-card">
+          <span class="sheet-kicker">[02 / FILM &amp; POLAROID ARCHIVE]</span>
+          <h2>From the Art Center College of Design years</h2>
+          <p class="sheet-intro">
+            Original film and Polaroid peel-apart prints from shooting large and medium format—the light, toning, and borders that still shape how I build camera software today.
+          </p>
+          <div class="gallery-grid" id="archiveGrid">
+            <button type="button" class="gallery-frame" data-full="/assets/archive/01-pike-place.jpg" data-native="true">
+              <span class="gallery-mat"><img src="/assets/archive/01-pike-place.jpg" alt="Pike Place Market silhouette on warm sepia film" loading="lazy"></span>
+            </button>
+            <button type="button" class="gallery-frame" data-full="/assets/archive/04-subway.jpg" data-native="true">
+              <span class="gallery-mat"><img src="/assets/archive/04-subway.jpg" alt="Subway train car portrait on warm sepia film" loading="lazy"></span>
+            </button>
+            <button type="button" class="gallery-frame" data-full="/assets/archive/05-window-light.jpg" data-native="true">
+              <span class="gallery-mat"><img src="/assets/archive/05-window-light.jpg" alt="Soft window light portrait on toned film" loading="lazy"></span>
+            </button>
+            <button type="button" class="gallery-frame" data-full="/assets/archive/06-blue-pins.jpg" data-native="true">
+              <span class="gallery-mat"><img src="/assets/archive/06-blue-pins.jpg" alt="Blue still life study of standing pins" loading="lazy"></span>
+            </button>
+            <button type="button" class="gallery-frame" data-full="/assets/archive/07-chair-clock.jpg" data-native="true">
+              <span class="gallery-mat"><img src="/assets/archive/07-chair-clock.jpg" alt="Miniature chair over warm clock face" loading="lazy"></span>
+            </button>
+            <button type="button" class="gallery-frame" data-full="/assets/archive/08-street-organ.jpg" data-native="true">
+              <span class="gallery-mat"><img src="/assets/archive/08-street-organ.jpg" alt="Street organist framed on peel-apart film" loading="lazy"></span>
+            </button>
+            <button type="button" class="gallery-frame" data-full="/assets/archive/11-brick-wall.jpg" data-native="true">
+              <span class="gallery-mat"><img src="/assets/archive/11-brick-wall.jpg" alt="Portrait facing courtyard block wall in overhead light" loading="lazy"></span>
+            </button>
+            <button type="button" class="gallery-frame" data-full="/assets/archive/12-profile.jpg" data-native="true">
+              <span class="gallery-mat"><img src="/assets/archive/12-profile.jpg" alt="High-contrast monochrome profile portrait" loading="lazy"></span>
+            </button>
+          </div>
+        </article>
+      </div>
+
+      <aside class="closing-card">
+        <div class="closing-copy">
+          <p>Every tool under <strong>[The Toy] Camera</strong> starts from noticing something in real light first—and wishing the gear stayed quiet enough to let me keep looking.</p>
+          <p class="closing-sig">— Johnny</p>
+        </div>
+        <div class="closing-actions">
+          <a href="/about/" class="btn btn-secondary">Read the Studio Story →</a>
+          <a href="/" class="btn btn-primary">Explore All Apps →</a>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer-inner">
+      <div>
+        <span>© 2026</span>
+        <span class="toy-wordmark" style="margin-left: 6px;">
+          <span class="toy-bracket"><span class="toy-bracket-mark">[</span>The Toy<span class="toy-bracket-mark">]</span></span>
+          <span>Camera</span>
+        </span>
+      </div>
+      <div class="footer-links">
+        <a href="/">Studio</a>
+        <a href="/camera/">Toy Camera</a>
+        <a href="/lut/">LUT Camera</a>
+        <a href="/photo-backup/">Photo Backup</a>
+        <a href="/gps/">GPS Tagger</a>
+        <a href="/gallery/">Gallery</a>
+        <a href="/about/">About</a>
+        <a href="/support/">Support</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="mailto:support@thetoycamera.com">support@thetoycamera.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="galleryLightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxCaption">
+    <div class="lightbox-panel" id="lightboxPanel">
+      <div class="lightbox-stage">
+        <img id="lightboxImg" alt="">
+      </div>
+      <div class="lightbox-bar">
+        <span id="lightboxCaption">[01 / 16]</span>
+        <div class="lightbox-controls">
+          <button type="button" class="lightbox-btn" id="lightboxPrev">Prev</button>
+          <button type="button" class="lightbox-btn" id="lightboxNext">Next</button>
+          <button type="button" class="lightbox-btn" id="lightboxClose">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const frames = Array.from(document.querySelectorAll('.gallery-frame'));
+      const modal = document.getElementById('galleryLightbox');
+      const panel = document.getElementById('lightboxPanel');
+      const modalImg = document.getElementById('lightboxImg');
+      const modalCap = document.getElementById('lightboxCaption');
+      const prevBtn = document.getElementById('lightboxPrev');
+      const nextBtn = document.getElementById('lightboxNext');
+      const closeBtn = document.getElementById('lightboxClose');
+      let current = 0;
+
+      function show(idx) {
+        if (!frames.length) return;
+        current = (idx + frames.length) % frames.length;
+        const btn = frames[current];
+        const img = btn.querySelector('img');
+        const isNative = btn.dataset.native === 'true';
+        panel.classList.toggle('is-native', isNative);
+        modalImg.src = btn.dataset.full || img.src;
+        modalImg.alt = img.alt;
+        const num = String(current + 1).padStart(2, '0');
+        modalCap.textContent = '[' + num + ' / ' + String(frames.length).padStart(2, '0') + ']';
+        modal.classList.add('is-open');
+      }
+
+      function close() {
+        modal.classList.remove('is-open');
+      }
+
+      frames.forEach((btn, idx) => {
+        btn.addEventListener('click', () => show(idx));
+      });
+
+      prevBtn.addEventListener('click', () => show(current - 1));
+      nextBtn.addEventListener('click', () => show(current + 1));
+      closeBtn.addEventListener('click', close);
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) close();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (!modal.classList.contains('is-open')) return;
+        if (e.key === 'Escape') close();
+        if (e.key === 'ArrowLeft') show(current - 1);
+        if (e.key === 'ArrowRight') show(current + 1);
+      });
+    })();
+  </script>
+  <script src="/assets/nav.js" defer></script>
+</body>
+</html>
