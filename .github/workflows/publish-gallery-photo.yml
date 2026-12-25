@@ -1,0 +1,78 @@
+name: Publish gallery photo from inbox
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.incoming/**'
+  workflow_dispatch:
+
+concurrency:
+  group: publish-gallery-photo
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      published: ${{ steps.process.outputs.published }}
+      commit_sha: ${{ steps.commit.outputs.sha }}
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Install image dependencies
+        run: python3 -m pip install --quiet Pillow pillow-heif
+      - name: Process incoming gallery photos
+        id: process
+        run: python3 scripts/process_incoming_photos.py
+      - name: Commit and push processed photos
+        id: commit
+        if: steps.process.outputs.published == 'true'
+        env:
+          PHOTO_COUNT: ${{ steps.process.outputs.count }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/gallery/ gallery/index.html index.html
+          git add -A .incoming || true
+          if git diff --cached --quiet; then
+            echo "No staged changes to commit."
+            echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if [ "$PHOTO_COUNT" = "1" ]; then
+            MSG="Add photo to personal gallery"
+          else
+            MSG="Add ${PHOTO_COUNT} photos to personal gallery"
+          fi
+          git commit -m "$MSG"
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then
+              break
+            fi
+            if [ "$attempt" -eq 3 ]; then
+              exit 1
+            fi
+            git pull --rebase origin main
+          done
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  deploy:
+    needs: publish
+    if: ${{ needs.publish.outputs.published == 'true' }}
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/deploy-pages.yml
+    with:
+      ref: ${{ needs.publish.outputs.commit_sha }}

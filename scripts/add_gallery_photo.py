@@ -127,8 +127,7 @@ def export_with_pillow(src_path: Path, full_out: Path, thumb_out: Path) -> tuple
     with Image.open(src_path) as raw:
         oriented = ImageOps.exif_transpose(raw).convert("RGB")
         # Copy raw pixel bytes into a brand-new Image so zero EXIF/GPS/XMP survives.
-        clean = Image.new("RGB", oriented.size)
-        clean.putdata(list(oriented.getdata()))
+        clean = Image.frombytes("RGB", oriented.size, oriented.tobytes())
 
         full_img = clean.copy()
         full_img.thumbnail((FULL_MAX, FULL_MAX), Image.Resampling.LANCZOS)
