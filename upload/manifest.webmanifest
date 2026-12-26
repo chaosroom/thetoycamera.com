@@ -1,0 +1,17 @@
+{
+  "name": "[The Toy] Camera Upload",
+  "short_name": "Gallery Upload",
+  "start_url": "/upload/",
+  "scope": "/upload/",
+  "display": "standalone",
+  "background_color": "#f4f1ea",
+  "theme_color": "#f4f1ea",
+  "icons": [
+    {
+      "src": "/assets/camera/icon.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}
