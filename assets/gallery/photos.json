@@ -1,5 +1,23 @@
 [
   {
+    "id": "photo-20261225-235946-8",
+    "src": "/assets/gallery/photo-20261225-235946-8.jpg",
+    "thumb": "/assets/gallery/thumbs/photo-20261225-235946-8.jpg",
+    "alt": "Personal photograph",
+    "width": 1200,
+    "height": 1600,
+    "added": "2026-12-26"
+  },
+  {
+    "id": "photo-20261225-235946-7",
+    "src": "/assets/gallery/photo-20261225-235946-7.jpg",
+    "thumb": "/assets/gallery/thumbs/photo-20261225-235946-7.jpg",
+    "alt": "Personal photograph",
+    "width": 1200,
+    "height": 1600,
+    "added": "2026-12-26"
+  },
+  {
     "id": "photo-20261225-235946-6",
     "src": "/assets/gallery/photo-20261225-235946-6.jpg",
     "thumb": "/assets/gallery/thumbs/photo-20261225-235946-6.jpg",
