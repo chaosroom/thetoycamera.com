@@ -1,5 +1,59 @@
 [
   {
+    "id": "photo-20261225-235946-6",
+    "src": "/assets/gallery/photo-20261225-235946-6.jpg",
+    "thumb": "/assets/gallery/thumbs/photo-20261225-235946-6.jpg",
+    "alt": "Personal photograph",
+    "width": 1200,
+    "height": 1600,
+    "added": "2026-12-26"
+  },
+  {
+    "id": "photo-20261225-235946-5",
+    "src": "/assets/gallery/photo-20261225-235946-5.jpg",
+    "thumb": "/assets/gallery/thumbs/photo-20261225-235946-5.jpg",
+    "alt": "Personal photograph",
+    "width": 1200,
+    "height": 1600,
+    "added": "2026-12-26"
+  },
+  {
+    "id": "photo-20261225-235946-4",
+    "src": "/assets/gallery/photo-20261225-235946-4.jpg",
+    "thumb": "/assets/gallery/thumbs/photo-20261225-235946-4.jpg",
+    "alt": "Personal photograph",
+    "width": 1200,
+    "height": 1600,
+    "added": "2026-12-26"
+  },
+  {
+    "id": "photo-20261225-235946-3",
+    "src": "/assets/gallery/photo-20261225-235946-3.jpg",
+    "thumb": "/assets/gallery/thumbs/photo-20261225-235946-3.jpg",
+    "alt": "Personal photograph",
+    "width": 1200,
+    "height": 1600,
+    "added": "2026-12-26"
+  },
+  {
+    "id": "photo-20261225-235946-2",
+    "src": "/assets/gallery/photo-20261225-235946-2.jpg",
+    "thumb": "/assets/gallery/thumbs/photo-20261225-235946-2.jpg",
+    "alt": "Personal photograph",
+    "width": 1600,
+    "height": 1200,
+    "added": "2026-12-26"
+  },
+  {
+    "id": "photo-20261225-235946-1",
+    "src": "/assets/gallery/photo-20261225-235946-1.jpg",
+    "thumb": "/assets/gallery/thumbs/photo-20261225-235946-1.jpg",
+    "alt": "Personal photograph",
+    "width": 1200,
+    "height": 1600,
+    "added": "2026-12-26"
+  },
+  {
     "id": "infrared-joshua-tree",
     "src": "/assets/gallery/infrared-joshua-tree.jpg",
     "thumb": "/assets/gallery/thumbs/infrared-joshua-tree.jpg",
