@@ -910,10 +910,6 @@ body.theme-dark .more-from-left p {
   .more-from-actions .btn {
     flex: 1 1 auto;
   }
-
-  .more-from-grid {
-    grid-template-columns: 1fr;
-  }
 }
 
 @media (max-width: 420px) {
@@ -986,6 +982,12 @@ body.theme-dark .more-from-head-label {
 
 @media (max-width: 940px) {
   .more-from-grid--3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .more-from-grid {
     grid-template-columns: 1fr;
   }
 }

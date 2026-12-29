@@ -75,6 +75,23 @@
       gap: 22px;
     }
 
+    .app-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      box-shadow: var(--shadow-card);
+      transition: transform 0.18s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .app-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover);
+    }
+
     .app-card--featured {
       grid-column: 1 / -1;
       display: grid;
@@ -116,6 +133,7 @@
     .app-promo-bar {
       padding: 10px 14px;
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
@@ -134,48 +152,6 @@
 
     .app-card--infrared:hover {
       border-color: #e81e4a;
-    }
-
-    .app-card--infrared .pill {
-      background: rgba(232, 30, 74, 0.16);
-      color: #ff7e99;
-      border: 1px solid rgba(232, 30, 74, 0.34);
-    }
-
-    .btn-ir {
-      background: #e81e4a;
-      color: #ffffff;
-    }
-
-    .btn-ir:hover {
-      background: #ff315e;
-    }
-
-    .btn-ir-ghost {
-      background: rgba(255, 255, 255, 0.08);
-      color: #f5eff2;
-      border-color: rgba(255, 255, 255, 0.18);
-    }
-
-    .btn-ir-ghost:hover {
-      background: rgba(255, 255, 255, 0.14);
-    }
-
-    .app-card {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      border: 1px solid var(--border-subtle);
-      background: var(--bg-surface);
-      box-shadow: var(--shadow-card);
-      transition: transform 0.18s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-    }
-
-    .app-card:hover {
-      transform: translateY(-3px);
-      box-shadow: var(--shadow-hover);
     }
 
     .app-card--camera {
@@ -299,6 +275,12 @@
       border-radius: var(--radius-sm);
     }
 
+    .app-card--infrared .pill {
+      background: rgba(232, 30, 74, 0.16);
+      color: #ff7e99;
+      border: 1px solid rgba(232, 30, 74, 0.34);
+    }
+
     .app-card--camera .pill {
       background: rgba(232, 69, 51, 0.11);
       color: #b82f20;
@@ -380,6 +362,25 @@
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
+    }
+
+    .btn-ir {
+      background: #e81e4a;
+      color: #ffffff;
+    }
+
+    .btn-ir:hover {
+      background: #ff315e;
+    }
+
+    .btn-ir-ghost {
+      background: rgba(255, 255, 255, 0.08);
+      color: #f5eff2;
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+
+    .btn-ir-ghost:hover {
+      background: rgba(255, 255, 255, 0.14);
     }
 
     .btn-lut {
@@ -645,6 +646,10 @@
       }
 
       .app-card-actions {
+        padding: 0 20px 20px;
+      }
+
+      .app-card--featured .app-card-media {
         padding: 0 20px 20px;
       }
 
