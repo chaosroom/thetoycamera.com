@@ -99,3 +99,73 @@
     }
   });
 })();
+
+/* Cookie-free, privacy-first aggregate analytics beacon */
+(function () {
+  try {
+    var host = (window.location.hostname || '').toLowerCase();
+    if (host !== 'thetoycamera.com' && host !== 'www.thetoycamera.com') return;
+
+    var rawPath = (window.location.pathname || '/').toLowerCase();
+    if (rawPath === '/stats' || rawPath.indexOf('/stats/') === 0) return;
+    if (rawPath === '/upload' || rawPath.indexOf('/upload/') === 0) return;
+
+    try {
+      if (window.localStorage && window.localStorage.getItem('ttc_ignore_stats') === '1') return;
+    } catch (_) {}
+
+    var ENDPOINT = 'https://thetoycamera-stats.thetoycamera.workers.dev/api/hit';
+    var APP_TARGETS = {
+      id6851996866: '[The Toy] Infrared Camera',
+      id6850572491: '[The Toy] Camera',
+      id6841754724: '[The Toy] LUT Camera',
+      id6838601674: '[The Toy] Photo Backup',
+      id6846998935: '[The Toy] GPS Tagger',
+      id6838601676: 'All Studio Apps'
+    };
+
+    function send(payload) {
+      try {
+        var json = JSON.stringify(payload);
+        if (navigator.sendBeacon) {
+          var blob = new Blob([json], { type: 'text/plain;charset=UTF-8' });
+          if (navigator.sendBeacon(ENDPOINT, blob)) return;
+        }
+        if (window.fetch) {
+          window.fetch(ENDPOINT, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+            body: json,
+            keepalive: true,
+            mode: 'cors',
+            credentials: 'omit'
+          }).catch(function () {});
+        }
+      } catch (_) {}
+    }
+
+    send({
+      event_type: 'pageview',
+      path: window.location.pathname || '/',
+      referrer: document.referrer || ''
+    });
+
+    document.addEventListener('click', function (e) {
+      try {
+        var link = e.target && e.target.closest ? e.target.closest('a[href*="apps.apple.com"]') : null;
+        if (!link) return;
+        var href = link.getAttribute('href') || '';
+        var match = href.match(/id(\d+)/);
+        var idKey = match ? 'id' + match[1] : '';
+        var target = APP_TARGETS[idKey] || 'App Store Link';
+        send({
+          event_type: 'outbound',
+          path: window.location.pathname || '/',
+          target: target,
+          referrer: document.referrer || ''
+        });
+      } catch (_) {}
+    }, { passive: true, capture: true });
+  } catch (_) {}
+})();
+
