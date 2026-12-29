@@ -1,0 +1,1620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>[The Toy] Infrared Camera — Aerochrome &amp; IR Film Looks Live</title>
+  <meta name="description" content="Simulate classic infrared film live in the viewfinder: Aerochrome red, Aero pink, B&amp;W glow, and 590–950 nm filters with on-device AI scene recognition.">
+  <link rel="canonical" href="https://thetoycamera.com/infrared/">
+  <link rel="icon" type="image/jpeg" href="/assets/infrared/icon.jpg">
+  <link rel="stylesheet" href="/assets/shared.css">
+  <style>
+    body.theme-dark {
+      background:
+        radial-gradient(circle at 18% 0%, rgba(232, 30, 74, 0.14) 0%, transparent 42%),
+        radial-gradient(circle at 86% 12%, rgba(255, 79, 163, 0.08) 0%, transparent 38%),
+        #0e0c0f;
+      color: #f5eff2;
+    }
+
+    body.theme-dark .site-header {
+      background: rgba(14, 12, 15, 0.88);
+    }
+
+    body.theme-dark .nav-link[aria-current="page"],
+    body.theme-dark .nav-link.is-current-section,
+    body.theme-dark .mobile-studio-link[aria-current="page"],
+    body.theme-dark .mobile-store-btn {
+      background: #e81e4a;
+      color: #ffffff;
+      border-color: #e81e4a;
+    }
+
+    body.theme-dark .nav-cta:hover,
+    body.theme-dark .nav-dropdown-foot a:hover {
+      border-color: #e81e4a;
+      color: #ff6f8e;
+    }
+
+    body.theme-dark .nav-app-item[aria-current="page"],
+    body.theme-dark .mobile-app-link[aria-current="page"] {
+      background: rgba(232, 30, 74, 0.14);
+      border-color: rgba(232, 30, 74, 0.48);
+      box-shadow: 0 0 0 1px rgba(232, 30, 74, 0.48);
+    }
+
+    body.theme-dark .more-from-head-label {
+      color: #ff6f8e;
+    }
+
+    .ir-hero {
+      padding: 44px 0 36px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(240px, 310px);
+      align-items: center;
+      gap: 36px;
+    }
+
+    .ir-hero-left {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 17px;
+      max-width: 640px;
+    }
+
+    .ir-hero-header {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .ir-icon {
+      width: 78px;
+      height: 78px;
+      border-radius: 19px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      flex-shrink: 0;
+    }
+
+    .ir-badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .ir-stamp {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      padding: 3px 9px;
+      border-radius: 5px;
+      background: rgba(232, 30, 74, 0.16);
+      color: #ff6f8e;
+      border: 1px solid rgba(232, 30, 74, 0.38);
+      text-transform: uppercase;
+    }
+
+    .ir-stamp--neutral {
+      background: rgba(255, 255, 255, 0.07);
+      color: #cfc6cc;
+      border-color: rgba(255, 255, 255, 0.14);
+    }
+
+    .ir-hero h1 {
+      margin: 0;
+      font-size: clamp(1.85rem, 4vw, 2.75rem);
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      text-wrap: balance;
+    }
+
+    .ir-hero p {
+      margin: 0;
+      color: #bcb2b8;
+      font-size: 1.03rem;
+      line-height: 1.6;
+    }
+
+    .ir-quick-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .ir-quick-pill {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: rgba(232, 30, 74, 0.12);
+      color: #ff859f;
+      border: 1px solid rgba(232, 30, 74, 0.30);
+    }
+
+    .ir-hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 2px;
+    }
+
+    .btn-ir {
+      background: #e81e4a;
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .btn-ir:hover {
+      background: #ff315e;
+    }
+
+    .btn-dark-ghost {
+      background: rgba(255, 255, 255, 0.07);
+      color: #f5eff2;
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+
+    .btn-dark-ghost:hover {
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .preview-play-btn {
+      background: #1d191e;
+      color: #f5eff2;
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+
+    .preview-play-btn:hover {
+      border-color: #e81e4a;
+    }
+
+    .preview-status-pill {
+      color: #a99ea6;
+    }
+
+    /* Interactive Infrared Darkroom Lab */
+    .ir-lab {
+      --ir-body: #211E22;
+      --ir-surface: #181519;
+      --ir-recessed: #131115;
+      --ir-ink: #F5EFF2;
+      --ir-muted: rgba(245, 239, 242, 0.68);
+      --ir-accent: #E81E4A;
+      --ir-accent-ink: #FFFFFF;
+      --ir-border: rgba(255, 255, 255, 0.13);
+
+      background: var(--ir-body);
+      color: var(--ir-ink);
+      border: 1px solid var(--ir-border);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.52);
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .lab-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--ir-border);
+      margin-bottom: 16px;
+    }
+
+    .lab-toolbar-sub {
+      font-size: 0.87rem;
+      color: var(--ir-muted);
+      margin-top: 3px;
+    }
+
+    .lab-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--ir-ink);
+      background: var(--ir-surface);
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--ir-border);
+    }
+
+    .lab-led {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--ir-accent);
+      box-shadow: 0 0 8px var(--ir-accent);
+    }
+
+    .skin-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: 14px;
+      background: var(--ir-recessed);
+      border: 1px solid var(--ir-border);
+      margin-bottom: 18px;
+    }
+
+    .skin-label {
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ir-muted);
+    }
+
+    .skin-swatches {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .skin-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--ir-border);
+      background: var(--ir-surface);
+      color: var(--ir-ink);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .skin-btn.is-active {
+      border-color: var(--ir-accent);
+      box-shadow: 0 0 0 2px var(--ir-accent);
+    }
+
+    .skin-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      flex-shrink: 0;
+    }
+
+    .lab-grid {
+      display: grid;
+      grid-template-columns: minmax(280px, 420px) minmax(0, 1fr);
+      gap: 22px;
+      align-items: start;
+    }
+
+    .vf-card,
+    .ctrl-card {
+      background: var(--ir-surface);
+      border: 1px solid var(--ir-border);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .vf-stage {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #0b090c;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      aspect-ratio: 3 / 4;
+      max-width: 100%;
+    }
+
+    .vf-stage canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .vf-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: rgba(12, 10, 13, 0.82);
+      color: #f5eff2;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      pointer-events: none;
+    }
+
+    .ai-legend {
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 10px;
+      display: none;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 10px;
+      background: rgba(12, 10, 13, 0.88);
+      border: 1px solid rgba(56, 217, 138, 0.45);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: #eafbf2;
+      pointer-events: none;
+    }
+
+    .ai-legend.is-visible {
+      display: flex;
+    }
+
+    .ai-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .ai-swatch {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    .split-wrap {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--ir-muted);
+    }
+
+    .split-wrap input[type="range"] {
+      flex: 1;
+      accent-color: var(--ir-accent);
+      cursor: pointer;
+    }
+
+    .vf-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .mini-btn {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      min-height: 38px;
+      padding: 7px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--ir-border);
+      background: var(--ir-recessed);
+      color: var(--ir-ink);
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+    }
+
+    .mini-btn.is-active {
+      background: var(--ir-accent);
+      color: var(--ir-accent-ink);
+      border-color: var(--ir-accent);
+    }
+
+    .mini-btn--scan.is-active {
+      background: #173a2b;
+      border-color: #38d98a;
+      color: #6df0b0;
+    }
+
+    .mini-upload {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .mini-upload input[type="file"] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    .ctrl-block {
+      margin-bottom: 18px;
+    }
+
+    .ctrl-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .ctrl-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ir-muted);
+      margin-bottom: 9px;
+    }
+
+    .ctrl-val {
+      color: var(--ir-ink);
+    }
+
+    .look-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .look-btn {
+      text-align: left;
+      padding: 10px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--ir-border);
+      background: var(--ir-recessed);
+      color: var(--ir-ink);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: var(--font-mono);
+    }
+
+    .look-btn-main {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .look-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      box-shadow: 0 0 8px rgba(0, 0, 0, 0.35);
+    }
+
+    .look-copy {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .look-copy strong {
+      font-size: 0.79rem;
+      line-height: 1.2;
+    }
+
+    .look-copy small {
+      font-family: var(--font-sans);
+      font-size: 0.7rem;
+      color: var(--ir-muted);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .look-tag {
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: rgba(128, 128, 128, 0.18);
+      color: var(--ir-muted);
+      flex-shrink: 0;
+    }
+
+    .look-btn.is-active {
+      border-color: var(--ir-accent);
+      box-shadow: 0 0 0 1px var(--ir-accent);
+      background: var(--ir-body);
+    }
+
+    .look-btn.is-active .look-tag {
+      background: var(--ir-accent);
+      color: var(--ir-accent-ink);
+    }
+
+    .sliders-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .ir-range {
+      width: 100%;
+      accent-color: var(--ir-accent);
+      cursor: pointer;
+    }
+
+    .lab-note {
+      margin: 14px 0 0;
+      font-size: 0.78rem;
+      color: var(--ir-muted);
+      line-height: 1.5;
+    }
+
+    /* Editorial Banner */
+    .promo-card {
+      margin: 30px 0 0;
+      border-radius: 20px;
+      overflow: hidden;
+      background: #141015;
+      border: 1px solid #2e242c;
+      box-shadow: 0 20px 46px rgba(0, 0, 0, 0.45);
+    }
+
+    .promo-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .promo-caption {
+      padding: 13px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: #c8bcc4;
+    }
+
+    /* Screenshots Carousel */
+    .section-heading {
+      margin: 56px 0 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      font-size: 1.38rem;
+      letter-spacing: -0.025em;
+    }
+
+    .section-heading span {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: #a99ea6;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .shots-strip {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(205px, 226px);
+      gap: 16px;
+      overflow-x: auto;
+      padding-bottom: 12px;
+      scroll-snap-type: x mandatory;
+    }
+
+    .shot-card {
+      scroll-snap-align: start;
+      background: #18141a;
+      border: 1px solid #30262f;
+      border-radius: 16px;
+      padding: 10px;
+    }
+
+    .shot-card img {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .shot-caption {
+      margin: 10px 4px 2px;
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      color: #cabfc7;
+    }
+
+    /* Specs & Pro Banner */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .feature-panel {
+      background: #18141a;
+      border: 1px solid #30262f;
+      border-radius: 16px;
+      padding: 24px;
+    }
+
+    .feature-panel h3 {
+      margin: 0 0 12px;
+      font-size: 0.98rem;
+      color: #ff6f8e;
+      font-family: var(--font-mono);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .feature-panel ul {
+      margin: 0;
+      padding-left: 18px;
+      color: #dcd2d8;
+      font-size: 0.94rem;
+      display: grid;
+      gap: 8px;
+    }
+
+    .disclosure-note {
+      margin-top: 18px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px dashed rgba(255, 255, 255, 0.18);
+      font-size: 0.87rem;
+      color: #bfb5bc;
+    }
+
+    .pro-banner {
+      margin-top: 26px;
+      padding: 26px 28px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(232, 30, 74, 0.16), rgba(255, 79, 163, 0.05));
+      border: 1px solid rgba(232, 30, 74, 0.40);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .pro-banner h3 {
+      margin: 0 0 6px;
+      font-size: 1.2rem;
+    }
+
+    .pro-banner p {
+      margin: 0;
+      color: #dcd2d8;
+      max-width: 45rem;
+      font-size: 0.94rem;
+    }
+
+    @media (max-width: 960px) {
+      .ir-hero {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .lab-grid,
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .vf-card {
+        max-width: 460px;
+        width: 100%;
+        margin-inline: auto;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .ir-hero {
+        padding: 28px 0 24px;
+      }
+
+      .ir-hero-header {
+        align-items: flex-start;
+        gap: 14px;
+      }
+
+      .ir-icon {
+        width: 64px;
+        height: 64px;
+        border-radius: 15px;
+      }
+
+      .ir-hero-actions .btn {
+        flex: 1 1 auto;
+      }
+
+      .ir-lab {
+        padding: 16px;
+        border-radius: 16px;
+      }
+
+      .look-grid,
+      .sliders-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .feature-panel,
+      .pro-banner {
+        padding: 20px;
+      }
+
+      .section-heading {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+        margin: 38px 0 16px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .shots-strip {
+        grid-auto-columns: minmax(175px, 64vw);
+        -webkit-overflow-scrolling: touch;
+      }
+    }
+  </style>
+</head>
+<body class="theme-dark">
+  <header class="site-header">
+    <div class="container site-header-inner">
+      <a href="/" class="site-brand" aria-label="[The Toy] Camera — Home">
+        <span class="toy-bracket"><span class="toy-bracket-mark">[</span>The Toy<span class="toy-bracket-mark">]</span></span>
+        <span class="site-brand-word">Camera</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <div class="nav-dropdown" data-nav-dropdown>
+          <button type="button" class="nav-link nav-dropdown-trigger is-current-section" aria-expanded="false" aria-haspopup="true" aria-controls="desktopAppsMenu">
+            <span>Apps</span>
+            <svg class="nav-chevron" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="nav-dropdown-panel" id="desktopAppsMenu">
+            <div class="nav-dropdown-label">Published Apps</div>
+            <div class="nav-app-list">
+              <a href="/infrared/" class="nav-app-item" aria-current="page">
+                <img src="/assets/infrared/icon.jpg" alt="" class="nav-app-icon" width="36" height="36">
+                <span class="nav-app-copy"><strong>[The Toy] Infrared Camera</strong><span>Aerochrome &amp; 590–950 nm IR looks</span></span>
+              </a>
+              <a href="/camera/" class="nav-app-item">
+                <img src="/assets/camera/icon.jpg" alt="" class="nav-app-icon" width="36" height="36">
+                <span class="nav-app-copy"><strong>[The Toy] Camera</strong><span>10 analog toy cameras &amp; 5 film stocks</span></span>
+              </a>
+              <a href="/lut/" class="nav-app-item">
+                <img src="/assets/lut/icon.jpg" alt="" class="nav-app-icon" width="36" height="36">
+                <span class="nav-app-copy"><strong>[The Toy] LUT Camera</strong><span>Live .cube LUTs, recipes &amp; photo editor</span></span>
+              </a>
+              <a href="/photo-backup/" class="nav-app-item">
+                <img src="/assets/photo-backup/icon.jpg" alt="" class="nav-app-icon" width="36" height="36">
+                <span class="nav-app-copy"><strong>[The Toy] Photo Backup</strong><span>Free SMB backup for iPhone &amp; iPad</span></span>
+              </a>
+              <a href="/gps/" class="nav-app-item">
+                <img src="/assets/gps/icon.jpg" alt="" class="nav-app-icon" width="36" height="36">
+                <span class="nav-app-copy"><strong>[The Toy] GPS Tagger</strong><span>Route logger &amp; free QR clock sync</span></span>
+              </a>
+            </div>
+            <div class="nav-dropdown-foot">
+              <a href="/">All Studio Apps →</a>
+              <a href="https://apps.apple.com/us/developer/the-toy-camera/id6838601676" target="_blank" rel="noopener">App Store ↗</a>
+            </div>
+          </div>
+        </div>
+        <a href="/gallery/" class="nav-link">Gallery</a>
+        <a href="/about/" class="nav-link">About</a>
+        <a href="/support/" class="nav-link">Support</a>
+        <a href="https://apps.apple.com/us/developer/the-toy-camera/id6838601676" target="_blank" rel="noopener" class="nav-cta">App Store ↗</a>
+      </nav>
+      <button type="button" class="nav-menu-toggle" id="mobileMenuToggle" aria-expanded="false" aria-controls="mobileNavDrawer">
+        <span class="nav-menu-label">Menu</span>
+        <span class="nav-menu-icon" aria-hidden="true"><span></span><span></span></span>
+      </button>
+    </div>
+    <div class="mobile-nav-drawer" id="mobileNavDrawer" hidden>
+      <div class="container mobile-nav-inner">
+        <div>
+          <div class="mobile-nav-section-label">Published Apps</div>
+          <div class="mobile-app-list">
+            <a href="/infrared/" class="mobile-app-link" aria-current="page">
+              <img src="/assets/infrared/icon.jpg" alt="" class="mobile-app-icon" width="40" height="40">
+              <span class="mobile-app-meta"><strong>[The Toy] Infrared Camera</strong><span>Aerochrome &amp; 590–950 nm IR looks</span></span>
+              <span class="mobile-app-arrow" aria-hidden="true">→</span>
+            </a>
+            <a href="/camera/" class="mobile-app-link">
+              <img src="/assets/camera/icon.jpg" alt="" class="mobile-app-icon" width="40" height="40">
+              <span class="mobile-app-meta"><strong>[The Toy] Camera</strong><span>10 analog toy cameras &amp; 5 film stocks</span></span>
+              <span class="mobile-app-arrow" aria-hidden="true">→</span>
+            </a>
+            <a href="/lut/" class="mobile-app-link">
+              <img src="/assets/lut/icon.jpg" alt="" class="mobile-app-icon" width="40" height="40">
+              <span class="mobile-app-meta"><strong>[The Toy] LUT Camera</strong><span>Live .cube LUTs, recipes &amp; photo editor</span></span>
+              <span class="mobile-app-arrow" aria-hidden="true">→</span>
+            </a>
+            <a href="/photo-backup/" class="mobile-app-link">
+              <img src="/assets/photo-backup/icon.jpg" alt="" class="mobile-app-icon" width="40" height="40">
+              <span class="mobile-app-meta"><strong>[The Toy] Photo Backup</strong><span>Free SMB backup for iPhone &amp; iPad</span></span>
+              <span class="mobile-app-arrow" aria-hidden="true">→</span>
+            </a>
+            <a href="/gps/" class="mobile-app-link">
+              <img src="/assets/gps/icon.jpg" alt="" class="mobile-app-icon" width="40" height="40">
+              <span class="mobile-app-meta"><strong>[The Toy] GPS Tagger</strong><span>Route logger &amp; free QR clock sync</span></span>
+              <span class="mobile-app-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+        <div>
+          <div class="mobile-nav-section-label">Studio</div>
+          <div class="mobile-studio-links">
+            <a href="/gallery/" class="mobile-studio-link mobile-studio-link--wide">Personal Gallery</a>
+            <a href="/" class="mobile-studio-link">Studio Home</a>
+            <a href="/about/" class="mobile-studio-link">About</a>
+            <a href="/support/" class="mobile-studio-link">Support</a>
+            <a href="/privacy/" class="mobile-studio-link">Privacy</a>
+          </div>
+        </div>
+        <a href="https://apps.apple.com/us/developer/the-toy-camera/id6838601676" target="_blank" rel="noopener" class="btn btn-primary mobile-store-btn">All Apps on App Store ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="ir-hero" id="app-preview">
+      <div class="ir-hero-left">
+        <div class="ir-hero-header">
+          <img src="/assets/infrared/icon.jpg" alt="[The Toy] Infrared Camera icon" class="ir-icon" width="78" height="78">
+          <div>
+            <div class="ir-badge-row">
+              <span class="ir-stamp">[The Toy] Infrared Camera</span>
+              <span class="ir-stamp ir-stamp--neutral">Free + $9.99 One-Time Pro</span>
+            </div>
+            <h1>Glowing white trees, dark skies, and Aerochrome live.</h1>
+          </div>
+        </div>
+        <p>Simulate classic infrared filters and films straight in your viewfinder. On-device scene recognition spots the sky, leaves, water, rock, and skin in every frame and treats each surface the way infrared light would—no conversion, no accounts, no ads, and zero tracking.</p>
+        <div class="ir-quick-pills">
+          <span class="ir-quick-pill">8 INFRARED LOOKS</span>
+          <span class="ir-quick-pill">AEROCHROME + PINK</span>
+          <span class="ir-quick-pill">590–950 NM</span>
+          <span class="ir-quick-pill">AI MATERIAL MAP</span>
+          <span class="ir-quick-pill">4 HARDWARE BODIES</span>
+        </div>
+        <div class="ir-hero-actions">
+          <a href="https://apps.apple.com/us/app/the-toy-infrared-camera/id6851996866" target="_blank" rel="noopener" class="btn btn-ir">Download Free on App Store ↗</a>
+          <a href="#infrared-lab" class="btn btn-dark-ghost">Try Infrared Lab ↓</a>
+        </div>
+      </div>
+
+      <div class="preview-phone-wrap">
+        <div class="preview-bezel">
+          <div class="preview-screen">
+            <video id="irPreviewVideo" autoplay muted loop playsinline preload="metadata" poster="/assets/infrared/preview-poster.jpg" aria-label="[The Toy] Infrared Camera App Preview">
+              <source src="/assets/infrared/app-preview.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+        <div class="preview-controls">
+          <button type="button" class="preview-play-btn" id="irPreviewPlayBtn">Pause</button>
+          <span class="preview-status-pill">0:19 APP PREVIEW</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Infrared Darkroom Lab -->
+    <section class="ir-lab" id="infrared-lab" aria-label="Interactive Infrared Darkroom Lab">
+      <div class="lab-toolbar">
+        <div>
+          <strong style="font-size:1.08rem;">Interactive Infrared Darkroom Lab</strong>
+          <div class="lab-toolbar-sub">Switch between all 8 authentic engine looks, drag the before/after wipe, toggle the AI Material Map, dial optical FX, or try your own photo locally in your browser.</div>
+        </div>
+        <span class="lab-status-pill"><span class="lab-led"></span> <span id="labStatus">AEROCHROME · 760NM</span></span>
+      </div>
+
+      <div class="skin-bar" aria-label="Hardware body skin switcher">
+        <span class="skin-label">Hardware Bodies (4 Finishes)</span>
+        <div class="skin-swatches" id="skinGroup">
+          <button type="button" class="skin-btn is-active" data-skin="rubyLab"><span class="skin-dot" style="background:#E81E4A;"></span>Ruby Lab</button>
+          <button type="button" class="skin-btn" data-skin="aeroSilver"><span class="skin-dot" style="background:#CCC6BE;"></span>Aero Silver</button>
+          <button type="button" class="skin-btn" data-skin="gold590"><span class="skin-dot" style="background:#F09A1F;"></span>590 Gold</button>
+          <button type="button" class="skin-btn" data-skin="ceramic950"><span class="skin-dot" style="background:#ECE8E1;"></span>950 Ceramic</button>
+        </div>
+      </div>
+
+      <div class="lab-grid">
+        <div class="vf-card">
+          <div class="vf-stage">
+            <canvas id="irCanvas" width="450" height="600"></canvas>
+            <span class="vf-badge" id="vfBadge">AEROCHROME · 760NM</span>
+            <div class="ai-legend" id="aiLegend">
+              <span class="ai-chip"><span class="ai-swatch" style="background:#60a5fa;"></span>Sky</span>
+              <span class="ai-chip"><span class="ai-swatch" style="background:#38d98a;"></span>Living Leaves</span>
+              <span class="ai-chip"><span class="ai-swatch" style="background:#2563eb;"></span>Water</span>
+              <span class="ai-chip"><span class="ai-swatch" style="background:#c49a6c;"></span>Rock &amp; Soil</span>
+            </div>
+          </div>
+
+          <div class="split-wrap">
+            <span>REAL</span>
+            <input type="range" min="0" max="100" value="100" id="splitSlider" aria-label="Before and after split wipe">
+            <span>IR</span>
+          </div>
+
+          <div class="vf-actions">
+            <button type="button" class="mini-btn" id="compareBtn">Hold Real Scene</button>
+            <button type="button" class="mini-btn mini-btn--scan" id="aiToggleBtn" aria-pressed="false">AI Material View</button>
+            <button type="button" class="mini-btn" id="resetPhotoBtn" style="display:none;">Back to Sample</button>
+            <label class="mini-btn mini-upload">
+              <span>Test Your Photo</span>
+              <input type="file" id="photoInput" accept="image/*">
+            </label>
+          </div>
+        </div>
+
+        <div class="ctrl-card">
+          <div class="ctrl-block">
+            <div class="ctrl-head">
+              <span>8 Infrared Looks &amp; Films</span>
+              <span class="ctrl-val" id="lookDescVal">Red leaves, cyan sky</span>
+            </div>
+            <div class="look-grid" id="lookGroup">
+              <button type="button" class="look-btn is-active" data-look="aero">
+                <span class="look-btn-main"><span class="look-dot" style="background:#F21B4C;"></span><span class="look-copy"><strong>Aerochrome</strong><small>Red leaves, cyan sky</small></span></span>
+                <span class="look-tag">760nm</span>
+              </button>
+              <button type="button" class="look-btn" data-look="aeropink">
+                <span class="look-btn-main"><span class="look-dot" style="background:#FF4FA3;"></span><span class="look-copy"><strong>Aero Pink</strong><small>Pink leaves, cyan sky</small></span></span>
+                <span class="look-tag">760nm</span>
+              </button>
+              <button type="button" class="look-btn" data-look="590">
+                <span class="look-btn-main"><span class="look-dot" style="background:#F5A623;"></span><span class="look-copy"><strong>590 nm</strong><small>Gold leaves, blue sky</small></span></span>
+                <span class="look-tag">FREE</span>
+              </button>
+              <button type="button" class="look-btn" data-look="665">
+                <span class="look-btn-main"><span class="look-dot" style="background:#F06A4B;"></span><span class="look-copy"><strong>665 nm</strong><small>Pale gold, deeper sky</small></span></span>
+                <span class="look-tag">665nm</span>
+              </button>
+              <button type="button" class="look-btn" data-look="720">
+                <span class="look-btn-main"><span class="look-dot" style="background:#E81E4A;"></span><span class="look-copy"><strong>720 nm</strong><small>Cream leaves, classic</small></span></span>
+                <span class="look-tag">FREE</span>
+              </button>
+              <button type="button" class="look-btn" data-look="860">
+                <span class="look-btn-main"><span class="look-dot" style="background:#E6E8EC;"></span><span class="look-copy"><strong>860 nm</strong><small>White leaves, dark sky</small></span></span>
+                <span class="look-tag">FREE</span>
+              </button>
+              <button type="button" class="look-btn" data-look="950">
+                <span class="look-btn-main"><span class="look-dot" style="background:#B8BEC8;"></span><span class="look-copy"><strong>950 nm</strong><small>Hardest black &amp; white</small></span></span>
+                <span class="look-tag">950nm</span>
+              </button>
+              <button type="button" class="look-btn" data-look="glow">
+                <span class="look-btn-main"><span class="look-dot" style="background:#F2E9DF;"></span><span class="look-copy"><strong>B&amp;W Glow</strong><small>Halation &amp; heavy grain</small></span></span>
+                <span class="look-tag">800nm</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="ctrl-block sliders-grid">
+            <div>
+              <div class="ctrl-head">
+                <span>IR Intensity</span>
+                <span class="ctrl-val" id="intensityVal">100%</span>
+              </div>
+              <input type="range" min="0" max="100" value="100" id="intensitySlider" class="ir-range">
+            </div>
+            <div>
+              <div class="ctrl-head">
+                <span>IR Glow</span>
+                <span class="ctrl-val" id="glowVal">18%</span>
+              </div>
+              <input type="range" min="0" max="100" value="18" id="glowSlider" class="ir-range">
+            </div>
+            <div>
+              <div class="ctrl-head">
+                <span>Film Grain</span>
+                <span class="ctrl-val" id="grainVal">16%</span>
+              </div>
+              <input type="range" min="0" max="100" value="16" id="grainSlider" class="ir-range">
+            </div>
+            <div>
+              <div class="ctrl-head">
+                <span>Vignette</span>
+                <span class="ctrl-val" id="vigVal">22%</span>
+              </div>
+              <input type="range" min="0" max="100" value="22" id="vigSlider" class="ir-range">
+            </div>
+          </div>
+
+          <p class="lab-note">Built-in alpine lake renders come straight from the app's real Metal infrared engine. When you drop in your own photo, a quick client-side preview runs 100% in your browser—nothing is ever uploaded.</p>
+        </div>
+      </div>
+    </section>
+
+    <figure class="promo-card">
+      <img src="/assets/infrared/promo-header.jpg" alt="[The Toy] Infrared Camera promo showing B&amp;W glow and Aerochrome dual hardware viewfinders" loading="lazy">
+      <figcaption class="promo-caption">
+        <span>[LIVE SIMULATED INFRARED] B&amp;W Glow · Aerochrome · 590–950 nm</span>
+        <span>On-Device AI Scene Recognition</span>
+      </figcaption>
+    </figure>
+
+    <!-- Official App Store Screenshots -->
+    <div class="section-heading">
+      <h2>Inside the app</h2>
+      <span>[OFFICIAL APP STORE SCREENSHOTS]</span>
+    </div>
+
+    <div class="shots-strip">
+      <div class="shot-card">
+        <img src="/assets/infrared/01-aerochrome.jpg" alt="Aerochrome red foliage live in the viewfinder" loading="lazy">
+        <div class="shot-caption">01 · Aerochrome Live</div>
+      </div>
+      <div class="shot-card">
+        <img src="/assets/infrared/02-aeropink.jpg" alt="Aero pink infrared foliage against cyan sky and water" loading="lazy">
+        <div class="shot-caption">02 · Aero Pink</div>
+      </div>
+      <div class="shot-card">
+        <img src="/assets/infrared/03-590.jpg" alt="Classic 590 nm infrared filter look on ferris wheel and trees" loading="lazy">
+        <div class="shot-caption">03 · 590–950 nm Filters</div>
+      </div>
+      <div class="shot-card">
+        <img src="/assets/infrared/04-bw-glow.jpg" alt="Monochrome infrared B&amp;W glow with halation and film grain" loading="lazy">
+        <div class="shot-caption">04 · B&amp;W Glow &amp; Grain</div>
+      </div>
+      <div class="shot-card">
+        <img src="/assets/infrared/05-materials.jpg" alt="AI material segmentation map highlighting sky, leaves, water, and rock" loading="lazy">
+        <div class="shot-caption">05 · AI Material Map</div>
+      </div>
+      <div class="shot-card">
+        <img src="/assets/infrared/06-looks.jpg" alt="Shelf of eight infrared looks with starred favorites" loading="lazy">
+        <div class="shot-caption">06 · 8 Looks &amp; Favorites</div>
+      </div>
+    </div>
+
+    <!-- Feature Grid -->
+    <div class="section-heading">
+      <h2>Classic infrared physics, built like hardware</h2>
+      <span>[SPECIFICATIONS]</span>
+    </div>
+
+    <section class="features-grid">
+      <article class="feature-panel">
+        <h3>[01] Eight Infrared Looks</h3>
+        <ul>
+          <li><strong>590 nm:</strong> gold leaves, deep blue sky (free).</li>
+          <li><strong>665 nm &amp; 720 nm:</strong> pale gold to classic cream foliage with darkened skies (720 nm free).</li>
+          <li><strong>860 nm &amp; 950 nm:</strong> crisp white leaves against dark skies through hard high-contrast B&amp;W (860 nm free).</li>
+          <li><strong>Aerochrome, Aero Pink &amp; B&amp;W Glow:</strong> iconic red or pink leaves with cyan skies, plus halation-rich monochrome grain.</li>
+        </ul>
+      </article>
+
+      <article class="feature-panel">
+        <h3>[02] A Tactile Camera First</h3>
+        <ul>
+          <li>See every infrared look live before you press the shutter, and touch-and-hold the viewfinder to compare against the real scene.</li>
+          <li>Physical <strong>IR filter wheel</strong>, stepless <strong>1/8-stop EV wheel</strong>, and wide <strong>zoom wheel</strong> (or optional <strong>+ / − optical lens buttons</strong> in Settings).</li>
+          <li>Zero-scroll <strong>FX Drawer</strong> that fades transparent while adjusting sliders, plus ★ favorite filters for fast wheel and swipe cycling.</li>
+          <li>Shoot as fast as you like—final high-resolution images finish processing smoothly in the background.</li>
+        </ul>
+      </article>
+
+      <article class="feature-panel">
+        <h3>[03] AI Material Map &amp; Photo Import</h3>
+        <ul>
+          <li>On-device scene recognition detects <strong>sky, grass, living leaves, water, rock, soil, and people</strong>—treating each region independently so skin stays soft and luminous.</li>
+          <li>Real plants glow in infrared while plastic ones don't: tap inside the <strong>AI Material View</strong> to mark any plant real or artificial.</li>
+          <li>Import existing shots from your photo library to develop them into infrared, and optionally save a clean ungraded copy beside each frame.</li>
+        </ul>
+      </article>
+
+      <article class="feature-panel">
+        <h3>[04] Four Hardware Bodies &amp; Privacy</h3>
+        <ul>
+          <li>Switch live between <strong>Ruby Lab, Aero Silver, 590 Gold,</strong> and <strong>950 Ceramic</strong> molded camera chassis finishes.</li>
+          <li><strong>Private by Design:</strong> Every frame, segmentation pass, and edit runs 100% on-device with native Metal, Vision, and Core ML.</li>
+          <li>Zero accounts, zero ads, zero tracking, and nothing uploaded anywhere.</li>
+        </ul>
+      </article>
+    </section>
+
+    <p class="disclosure-note">
+      <strong>Simulation note:</strong> [The Toy] Infrared Camera simulates infrared photography. Your iPhone's camera can't see infrared light or heat.
+    </p>
+
+    <aside class="pro-banner">
+      <div>
+        <h3>Try every look live. Pay once for Pro — no subscription.</h3>
+        <p><strong>Free</strong> includes <strong>590 nm, 720 nm, and 860 nm</strong> filters, 12 MP capture, stepless EV &amp; zoom dials, AI Material Map, the Intensity slider, ★ Favorites, and live previews of every Pro look and optical control. <strong>[The Toy] Infrared Camera Pro ($9.99 one-time unlock)</strong> unlocks all 8 infrared looks (adding 665 nm, 950 nm, Aerochrome, Aero Pink &amp; B&amp;W Glow), 24 &amp; 48 MP photos, optical darkroom FX (IR glow, film grain, vignette, soft edges, contrast &amp; R/B swap), developing photos from your library, Keep Clean Original, manual light/plant tuning, and all 4 Hardware Bodies.</p>
+      </div>
+      <a href="https://apps.apple.com/us/app/the-toy-infrared-camera/id6851996866" target="_blank" rel="noopener" class="btn btn-ir">Get Infrared Camera ↗</a>
+    </aside>
+
+    <section class="more-from-section" aria-label="More from [The Toy]">
+      <div class="more-from-head">
+        <span class="more-from-head-label">More from [The Toy]</span>
+        <a href="/" class="more-from-head-link">View all studio apps →</a>
+      </div>
+      <div class="more-from-grid">
+        <a href="/camera/" class="more-from-card">
+          <div class="more-from-card-left">
+            <img src="/assets/camera/icon.jpg" alt="[The Toy] Camera icon" class="more-from-icon" width="56" height="56" loading="lazy">
+            <div class="more-from-card-body">
+              <h3>[The Toy] Camera</h3>
+              <p>Ten analog toy cameras, 5 film stocks incl. X-Pro, light leaks &amp; 4-lens bursts.</p>
+            </div>
+          </div>
+          <span class="more-from-pill">Toy Camera Lab →</span>
+        </a>
+        <a href="/lut/" class="more-from-card">
+          <div class="more-from-card-left">
+            <img src="/assets/lut/icon.jpg" alt="[The Toy] LUT Camera icon" class="more-from-icon" width="56" height="56" loading="lazy">
+            <div class="more-from-card-body">
+              <h3>[The Toy] LUT Camera</h3>
+              <p>Bring your own <code>.cube</code> LUTs, dial mist &amp; grain live, and shoot ProRAW &amp; Apple Log.</p>
+            </div>
+          </div>
+          <span class="more-from-pill">Viewfinder Lab →</span>
+        </a>
+        <a href="/photo-backup/" class="more-from-card">
+          <div class="more-from-card-left">
+            <img src="/assets/photo-backup/icon.jpg" alt="[The Toy] Photo Backup icon" class="more-from-icon" width="56" height="56" loading="lazy">
+            <div class="more-from-card-body">
+              <h3>[The Toy] Photo Backup</h3>
+              <p>Free iPhone &amp; iPad photo backup straight to your NAS or Mac/PC over SMB—zero cloud fees.</p>
+            </div>
+          </div>
+          <span class="more-from-pill">FREE · Demo →</span>
+        </a>
+        <a href="/gps/" class="more-from-card">
+          <div class="more-from-card-left">
+            <img src="/assets/gps/icon.jpg" alt="[The Toy] GPS Tagger icon" class="more-from-icon" width="56" height="56" loading="lazy">
+            <div class="more-from-card-body">
+              <h3>[The Toy] GPS Tagger</h3>
+              <p>Record GPS tracks, sync camera clock drift free via QR, and embed lossless EXIF GPS.</p>
+            </div>
+          </div>
+          <span class="more-from-pill">Route &amp; Sync Demo →</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer-inner">
+      <div>
+        <span>© 2026</span>
+        <span class="toy-wordmark" style="margin-left: 6px;">
+          <span class="toy-bracket"><span class="toy-bracket-mark">[</span>The Toy<span class="toy-bracket-mark">]</span></span>
+          <span>Camera</span>
+        </span>
+      </div>
+      <div class="footer-links">
+        <a href="/">Studio</a>
+        <a href="/camera/">Toy Camera</a>
+        <a href="/lut/">LUT Camera</a>
+        <a href="/photo-backup/">Photo Backup</a>
+        <a href="/gps/">GPS Tagger</a>
+        <a href="/gallery/">Gallery</a>
+        <a href="/about/">About</a>
+        <a href="/support/">Support</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="mailto:support@thetoycamera.com">support@thetoycamera.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const SKINS = {
+        rubyLab: {
+          body: '#211E22', surface: '#181519', recessed: '#131115',
+          ink: '#F5EFF2', muted: 'rgba(245, 239, 242, 0.68)',
+          accent: '#E81E4A', accentInk: '#FFFFFF', border: 'rgba(255, 255, 255, 0.13)'
+        },
+        aeroSilver: {
+          body: '#CCC6BE', surface: '#E4DFD8', recessed: '#BDB6AD',
+          ink: '#1E1A1C', muted: 'rgba(30, 26, 28, 0.66)',
+          accent: '#D91E48', accentInk: '#FFFFFF', border: 'rgba(30, 26, 28, 0.16)'
+        },
+        gold590: {
+          body: '#26282E', surface: '#1C1E23', recessed: '#15171C',
+          ink: '#F6F2EA', muted: 'rgba(246, 242, 234, 0.68)',
+          accent: '#F09A1F', accentInk: '#16120C', border: 'rgba(255, 255, 255, 0.13)'
+        },
+        ceramic950: {
+          body: '#ECE8E1', surface: '#F8F5F0', recessed: '#DFD9D0',
+          ink: '#1D1719', muted: 'rgba(29, 23, 25, 0.64)',
+          accent: '#C91432', accentInk: '#FFFFFF', border: 'rgba(29, 23, 25, 0.15)'
+        }
+      };
+
+      const LOOKS = {
+        aero:     { name: 'AEROCHROME', tag: '760NM', desc: 'Red leaves, cyan sky',     src: '/assets/infrared/sample-aero.jpg',     glow: 18, grain: 16, vig: 22 },
+        aeropink: { name: 'AERO PINK',  tag: '760NM', desc: 'Pink leaves, cyan sky',    src: '/assets/infrared/sample-aeropink.jpg', glow: 20, grain: 14, vig: 20 },
+        '590':    { name: '590 NM',     tag: '590NM', desc: 'Gold leaves, blue sky',    src: '/assets/infrared/sample-590.jpg',      glow: 14, grain: 14, vig: 18 },
+        '665':    { name: '665 NM',     tag: '665NM', desc: 'Pale gold, deeper sky',    src: '/assets/infrared/sample-665.jpg',      glow: 14, grain: 16, vig: 22 },
+        '720':    { name: '720 NM',     tag: '720NM', desc: 'Cream leaves, the classic',src: '/assets/infrared/sample-720.jpg',      glow: 18, grain: 16, vig: 24 },
+        '860':    { name: '860 NM',     tag: '860NM', desc: 'White leaves, dark sky',   src: '/assets/infrared/sample-860.jpg',      glow: 22, grain: 20, vig: 28 },
+        '950':    { name: '950 NM',     tag: '950NM', desc: 'Hardest black & white',    src: '/assets/infrared/sample-950.jpg',      glow: 16, grain: 26, vig: 32 },
+        glow:     { name: 'B&W GLOW',   tag: '800NM', desc: 'Halation & heavy grain',   src: '/assets/infrared/sample-glow.jpg',     glow: 48, grain: 42, vig: 34 }
+      };
+
+      const shell = document.getElementById('infrared-lab');
+      const canvas = document.getElementById('irCanvas');
+      const ctx = canvas.getContext('2d', { willReadFrequently: true });
+      const irBuf = document.createElement('canvas');
+      irBuf.width = canvas.width;
+      irBuf.height = canvas.height;
+      const ictx = irBuf.getContext('2d', { willReadFrequently: true });
+      const bloomBuf = document.createElement('canvas');
+      bloomBuf.width = 120;
+      bloomBuf.height = 160;
+      const bctx = bloomBuf.getContext('2d');
+
+      const labStatus = document.getElementById('labStatus');
+      const vfBadge = document.getElementById('vfBadge');
+      const lookDescVal = document.getElementById('lookDescVal');
+      const splitSlider = document.getElementById('splitSlider');
+      const intensitySlider = document.getElementById('intensitySlider');
+      const glowSlider = document.getElementById('glowSlider');
+      const grainSlider = document.getElementById('grainSlider');
+      const vigSlider = document.getElementById('vigSlider');
+      const intensityVal = document.getElementById('intensityVal');
+      const glowVal = document.getElementById('glowVal');
+      const grainVal = document.getElementById('grainVal');
+      const vigVal = document.getElementById('vigVal');
+      const aiLegend = document.getElementById('aiLegend');
+      const aiToggleBtn = document.getElementById('aiToggleBtn');
+      const compareBtn = document.getElementById('compareBtn');
+      const resetPhotoBtn = document.getElementById('resetPhotoBtn');
+
+      const imgCache = {};
+      const state = {
+        look: 'aero',
+        intensity: 100,
+        split: 100,
+        glow: 18,
+        grain: 16,
+        vig: 22,
+        aiView: false,
+        comparing: false,
+        customImg: null
+      };
+
+      function loadImage(src, cb) {
+        if (imgCache[src]) {
+          if (imgCache[src].complete) cb(imgCache[src]);
+          return;
+        }
+        const img = new Image();
+        img.onload = () => {
+          imgCache[src] = img;
+          cb(img);
+        };
+        img.src = src;
+      }
+
+      function drawCover(targetCtx, img, w, h) {
+        const iw = img.naturalWidth || img.width;
+        const ih = img.naturalHeight || img.height;
+        const scale = Math.max(w / iw, h / ih);
+        const dw = iw * scale;
+        const dh = ih * scale;
+        targetCtx.drawImage(img, (w - dw) / 2, (h - dh) / 2, dw, dh);
+      }
+
+      // Simple client-side IR simulation when a visitor drops in their own photo
+      function renderCustomInfrared(targetCtx, img, w, h, lookKey) {
+        drawCover(targetCtx, img, w, h);
+        const id = targetCtx.getImageData(0, 0, w, h);
+        const d = id.data;
+        for (let i = 0; i < d.length; i += 4) {
+          const r = d[i], g = d[i + 1], b = d[i + 2];
+          const l = 0.299 * r + 0.587 * g + 0.114 * b;
+          const isLeaf = g > r * 1.05 && g > b * 1.06;
+          const isSky = b > r * 1.12 && b > g * 0.94 && (i / 4) < w * h * 0.56;
+          if (lookKey === 'aero' || lookKey === 'aeropink') {
+            if (isLeaf) {
+              const boost = Math.min(255, g * 1.55 + 24);
+              d[i] = boost;
+              d[i + 1] = lookKey === 'aeropink' ? boost * 0.38 : boost * 0.12;
+              d[i + 2] = lookKey === 'aeropink' ? boost * 0.62 : boost * 0.14;
+            } else if (isSky) {
+              d[i] = r * 0.58; d[i + 1] = g * 0.88; d[i + 2] = Math.min(255, b * 1.06);
+            } else {
+              d[i] = r * 0.92; d[i + 1] = g * 0.92; d[i + 2] = b * 0.96;
+            }
+          } else if (lookKey === '590' || lookKey === '665') {
+            if (isLeaf) {
+              const f = Math.min(255, g * 1.48 + 30);
+              d[i] = f; d[i + 1] = lookKey === '590' ? f * 0.78 : f * 0.86; d[i + 2] = f * 0.22;
+            } else if (isSky) {
+              d[i] = r * 0.42; d[i + 1] = g * 0.56; d[i + 2] = Math.min(255, b * 0.98);
+            } else {
+              const m = Math.min(255, l * 1.02);
+              d[i] = m; d[i + 1] = m * 0.97; d[i + 2] = m * 0.92;
+            }
+          } else if (lookKey === '720') {
+            const v = isLeaf ? Math.min(255, g * 1.58 + 34) : isSky ? l * 0.48 : l;
+            d[i] = v; d[i + 1] = v * 0.97; d[i + 2] = v * 0.90;
+          } else {
+            let v = isLeaf ? Math.min(255, g * 1.68 + 42) : isSky ? l * 0.34 : l;
+            v = (v - 128) * (lookKey === '950' ? 1.42 : 1.24) + 128;
+            const c = v < 0 ? 0 : v > 255 ? 255 : v;
+            d[i] = c; d[i + 1] = c; d[i + 2] = c;
+          }
+        }
+        targetCtx.putImageData(id, 0, 0);
+      }
+
+      // Visualizes detected material bands when AI Material View is toggled on
+      function paintMaterialOverlay(targetCtx, w, h) {
+        const id = targetCtx.getImageData(0, 0, w, h);
+        const d = id.data;
+        const vis = imgCache['/assets/infrared/sample-visible.jpg'];
+        let srcData = d;
+        if (state.customImg || vis) {
+          const tmp = document.createElement('canvas');
+          tmp.width = w; tmp.height = h;
+          const tctx = tmp.getContext('2d', { willReadFrequently: true });
+          drawCover(tctx, state.customImg || vis, w, h);
+          srcData = tctx.getImageData(0, 0, w, h).data;
+        }
+        for (let y = 0; y < h; y++) {
+          for (let x = 0; x < w; x++) {
+            const i = (y * w + x) * 4;
+            const r = srcData[i], g = srcData[i + 1], b = srcData[i + 2];
+            const yn = y / h;
+            let tr = r, tg = g, tb = b, a = 0.52;
+            if (g > r * 1.04 && g > b * 1.04 && yn > 0.35 && yn < 0.78) {
+              tr = 38; tg = 217; tb = 120; a = 0.62; // Living Leaves
+            } else if (yn < 0.44 && b >= r * 0.92) {
+              tr = 96; tg = 165; tb = 250; a = 0.44; // Sky
+            } else if (yn >= 0.68 && b > r * 1.18 && g > r * 1.12) {
+              tr = 37; tg = 99; tb = 235; a = 0.60; // Water
+            } else if (yn > 0.74 && Math.abs(r - b) < 42) {
+              tr = 196; tg = 154; tb = 108; a = 0.48; // Rock & Soil
+            } else {
+              a = 0;
+            }
+            if (a > 0) {
+              d[i] = Math.round(r * (1 - a) + tr * a);
+              d[i + 1] = Math.round(g * (1 - a) + tg * a);
+              d[i + 2] = Math.round(b * (1 - a) + tb * a);
+            }
+          }
+        }
+        targetCtx.putImageData(id, 0, 0);
+      }
+
+      function applyOpticalFX(targetCtx, w, h) {
+        if (state.glow > 0) {
+          bctx.clearRect(0, 0, bloomBuf.width, bloomBuf.height);
+          bctx.filter = 'brightness(0.92) contrast(1.85) blur(7px)';
+          bctx.drawImage(targetCtx.canvas, 0, 0, bloomBuf.width, bloomBuf.height);
+          bctx.filter = 'none';
+          targetCtx.save();
+          targetCtx.globalCompositeOperation = 'screen';
+          targetCtx.globalAlpha = (state.glow / 100) * 0.62;
+          targetCtx.drawImage(bloomBuf, 0, 0, w, h);
+          targetCtx.restore();
+        }
+        if (state.grain > 0) {
+          const id = targetCtx.getImageData(0, 0, w, h);
+          const d = id.data;
+          const amt = (state.grain / 100) * 32;
+          for (let i = 0; i < d.length; i += 4) {
+            let hval = Math.imul(i + 1, 2654435761);
+            hval = Math.imul(hval ^ (hval >>> 13), 1274126177);
+            const n = (((hval >>> 0) / 4294967295) - 0.5) * amt;
+            d[i] = Math.max(0, Math.min(255, d[i] + n));
+            d[i + 1] = Math.max(0, Math.min(255, d[i + 1] + n));
+            d[i + 2] = Math.max(0, Math.min(255, d[i + 2] + n));
+          }
+          targetCtx.putImageData(id, 0, 0);
+        }
+        if (state.vig > 0) {
+          const v = state.vig / 100;
+          const grad = targetCtx.createRadialGradient(w / 2, h / 2, w * 0.25, w / 2, h / 2, h * 0.64);
+          grad.addColorStop(0, 'rgba(0,0,0,0)');
+          grad.addColorStop(1, 'rgba(8,6,10,' + Math.min(0.84, v * 0.85).toFixed(2) + ')');
+          targetCtx.fillStyle = grad;
+          targetCtx.fillRect(0, 0, w, h);
+        }
+      }
+
+      function render() {
+        const w = canvas.width, h = canvas.height;
+        const look = LOOKS[state.look];
+        labStatus.textContent = look.name + ' · ' + look.tag;
+        vfBadge.textContent = state.comparing
+          ? 'REAL SCENE (VISIBLE)'
+          : state.aiView
+            ? 'AI MATERIAL SCAN'
+            : look.name + ' · ' + look.tag;
+        lookDescVal.textContent = look.desc;
+        intensityVal.textContent = state.intensity + '%';
+        glowVal.textContent = state.glow + '%';
+        grainVal.textContent = state.grain + '%';
+        vigVal.textContent = state.vig + '%';
+        aiLegend.classList.toggle('is-visible', state.aiView && !state.comparing);
+
+        const visImg = state.customImg || imgCache['/assets/infrared/sample-visible.jpg'];
+        const irImg = state.customImg ? null : imgCache[look.src];
+        if (!visImg) return;
+
+        ctx.clearRect(0, 0, w, h);
+        drawCover(ctx, visImg, w, h);
+
+        if (state.comparing) return;
+
+        if (state.aiView) {
+          paintMaterialOverlay(ctx, w, h);
+          return;
+        }
+
+        if (!state.customImg && !irImg) return;
+
+        ictx.clearRect(0, 0, w, h);
+        if (state.customImg) {
+          renderCustomInfrared(ictx, state.customImg, w, h, state.look);
+        } else {
+          drawCover(ictx, irImg, w, h);
+        }
+        applyOpticalFX(ictx, w, h);
+
+        const wipeX = Math.round((state.split / 100) * w);
+        const alpha = state.intensity / 100;
+        if (wipeX > 0 && alpha > 0) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(0, 0, wipeX, h);
+          ctx.clip();
+          ctx.globalAlpha = alpha;
+          ctx.drawImage(irBuf, 0, 0);
+          ctx.restore();
+        }
+
+        if (wipeX > 2 && wipeX < w - 2) {
+          ctx.save();
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.9)';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(wipeX, 0);
+          ctx.lineTo(wipeX, h);
+          ctx.stroke();
+          ctx.restore();
+        }
+      }
+
+      document.getElementById('skinGroup').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-skin]');
+        if (!btn) return;
+        const s = SKINS[btn.dataset.skin];
+        if (!s) return;
+        document.querySelectorAll('#skinGroup .skin-btn').forEach(b => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        shell.style.setProperty('--ir-body', s.body);
+        shell.style.setProperty('--ir-surface', s.surface);
+        shell.style.setProperty('--ir-recessed', s.recessed);
+        shell.style.setProperty('--ir-ink', s.ink);
+        shell.style.setProperty('--ir-muted', s.muted);
+        shell.style.setProperty('--ir-accent', s.accent);
+        shell.style.setProperty('--ir-accent-ink', s.accentInk);
+        shell.style.setProperty('--ir-border', s.border);
+      });
+
+      document.getElementById('lookGroup').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-look]');
+        if (!btn) return;
+        state.look = btn.dataset.look;
+        const look = LOOKS[state.look];
+        state.glow = look.glow;
+        state.grain = look.grain;
+        state.vig = look.vig;
+        state.aiView = false;
+        aiToggleBtn.classList.remove('is-active');
+        aiToggleBtn.setAttribute('aria-pressed', 'false');
+        glowSlider.value = String(look.glow);
+        grainSlider.value = String(look.grain);
+        vigSlider.value = String(look.vig);
+        document.querySelectorAll('#lookGroup .look-btn').forEach(b => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        if (state.customImg) {
+          render();
+        } else {
+          loadImage(look.src, render);
+        }
+      });
+
+      splitSlider.addEventListener('input', () => { state.split = Number(splitSlider.value); render(); });
+      intensitySlider.addEventListener('input', () => { state.intensity = Number(intensitySlider.value); render(); });
+      glowSlider.addEventListener('input', () => { state.glow = Number(glowSlider.value); render(); });
+      grainSlider.addEventListener('input', () => { state.grain = Number(grainSlider.value); render(); });
+      vigSlider.addEventListener('input', () => { state.vig = Number(vigSlider.value); render(); });
+
+      aiToggleBtn.addEventListener('click', () => {
+        state.aiView = !state.aiView;
+        aiToggleBtn.classList.toggle('is-active', state.aiView);
+        aiToggleBtn.setAttribute('aria-pressed', String(state.aiView));
+        render();
+      });
+
+      const setCompare = (on) => {
+        if (state.comparing === on) return;
+        state.comparing = on;
+        compareBtn.classList.toggle('is-active', on);
+        render();
+      };
+      compareBtn.addEventListener('pointerdown', () => setCompare(true));
+      window.addEventListener('pointerup', () => setCompare(false));
+      compareBtn.addEventListener('pointerleave', () => setCompare(false));
+      compareBtn.addEventListener('pointercancel', () => setCompare(false));
+
+      document.getElementById('photoInput').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            state.customImg = img;
+            resetPhotoBtn.style.display = 'inline-block';
+            render();
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+
+      resetPhotoBtn.addEventListener('click', () => {
+        state.customImg = null;
+        resetPhotoBtn.style.display = 'none';
+        render();
+      });
+
+      // Preload default visible + Aerochrome sample
+      loadImage('/assets/infrared/sample-visible.jpg', () => {
+        loadImage(LOOKS[state.look].src, render);
+      });
+
+      // Hero App Preview Video Play/Pause (no mute button — silent preview)
+      const v = document.getElementById('irPreviewVideo');
+      const playBtn = document.getElementById('irPreviewPlayBtn');
+      if (v && playBtn) {
+        const toggle = () => {
+          if (v.paused) { v.play().catch(() => {}); playBtn.textContent = 'Pause'; }
+          else { v.pause(); playBtn.textContent = 'Play'; }
+        };
+        playBtn.addEventListener('click', toggle);
+        v.addEventListener('click', toggle);
+        v.addEventListener('play', () => { playBtn.textContent = 'Pause'; });
+        v.addEventListener('pause', () => { playBtn.textContent = 'Play'; });
+      }
+    })();
+  </script>
+  <script src="/assets/nav.js" defer></script>
+</body>
+</html>

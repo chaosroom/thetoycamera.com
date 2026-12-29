@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>[The Toy] Camera — Indie Photography Tools</title>
-  <meta name="description" content="[The Toy] Camera builds focused, privacy-first photography tools: [The Toy] Camera, [The Toy] LUT Camera, [The Toy] Photo Backup, and [The Toy] GPS Tagger.">
+  <meta name="description" content="[The Toy] Camera builds focused, privacy-first photography tools: [The Toy] Infrared Camera, [The Toy] Camera, [The Toy] LUT Camera, [The Toy] Photo Backup, and [The Toy] GPS Tagger.">
   <link rel="canonical" href="https://thetoycamera.com/">
   <link rel="icon" type="image/jpeg" href="/assets/lut/icon.jpg">
   <link rel="stylesheet" href="/assets/shared.css">
@@ -68,11 +68,97 @@
       text-transform: uppercase;
     }
 
-    /* Four Published App Cards (2x2 balanced grid) */
+    /* Five Published App Cards (Featured launch card + 2x2 balanced grid) */
     .apps-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 22px;
+    }
+
+    .app-card--featured {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(300px, 0.92fr);
+      align-items: stretch;
+    }
+
+    .app-card--featured .app-card-main {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .app-card--featured .app-card-media {
+      padding: 20px 22px 20px 0;
+      display: flex;
+      align-items: stretch;
+    }
+
+    .app-card--featured .app-promo-frame {
+      width: 100%;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: #120e13;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .app-card--featured .app-promo-frame img {
+      width: 100%;
+      height: 100%;
+      min-height: 220px;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    .app-promo-bar {
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: #dfd4da;
+      background: rgba(14, 11, 15, 0.94);
+      border-top: 1px solid rgba(255, 255, 255, 0.09);
+    }
+
+    .app-card--infrared {
+      background: linear-gradient(150deg, #1d171f 0%, #110e12 100%);
+      color: #f5eff2;
+      border-color: #3a2b36;
+    }
+
+    .app-card--infrared:hover {
+      border-color: #e81e4a;
+    }
+
+    .app-card--infrared .pill {
+      background: rgba(232, 30, 74, 0.16);
+      color: #ff7e99;
+      border: 1px solid rgba(232, 30, 74, 0.34);
+    }
+
+    .btn-ir {
+      background: #e81e4a;
+      color: #ffffff;
+    }
+
+    .btn-ir:hover {
+      background: #ff315e;
+    }
+
+    .btn-ir-ghost {
+      background: rgba(255, 255, 255, 0.08);
+      color: #f5eff2;
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+
+    .btn-ir-ghost:hover {
+      background: rgba(255, 255, 255, 0.14);
     }
 
     .app-card {
@@ -513,6 +599,18 @@
         grid-template-columns: 1fr;
       }
 
+      .app-card--featured {
+        grid-template-columns: 1fr;
+      }
+
+      .app-card--featured .app-card-media {
+        padding: 0 22px 20px;
+      }
+
+      .app-card--featured .app-promo-frame img {
+        min-height: 180px;
+      }
+
       .principles-grid {
         grid-template-columns: 1fr;
       }
@@ -589,6 +687,10 @@
           <div class="nav-dropdown-panel" id="desktopAppsMenu">
             <div class="nav-dropdown-label">Published Apps</div>
             <div class="nav-app-list">
+              <a href="/infrared/" class="nav-app-item">
+                <img src="/assets/infrared/icon.jpg" alt="" class="nav-app-icon" width="36" height="36">
+                <span class="nav-app-copy"><strong>[The Toy] Infrared Camera</strong><span>Aerochrome &amp; 590–950 nm IR looks</span></span>
+              </a>
               <a href="/camera/" class="nav-app-item">
                 <img src="/assets/camera/icon.jpg" alt="" class="nav-app-icon" width="36" height="36">
                 <span class="nav-app-copy"><strong>[The Toy] Camera</strong><span>10 analog toy cameras &amp; 5 film stocks</span></span>
@@ -627,6 +729,11 @@
         <div>
           <div class="mobile-nav-section-label">Published Apps</div>
           <div class="mobile-app-list">
+            <a href="/infrared/" class="mobile-app-link">
+              <img src="/assets/infrared/icon.jpg" alt="" class="mobile-app-icon" width="40" height="40">
+              <span class="mobile-app-meta"><strong>[The Toy] Infrared Camera</strong><span>Aerochrome &amp; 590–950 nm IR looks</span></span>
+              <span class="mobile-app-arrow" aria-hidden="true">→</span>
+            </a>
             <a href="/camera/" class="mobile-app-link">
               <img src="/assets/camera/icon.jpg" alt="" class="mobile-app-icon" width="40" height="40">
               <span class="mobile-app-meta"><strong>[The Toy] Camera</strong><span>10 analog toy cameras &amp; 5 film stocks</span></span>
@@ -668,7 +775,7 @@
     <section class="hero">
       <div class="hero-panel vf-corners">
         <div class="hero-meta">
-          <span class="toy-stamp">[04 PUBLISHED APPS]</span>
+          <span class="toy-stamp">[05 PUBLISHED APPS]</span>
           <span class="toy-stamp">[PHOTOGRAPHER-BUILT]</span>
           <span class="toy-stamp">[ZERO TRACKING]</span>
         </div>
@@ -685,6 +792,51 @@
     </div>
 
     <section class="apps-grid" aria-label="Published apps">
+      <!-- Featured App: [The Toy] Infrared Camera -->
+      <article class="app-card app-card--infrared app-card--featured">
+        <div class="app-card-main">
+          <div class="app-card-body">
+            <div class="app-card-top">
+              <img src="/assets/infrared/icon.jpg" alt="[The Toy] Infrared Camera app icon" class="app-icon" width="60" height="60">
+              <span class="app-price-tag">NEW · FREE + PRO</span>
+            </div>
+
+            <div class="app-heading-block">
+              <h3 class="app-title">
+                <span class="toy-bracket"><span class="toy-bracket-mark">[</span>The Toy<span class="toy-bracket-mark">]</span></span>Infrared Camera
+              </h3>
+              <p class="app-store-subtitle">App Store: [The Toy] Infrared Camera</p>
+            </div>
+
+            <p class="app-desc">
+              See the world like infrared film live in the viewfinder: glowing white trees, dark skies, Aerochrome red, Aero pink, and 590–950 nm filters—powered by on-device AI scene recognition with zero accounts, ads, or tracking.
+            </p>
+
+            <div class="pill-row">
+              <span class="pill">8 IR LOOKS</span>
+              <span class="pill">AEROCHROME + PINK</span>
+              <span class="pill">AI MATERIAL MAP</span>
+              <span class="pill">48MP · 4 BODIES</span>
+            </div>
+          </div>
+
+          <div class="app-card-actions">
+            <a href="/infrared/" class="btn btn-ir">Open Infrared Lab →</a>
+            <a href="https://apps.apple.com/us/app/the-toy-infrared-camera/id6851996866" target="_blank" rel="noopener" class="btn btn-ir-ghost">App Store ↗</a>
+          </div>
+        </div>
+
+        <div class="app-card-media">
+          <div class="app-promo-frame">
+            <img src="/assets/infrared/promo-header.jpg" alt="[The Toy] Infrared Camera B&amp;W glow and Aerochrome live viewfinder preview" loading="lazy">
+            <div class="app-promo-bar">
+              <span>Interactive Infrared Darkroom Lab</span>
+              <span>8 Real Engine Looks →</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
       <!-- App 1: [The Toy] Camera -->
       <article class="app-card app-card--camera">
         <div class="app-card-body">
@@ -892,13 +1044,13 @@
       <div class="principle-card">
         <span class="principle-code">[03 / DIRECT]</span>
         <h3>Honest indie pricing</h3>
-        <p>Photo Backup is 100% free. Toy Camera and GPS Tagger each offer a one-time $9.99 Pro unlock with no subscriptions. LUT Camera is free to shoot with monthly, yearly, or lifetime Pro.</p>
+        <p>Photo Backup is 100% free. Toy Camera, Infrared Camera, and GPS Tagger each offer a one-time $9.99 Pro unlock with no subscriptions. LUT Camera is free to shoot with monthly, yearly, or lifetime Pro.</p>
       </div>
     </section>
 
     <aside class="darkroom-banner">
       <p>
-        <strong>[IN THE DARKROOM]</strong> More tools under the <strong>[The Toy]</strong> umbrella—including dedicated Infrared and Artist B&amp;W apps—are currently in active development.
+        <strong>[IN THE DARKROOM]</strong> More tools under the <strong>[The Toy]</strong> umbrella—including a dedicated Infrared Editor (Mac, iPad &amp; iPhone) and Artist B&amp;W app—are currently in active development.
       </p>
       <a href="https://apps.apple.com/us/developer/the-toy-camera/id6838601676" target="_blank" rel="noopener" class="btn btn-secondary">All Apps on App Store ↗</a>
     </aside>
@@ -914,6 +1066,7 @@
         </span>
       </div>
       <div class="footer-links">
+        <a href="/infrared/">Infrared Camera</a>
         <a href="/camera/">Toy Camera</a>
         <a href="/lut/">LUT Camera</a>
         <a href="/photo-backup/">Photo Backup</a>

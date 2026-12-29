@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Support — [The Toy] Camera</title>
-  <meta name="description" content="Support and frequently asked questions for [The Toy] Camera, [The Toy] LUT Camera, [The Toy] Photo Backup, and [The Toy] GPS Tagger.">
+  <meta name="description" content="Support and frequently asked questions for [The Toy] Infrared Camera, [The Toy] Camera, [The Toy] LUT Camera, [The Toy] Photo Backup, and [The Toy] GPS Tagger.">
   <link rel="canonical" href="https://thetoycamera.com/support/">
   <link rel="icon" type="image/jpeg" href="/assets/lut/icon.jpg">
   <link rel="stylesheet" href="/assets/shared.css">
@@ -38,6 +38,10 @@
       border-radius: var(--radius-lg);
       padding: 26px;
       box-shadow: var(--shadow-card);
+    }
+
+    .faq-card--wide {
+      grid-column: 1 / -1;
     }
 
     .faq-card h2 {
@@ -114,6 +118,10 @@
           <div class="nav-dropdown-panel" id="desktopAppsMenu">
             <div class="nav-dropdown-label">Published Apps</div>
             <div class="nav-app-list">
+              <a href="/infrared/" class="nav-app-item">
+                <img src="/assets/infrared/icon.jpg" alt="" class="nav-app-icon" width="36" height="36">
+                <span class="nav-app-copy"><strong>[The Toy] Infrared Camera</strong><span>Aerochrome &amp; 590–950 nm IR looks</span></span>
+              </a>
               <a href="/camera/" class="nav-app-item">
                 <img src="/assets/camera/icon.jpg" alt="" class="nav-app-icon" width="36" height="36">
                 <span class="nav-app-copy"><strong>[The Toy] Camera</strong><span>10 analog toy cameras &amp; 5 film stocks</span></span>
@@ -152,6 +160,11 @@
         <div>
           <div class="mobile-nav-section-label">Published Apps</div>
           <div class="mobile-app-list">
+            <a href="/infrared/" class="mobile-app-link">
+              <img src="/assets/infrared/icon.jpg" alt="" class="mobile-app-icon" width="40" height="40">
+              <span class="mobile-app-meta"><strong>[The Toy] Infrared Camera</strong><span>Aerochrome &amp; 590–950 nm IR looks</span></span>
+              <span class="mobile-app-arrow" aria-hidden="true">→</span>
+            </a>
             <a href="/camera/" class="mobile-app-link">
               <img src="/assets/camera/icon.jpg" alt="" class="mobile-app-icon" width="40" height="40">
               <span class="mobile-app-meta"><strong>[The Toy] Camera</strong><span>10 analog toy cameras &amp; 5 film stocks</span></span>
@@ -193,10 +206,26 @@
     <section class="doc-hero">
       <span class="toy-stamp">[APP SUPPORT &amp; FAQ]</span>
       <h1>Need help with an app?</h1>
-      <p>Quick answers for <strong>[The Toy] Camera</strong>, <strong>[The Toy] LUT Camera</strong>, <strong>[The Toy] Photo Backup</strong> (formerly Homebound), and <strong>[The Toy] GPS Tagger</strong>, plus direct email support.</p>
+      <p>Quick answers for <strong>[The Toy] Infrared Camera</strong>, <strong>[The Toy] Camera</strong>, <strong>[The Toy] LUT Camera</strong>, <strong>[The Toy] Photo Backup</strong> (formerly Homebound), and <strong>[The Toy] GPS Tagger</strong>, plus direct email support.</p>
     </section>
 
     <section class="faq-grid">
+      <article class="faq-card faq-card--wide">
+        <h2>[The Toy] Infrared Camera</h2>
+        <div class="faq-item">
+          <h3>Does my iPhone capture real infrared light or heat?</h3>
+          <p><strong>No.</strong> [The Toy] Infrared Camera simulates infrared photography. Your iPhone's camera can't see infrared light or heat. Instead, it recognizes sky, plants, water, rock, and skin on-device and simulates 590 nm, 665 nm, 720 nm, 860 nm, 950 nm, Aerochrome, Aero Pink, and B&amp;W Glow live in the viewfinder.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How do the AI Material Map and real vs. fake plant toggles work?</h3>
+          <p>Open the <strong>AI Material View</strong> to inspect what the app detected in your scene—sky, living leaves, water, rock, and people. Because real plants glow in infrared while plastic ones don't, you can tap any plant inside the material view to mark it real or artificial.</p>
+        </div>
+        <div class="faq-item">
+          <h3>What is included in Free vs. Pro, and how do I restore purchases?</h3>
+          <p><strong>Free</strong> includes 590 nm, 720 nm, and 860 nm filters, 12 MP capture, stepless EV &amp; zoom dials, AI Material Map, the Intensity slider, ★ Favorites, and live previews of every Pro look and optical control. <strong>[The Toy] Infrared Camera Pro ($9.99 one-time unlock)</strong> unlocks all 8 infrared looks, 24 &amp; 48 MP photos, optical darkroom FX (IR glow, film grain, vignette, soft edges, contrast &amp; R/B swap), developing photos from your library, Keep Clean Original, manual light/plant tuning, and all 4 Hardware Bodies. Restore anytime under <strong>Settings › Upgrade to Pro › Restore Purchases</strong>.</p>
+        </div>
+      </article>
+
       <article class="faq-card">
         <h2>[The Toy] Camera</h2>
         <div class="faq-item">
@@ -286,6 +315,7 @@
       </div>
       <div class="footer-links">
         <a href="/">Studio</a>
+        <a href="/infrared/">Infrared Camera</a>
         <a href="/camera/">Toy Camera</a>
         <a href="/lut/">LUT Camera</a>
         <a href="/photo-backup/">Photo Backup</a>
