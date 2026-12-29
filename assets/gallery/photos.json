@@ -1,5 +1,221 @@
 [
   {
+    "id": "photo-20261228-200230-9",
+    "src": "/assets/gallery/photo-20261228-200230-9.jpg",
+    "thumb": "/assets/gallery/thumbs/photo-20261228-200230-9.jpg",
+    "alt": "Personal photograph",
+    "width": 1200,
+    "height": 1600,
+    "added": "2026-12-29"
+  },
+  {
+    "id": "photo-20261228-200230-8",
+    "src": "/assets/gallery/photo-20261228-200230-8.jpg",
+    "thumb": "/assets/gallery/thumbs/photo-20261228-200230-8.jpg",
+    "alt": "Personal photograph",
+    "width": 1200,
+    "height": 1600,
+    "added": "2026-12-29"
+  },
+  {
+    "id": "photo-20261228-200230-7",
+    "src": "/assets/gallery/photo-20261228-200230-7.jpg",
+    "thumb": "/assets/gallery/thumbs/photo-20261228-200230-7.jpg",
+    "alt": "Personal photograph",
+    "width": 1200,
+    "height": 1600,
+    "added": "2026-12-29"
+  },
+  {
+    "id": "photo-20261228-200230-6",
+    "src": "/assets/gallery/photo-20261228-200230-6.jpg",
+    "thumb": "/assets/gallery/thumbs/photo-20261228-200230-6.jpg",
+    "alt": "Personal photograph",
+    "width": 1200,
+    "height": 1600,
+    "added": "2026-12-29"
+  },
+  {
+    "id": "photo-20261228-200230-5",
+    "src": "/assets/gallery/photo-20261228-200230-5.jpg",
+    "thumb": "/assets/gallery/thumbs/photo-20261228-200230-5.jpg",
+    "alt": "Personal photograph",
+    "width": 1200,
+    "height": 1600,
+    "added": "2026-12-29"
+  },
+  {
+    "id": "photo-20261228-200230-4",
+    "src": "/assets/gallery/photo-20261228-200230-4.jpg",
+    "thumb": "/assets/gallery/thumbs/photo-20261228-200230-4.jpg",
+    "alt": "Personal photograph",
+    "width": 1600,
+    "height": 1200,
+    "added": "2026-12-29"
+  },
+  {
+    "id": "photo-20261228-200230-3",
+    "src": "/assets/gallery/photo-20261228-200230-3.jpg",
+    "thumb": "/assets/gallery/thumbs/photo-20261228-200230-3.jpg",
+    "alt": "Personal photograph",
+    "width": 1200,
+    "height": 1600,
+    "added": "2026-12-29"
+  },
+  {
+    "id": "photo-20261228-200230-24",
+    "src": "/assets/gallery/photo-20261228-200230-24.jpg",
+    "thumb": "/assets/gallery/thumbs/photo-20261228-200230-24.jpg",
+    "alt": "Personal photograph",
+    "width": 1200,
+    "height": 1600,
+    "added": "2026-12-29"
+  },
+  {
+    "id": "photo-20261228-200230-23",
+    "src": "/assets/gallery/photo-20261228-200230-23.jpg",
+    "thumb": "/assets/gallery/thumbs/photo-20261228-200230-23.jpg",
+    "alt": "Personal photograph",
+    "width": 1200,
+    "height": 1600,
+    "added": "2026-12-29"
+  },
+  {
+    "id": "photo-20261228-200230-22",
+    "src": "/assets/gallery/photo-20261228-200230-22.jpg",
+    "thumb": "/assets/gallery/thumbs/photo-20261228-200230-22.jpg",
+    "alt": "Personal photograph",
+    "width": 1200,
+    "height": 1600,
+    "added": "2026-12-29"
+  },
+  {
+    "id": "photo-20261228-200230-21",
+    "src": "/assets/gallery/photo-20261228-200230-21.jpg",
+    "thumb": "/assets/gallery/thumbs/photo-20261228-200230-21.jpg",
+    "alt": "Personal photograph",
+    "width": 1600,
+    "height": 1200,
+    "added": "2026-12-29"
+  },
+  {
+    "id": "photo-20261228-200230-20",
+    "src": "/assets/gallery/photo-20261228-200230-20.jpg",
+    "thumb": "/assets/gallery/thumbs/photo-20261228-200230-20.jpg",
+    "alt": "Personal photograph",
+    "width": 1200,
+    "height": 1600,
+    "added": "2026-12-29"
+  },
+  {
+    "id": "photo-20261228-200230-2",
+    "src": "/assets/gallery/photo-20261228-200230-2.jpg",
+    "thumb": "/assets/gallery/thumbs/photo-20261228-200230-2.jpg",
+    "alt": "Personal photograph",
+    "width": 1200,
+    "height": 1600,
+    "added": "2026-12-29"
+  },
+  {
+    "id": "photo-20261228-200230-19",
+    "src": "/assets/gallery/photo-20261228-200230-19.jpg",
+    "thumb": "/assets/gallery/thumbs/photo-20261228-200230-19.jpg",
+    "alt": "Personal photograph",
+    "width": 1200,
+    "height": 1600,
+    "added": "2026-12-29"
+  },
+  {
+    "id": "photo-20261228-200230-18",
+    "src": "/assets/gallery/photo-20261228-200230-18.jpg",
+    "thumb": "/assets/gallery/thumbs/photo-20261228-200230-18.jpg",
+    "alt": "Personal photograph",
+    "width": 1200,
+    "height": 1600,
+    "added": "2026-12-29"
+  },
+  {
+    "id": "photo-20261228-200230-17",
+    "src": "/assets/gallery/photo-20261228-200230-17.jpg",
+    "thumb": "/assets/gallery/thumbs/photo-20261228-200230-17.jpg",
+    "alt": "Personal photograph",
+    "width": 1200,
+    "height": 1600,
+    "added": "2026-12-29"
+  },
+  {
+    "id": "photo-20261228-200230-16",
+    "src": "/assets/gallery/photo-20261228-200230-16.jpg",
+    "thumb": "/assets/gallery/thumbs/photo-20261228-200230-16.jpg",
+    "alt": "Personal photograph",
+    "width": 1200,
+    "height": 1600,
+    "added": "2026-12-29"
+  },
+  {
+    "id": "photo-20261228-200230-15",
+    "src": "/assets/gallery/photo-20261228-200230-15.jpg",
+    "thumb": "/assets/gallery/thumbs/photo-20261228-200230-15.jpg",
+    "alt": "Personal photograph",
+    "width": 1200,
+    "height": 1600,
+    "added": "2026-12-29"
+  },
+  {
+    "id": "photo-20261228-200230-14",
+    "src": "/assets/gallery/photo-20261228-200230-14.jpg",
+    "thumb": "/assets/gallery/thumbs/photo-20261228-200230-14.jpg",
+    "alt": "Personal photograph",
+    "width": 1200,
+    "height": 1600,
+    "added": "2026-12-29"
+  },
+  {
+    "id": "photo-20261228-200230-13",
+    "src": "/assets/gallery/photo-20261228-200230-13.jpg",
+    "thumb": "/assets/gallery/thumbs/photo-20261228-200230-13.jpg",
+    "alt": "Personal photograph",
+    "width": 1200,
+    "height": 1600,
+    "added": "2026-12-29"
+  },
+  {
+    "id": "photo-20261228-200230-12",
+    "src": "/assets/gallery/photo-20261228-200230-12.jpg",
+    "thumb": "/assets/gallery/thumbs/photo-20261228-200230-12.jpg",
+    "alt": "Personal photograph",
+    "width": 1200,
+    "height": 1600,
+    "added": "2026-12-29"
+  },
+  {
+    "id": "photo-20261228-200230-11",
+    "src": "/assets/gallery/photo-20261228-200230-11.jpg",
+    "thumb": "/assets/gallery/thumbs/photo-20261228-200230-11.jpg",
+    "alt": "Personal photograph",
+    "width": 1600,
+    "height": 1200,
+    "added": "2026-12-29"
+  },
+  {
+    "id": "photo-20261228-200230-10",
+    "src": "/assets/gallery/photo-20261228-200230-10.jpg",
+    "thumb": "/assets/gallery/thumbs/photo-20261228-200230-10.jpg",
+    "alt": "Personal photograph",
+    "width": 1200,
+    "height": 1600,
+    "added": "2026-12-29"
+  },
+  {
+    "id": "photo-20261228-200230-1",
+    "src": "/assets/gallery/photo-20261228-200230-1.jpg",
+    "thumb": "/assets/gallery/thumbs/photo-20261228-200230-1.jpg",
+    "alt": "Personal photograph",
+    "width": 1200,
+    "height": 1600,
+    "added": "2026-12-29"
+  },
+  {
     "id": "photo-20261228-142014-3",
     "src": "/assets/gallery/photo-20261228-142014-3.jpg",
     "thumb": "/assets/gallery/thumbs/photo-20261228-142014-3.jpg",
