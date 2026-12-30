@@ -1,5 +1,14 @@
 [
   {
+    "id": "photo-20261229-203836-1",
+    "src": "/assets/gallery/photo-20261229-203836-1.jpg",
+    "thumb": "/assets/gallery/thumbs/photo-20261229-203836-1.jpg",
+    "alt": "Personal photograph",
+    "width": 1200,
+    "height": 1600,
+    "added": "2026-12-30"
+  },
+  {
     "id": "photo-20261228-200230-9",
     "src": "/assets/gallery/photo-20261228-200230-9.jpg",
     "thumb": "/assets/gallery/thumbs/photo-20261228-200230-9.jpg",
